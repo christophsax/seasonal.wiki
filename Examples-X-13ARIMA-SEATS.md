@@ -1,6 +1,59 @@
-This page collects the R translations of the examples in the X-13ARIMA-SEATS [manual][manual]. It is not yet exhaustive, but will grow over time.
+This page collects the R translations of the examples in the X-13ARIMA-SEATS [manual][manual]. It is not yet exhaustive, but will grow over time. If you have reproduced an example, please add it to the wiki.
 
 ### 7.1 ARIMA
+
+#### Example 1
+
+  series { title  =  "Quarterly Grape Harvest" start = 1950.1
+           period =  4
+           data  = (8997 9401 ... 11346) }
+  arima { model = (0 1 1) }
+estimate { }
+
+#### Example 2
+  series { title = "Monthly sales" start = 1976.jan
+            data = (138 128 ... 297) }
+transform { function = log } arima{model =(210)(011)} estimate { }
+
+#### Example 3
+  Series { Title = "Monthly Sales"  Start = 1976.jan
+           Data = (138 128 ... 297)  }
+Transform { Function = log }
+Regression { Variables= (seasonal const) } Arima {Model=(011)}
+Estimate { }
+
+
+
+#### Example 4
+  series{title = "Annual Olive Harvest" start = 1950
+          data = (251 271 ... 240)  }
+  arima{model  = ([2] 1 0)}
+  estimate{ }
+
+
+#### Example 5
+  series { title = "Monthly sales"  start = 1976.jan
+           data = (138 128 ... 297) }
+  transform { function = log }
+  regression { variables = const }
+  arima { model  = (0 1 1)12 }
+  estimate { }
+
+#### Example 6
+  series { title = "Monthly sales"  start = 1976.jan
+            data = (138 128 ... 297) }
+transform { function = log }
+regression { variables = (const seasonal)} arima{model =(110)(100)3(001)} estimate { }
+
+
+#### Example 7
+  series { title = "Monthly sales"  start = 1976.jan
+           data = (138 128 ...  297) }
+  transform{ function = log }
+  arima  { model = (0 1 1)(0 1 1)12
+              ma = ( ,1.0f)}
+  estimate { }
+
 ### 7.2 AUTOMDL
 ### 7.3 CHECK
 ### 7.4 COMPOSITE
