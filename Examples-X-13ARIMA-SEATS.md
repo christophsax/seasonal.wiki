@@ -10,7 +10,7 @@ This page collects the R translations of the examples in the X-13ARIMA-SEATS [ma
     arima { model = (0 1 1) }
     estimate { }
 
-in R:
+**R-code:**
 
     seas(AirPassengers,
          arima.model = "(0 1 1)"
@@ -37,7 +37,7 @@ in R:
     Regression { Variables= (seasonal const) } Arima {Model=(011)}
     Estimate { }
 
-in R:
+R-code:
 
     seas(AirPassengers,
          transform.function = "log",
