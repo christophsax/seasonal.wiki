@@ -10,9 +10,10 @@ This page collects the R translations of the examples in the X-13ARIMA-SEATS [ma
     arima { model = (0 1 1) }
     estimate { }
 
-**R-code:**
+R-code:
 
     seas(AirPassengers,
+         method = "x11",
          arima.model = "(0 1 1)"
     )
 
@@ -22,9 +23,10 @@ This page collects the R translations of the examples in the X-13ARIMA-SEATS [ma
              data = (138 128 ... 297) }
     transform { function = log } arima{model =(210)(011)} estimate { }
 
-in R:
+R-code:
 
     seas(AirPassengers,
+         method = "x11",
          transform.function = "log",
          arima.model = "(2 1 0)(0 1 1)"
     )
@@ -40,40 +42,79 @@ in R:
 R-code:
 
     seas(AirPassengers,
+         method = "x11",
          transform.function = "log",
          regression.variables = c("season", "const"),
          arima.model = "(0 1 1)"
     )
 
 #### Example 4
-  series{title = "Annual Olive Harvest" start = 1950
-          data = (251 271 ... 240)  }
-  arima{model  = ([2] 1 0)}
-  estimate{ }
 
+    series{title = "Annual Olive Harvest" start = 1950
+            data = (251 271 ... 240)  }
+    arima{model  = ([2] 1 0)}
+    estimate{ }
+
+R-code:
+
+    seas(AirPassengers,
+         method = "x11",
+         transform.function = "log",
+         regression.variables = c("season", "const"),
+         arima.model = "([2] 1 0)"
+    )
 
 #### Example 5
-  series { title = "Monthly sales"  start = 1976.jan
-           data = (138 128 ... 297) }
-  transform { function = log }
-  regression { variables = const }
-  arima { model  = (0 1 1)12 }
-  estimate { }
+
+    series { title = "Monthly sales"  start = 1976.jan
+             data = (138 128 ... 297) }
+    transform { function = log }
+    regression { variables = const }
+    arima { model  = (0 1 1)12 }
+    estimate { }
+
+R-code:
+
+    seas(AirPassengers,
+         method = "x11",
+         transform.function = "log",
+         regression.variables = c("variables", "const"),
+         arima.model = "(0 1 1)12"
+    )
 
 #### Example 6
-  series { title = "Monthly sales"  start = 1976.jan
-            data = (138 128 ... 297) }
-transform { function = log }
-regression { variables = (const seasonal)} arima{model =(110)(100)3(001)} estimate { }
 
+    series { title = "Monthly sales"  start = 1976.jan
+              data = (138 128 ... 297) }
+    transform { function = log }
+    regression { variables = (const seasonal)} arima{model =(110)(100)3(001)} estimate { }
+
+R-code:
+
+    seas(AirPassengers,
+         method = "x11",
+         transform.function = "log",
+         regression.variables = c("const", "seasonal"),
+         arima.model = "(110)(100)3(001)"
+    )
 
 #### Example 7
-  series { title = "Monthly sales"  start = 1976.jan
-           data = (138 128 ...  297) }
-  transform{ function = log }
-  arima  { model = (0 1 1)(0 1 1)12
-              ma = ( ,1.0f)}
-  estimate { }
+
+    series { title = "Monthly sales"  start = 1976.jan
+             data = (138 128 ...  297) }
+    transform{ function = log }
+    arima  { model = (0 1 1)(0 1 1)12
+                ma = ( ,1.0f)}
+    estimate { }
+
+R-code:
+
+    seas(AirPassengers,
+         method = "x11",
+         transform.function = "log",
+         arima.model = "(0 1 1)(0 1 1)12",
+         arima.ma = "( ,1.0f)"
+    )
 
 ### 7.2 AUTOMDL
 ### 7.3 CHECK
