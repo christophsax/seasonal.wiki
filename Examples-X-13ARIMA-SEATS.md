@@ -4,11 +4,11 @@ This page collects the R translations of the examples in the X-13ARIMA-SEATS [ma
 
 #### Example 1
 
-   series { title  =  "Quarterly Grape Harvest" start = 1950.1
-            period =  4
-            data  = (8997 9401 ... 11346) }
-   arima { model = (0 1 1) }
-   estimate { }
+    series { title  =  "Quarterly Grape Harvest" start = 1950.1
+             period =  4
+             data  = (8997 9401 ... 11346) }
+    arima { model = (0 1 1) }
+    estimate { }
 
 #### Example 2
    series { title = "Monthly sales" start = 1976.jan
