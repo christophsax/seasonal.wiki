@@ -10,19 +10,40 @@ This page collects the R translations of the examples in the X-13ARIMA-SEATS [ma
     arima { model = (0 1 1) }
     estimate { }
 
+in R:
+
+    seas(AirPassengers,
+         arima.model = "(0 1 1)"
+    )
+
 #### Example 2
-   series { title = "Monthly sales" start = 1976.jan
-            data = (138 128 ... 297) }
-transform { function = log } arima{model =(210)(011)} estimate { }
+
+    series { title = "Monthly sales" start = 1976.jan
+             data = (138 128 ... 297) }
+    transform { function = log } arima{model =(210)(011)} estimate { }
+
+in R:
+
+    seas(AirPassengers,
+         transform.function = "log",
+         arima.model = "(2 1 0)(0 1 1)"
+    )
 
 #### Example 3
-  Series { Title = "Monthly Sales"  Start = 1976.jan
-           Data = (138 128 ... 297)  }
-Transform { Function = log }
-Regression { Variables= (seasonal const) } Arima {Model=(011)}
-Estimate { }
 
+    Series { Title = "Monthly Sales"  Start = 1976.jan
+             Data = (138 128 ... 297)  }
+    Transform { Function = log }
+    Regression { Variables= (seasonal const) } Arima {Model=(011)}
+    Estimate { }
 
+in R:
+
+    seas(AirPassengers,
+         transform.function = "log",
+         regression.variables = c("season", "const"),
+         arima.model = "(0 1 1)"
+    )
 
 #### Example 4
   series{title = "Annual Olive Harvest" start = 1950
