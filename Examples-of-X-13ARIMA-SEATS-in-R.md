@@ -1,4 +1,4 @@
-This page collects the R translations of the examples in the X-13ARIMA-SEATS [manual][manual]. It is not yet exhaustive, but will grow over time. If you have reproduced an example, you are invited to add it to the wiki.
+This page collects the R translations of the examples in the X-13ARIMA-SEATS [manual][manual]. It is not yet exhaustive, but will grow over time. If you have reproduced an example, or if you suggest a correction to one of the examples, you are invited to add it to the wiki.
 
 ### 7.1 ARIMA
 
@@ -13,9 +13,11 @@ This page collects the R translations of the examples in the X-13ARIMA-SEATS [ma
 R-code:
 
     seas(AirPassengers,
-         method = "x11",
+         x11 = list(),
          arima.model = "(0 1 1)"
     )
+    
+If the `x11` spec is specified (here, as an empty `list`), the default `seats` spec is automatically removed. 
 
 #### Example 2
 
@@ -26,10 +28,11 @@ R-code:
 R-code:
 
     seas(AirPassengers,
-         method = "x11",
+         x11 = list(),
          transform.function = "log",
          arima.model = "(2 1 0)(0 1 1)"
     )
+
 
 #### Example 3
 
@@ -42,11 +45,12 @@ R-code:
 R-code:
 
     seas(AirPassengers,
-         method = "x11",
+         x11 = list(),
          transform.function = "log",
          regression.variables = c("season", "const"),
          arima.model = "(0 1 1)"
     )
+
 
 #### Example 4
 
@@ -58,7 +62,7 @@ R-code:
 R-code:
 
     seas(AirPassengers,
-         method = "x11",
+         x11 = list(),
          transform.function = "log",
          regression.variables = c("season", "const"),
          arima.model = "([2] 1 0)"
@@ -76,7 +80,7 @@ R-code:
 R-code:
 
     seas(AirPassengers,
-         method = "x11",
+         x11 = list(),
          transform.function = "log",
          regression.variables = c("variables", "const"),
          arima.model = "(0 1 1)12"
@@ -92,7 +96,7 @@ R-code:
 R-code:
 
     seas(AirPassengers,
-         method = "x11",
+         x11 = list(),
          transform.function = "log",
          regression.variables = c("const", "seasonal"),
          arima.model = "(110)(100)3(001)"
@@ -110,23 +114,224 @@ R-code:
 R-code:
 
     seas(AirPassengers,
-         method = "x11",
+         x11 = list(),
          transform.function = "log",
          arima.model = "(0 1 1)(0 1 1)12",
          arima.ma = "( ,1.0f)"
     )
 
 ### 7.2 AUTOMDL
+
+#### Example 1
+
+    series      { title = "Monthly sales"   start = 1976.jan
+                file="ussales.dat"  }
+    regression { variables = (td seasonal) } automdl { }
+    estimate { }
+    x11 {}
+
+R-code:
+
+    seas(AirPassengers, 
+         x11 = list()
+         regression.variables = c("td", "seasonal")
+    )
+    
+If the `x11` spec is specified (here, as an empty `list`), the default `seats` spec is automatically removed. 
+
+#### Example 2
+
+    series      { title = "Monthly sales"
+                  file="ussales.dat" }
+    regression  { variables = td  }
+    start = 1976.jan
+    automdl {
+    diff=(11)
+    maxorder = ( 3, ) }
+    outlier     {   }
+    estimate { } x11 {}
+
+R-code:
+
+    seas(AirPassengers, 
+               x11 = list(),
+               regression.variables = c("td"),
+               automdl.diff = c(1, 1),
+               automdl.maxorder = "3, "
+    )
+    
+Because the second element in the `automdl.maxorder` argument is emptly, it has to be entered as a character string instead of a numeric vector.
+
+#### Example 3
+
+    series      { title = "Monthly sales"
+                  file="ussales.dat" }
+    regression { aictest = td } automdl { savelog = amd } estimate { }
+    x11 {}
+    
+R-code:
+
+    seas(AirPassengers, 
+               x11 = list(),
+               regression.aictest = c("td")
+    )
+    
+No manual modifications of the output should be performed.
+
 ### 7.3 CHECK
+
+Output and diagnostics are handeled by the seasonal package. No manual modifications of this spec should be performed.
+
+
 ### 7.4 COMPOSITE
+
+Currently there is no support for this spec. 
+
 ### 7.5 ESTIMATE
+
+#### Example 1
+
+    series { title = "Monthly Sales" start = 1976.1
+              data = (138 128 ... 297) }
+    regression { variables = seasonal }
+    arima { model = (0,1,1)   ma = (0.25f) }
+    estimate { save = residuals }
+    
+R-code:
+
+    seas(AirPassengers, 
+         x11 = list(),
+         regression.variables = c("seasonal"),
+         arima.model = "(0,1,1)",
+         arima.ma = "0.25f"
+    )
+    
+No manual modifications of the output should be performed.
+    
+#### Example 2 
+    
+    series { title = "Monthly Inventory" start = 1978.12
+              data = (1209 834 ... 1002) }
+    transform { function = log }
+    regression { variables = (td ao1999.01)  }
+    arima { model = (1,1,0)(0,1,1) }
+    estimate { tol = 1e-4  maxiter = 100  exact = ma  save = mdl
+    print = (iterations roots) }
+      
+R-code:
+
+    seas(AirPassengers, 
+         x11 = list(),
+         regression.variables = c("td", "ao1999.01"),
+         arima.model = "(0,1,1)(0,1,1)",
+         arima.ma = "0.25f",
+         estimate.tol = 1e-4,
+         estimate.maxiter = 100,
+         estimate.exact = "ma"
+    )
+    
+#### Example 3
+
+    series { title = "Monthly Inventory" start = 1978.12
+                  data = (1209 834 ... 1002) }
+    transform { function = log }
+    estimate { file = "Inven.mdl"
+         fix = all }
+     
+R-code:
+
+    seas(AirPassengers,
+         regression.variables = c("td", "ao1951.May"),
+          arima.model = "(0 1 0)(0 1 1)",
+          regression.b = c("-0.6551497590E+00f", "-0.1446766266E+01f", 
+                           "-0.1051914831E+01f", "-0.2020760853E+01f", 
+                           "0.1416146773E+01f", "0.1239608635E+01f", 
+                           "0.1016224917E+02f", "0.2310660807E+02f"),
+          arima.ma = c("0.2500000000E+00f"),
+          transform = NULL,
+          regression.aictest = NULL, outlier.types = "none"
+    )
+    
+Instead of using the `.mdl` file as an input, users should directly make a call to `seas`. The R-code above was generated by:
+
+    static(exmaple3, static.coeff = TRUE)
+    
+With `static.coeff = FALSE`, the regressors and the ARIMA model would be fixed, but the coefficients would be estimated.
+
+
 ### 7.6 FORCE
 ### 7.7 FORECAST
 ### 7.8 HISTORY
+
+Currently there is no support for this spec. 
+
 ### 7.9 METADATA
+
+Output and diagnostics are handeled by the seasonal package. No manual modifications of this spec should be performed.
+
 ### 7.10 IDENTIFY
 ### 7.11 OUTLIER
 ### 7.12 PICKMDL
+
+#### Example 1
+    series      { title = "Monthly sales"   start = 1976.jan
+                    data = (138 128  ...  297) }
+    regression { variables = (td seasonal) }
+    pickmdl { mode = fcst file = "nosdiff.mdl" } estimate { }
+    x11 {}
+
+R-code:
+
+    seas(AirPassengers, 
+         x11 = list(),
+         pickmdl.mode = "fcst"
+    )
+    
+If the `x11` spec is specified (here, as an empty `list`), the default `seats` spec is automatically removed. If the `pickmdl` spec is specified, the default `automdl` spec is automatically removed. No manual modifications of the output should be performed.
+
+#### Example 2
+
+    series      { title = "Monthly sales"   start = 1976.jan
+                    data = (138 128  ...  297) }
+    regression  { variables = td }
+    pickmdl     { mode = fcst    file = "nosdiff.mdl"
+                    method = first   fcstlim = 20   qlim = 10
+                    overdiff = 0.99  identify = all }
+    outlier     {  }
+    estimate { } 
+    x11 {}
+    
+R-code:
+
+    seas(AirPassengers, 
+         x11 = list(),
+         regression.variables = "td",
+         pickmdl.mode = "fcst",
+         pickmdl.method = "first",
+         pickmdl.fcstlim = 20,
+         pickmdl.qlim = 10,
+         pickmdl.overdiff = 0.99,
+         pickmdl.identify = "all"
+    )
+    
+#### Example 3
+    series      { title = "Monthly sales"   start = 1976.jan
+                    data = (138 128  ...  297) }
+    regression  { variables = td }
+    pickmdl     { mode = fcst    file = "nosdiff.mdl"
+                    outofsample=yes  }
+    estimate    {   }
+    x11 {}
+    
+R-code:
+
+    seas(AirPassengers, 
+         x11 = list(),
+         regression.variables = "td",
+         pickmdl.mode = "fcst",
+         pickmdl.outofsample = "yes"
+    )
+
 ### 7.13 REGRESSION
 ### 7.14 SEATS
 ### 7.15 SERIES
@@ -141,10 +346,13 @@ R-code:
     Series { File="klaatu.dat" Start = 1976.1 }
     X11 {  }
 
+R-code:
+
     seas(AirPassengers, 
-         method = "x11"
-         )
+         x11 = list()
+    )
     
+If the `x11` spec is specified (here, as an empty `list`), the default `seats` spec is automatically removed. 
 
 #### Example 2
 
@@ -154,12 +362,11 @@ R-code:
 R-code:
     
     seas(AirPassengers, 
-         method = "x11",
          x11.seasonalma = "s3x9", 
          x11.trendma = 23,
          x11regression.variables = "td",
          x11regression.aictest = "td"
-         )
+    )
     
 If the `x11regression` spec is specified, the `regression` spec is automatically removed.
     
@@ -177,7 +384,6 @@ If the `x11regression` spec is specified, the `regression` spec is automatically
 R-code:
       
     seas(AirPassengers, 
-         method = "x11",
          x11.seasonalma = c("s3x3", "s3x3", "s3x5", "s3x5"),
          x11.trendma = 7
     )
@@ -192,10 +398,9 @@ R-code:
     FORECAST {  MAXLEAD=0   }
     X11 {  MODE = ADD  PRINT = ALLTABLES  SIGMALIM = (2.0 3.5)  }
 
-R code:    
+R-code:    
     
     seas(AirPassengers, 
-         method = "x11",
          transform.function = NULL, 
          regression.variables = c("const", "td", "ls1960.may", "ls1960.oct"),
          arima.model = "(0 1 2)(1 1 0)",
@@ -216,10 +421,9 @@ Automatic transformation has to be turned off.
     forecast  { maxlead=12    maxback=12  }
     x11  {  title = ( "Unit Auto Sales"}
 
-R code:    
+R-code:    
       
     seas(AirPassengers, 
-         method = "x11",
          transform.function = NULL, 
          regression.variables = c("const", "td", "ls1960.may", "ls1960.oct"),
          arima.model = "(0 1 2)(1 1 0)",
@@ -245,10 +449,9 @@ R code:
            save = e2
     }
 
-R code:    
+R-code:    
       
     seas(AirPassengers, 
-         method = "x11",
          transform.function = "log", 
          regression.variables = c("ao1956.feb", "ao1958.feb", "ls1960.feb",
                                   "ls1952.nov", "ao1954.feb"),
