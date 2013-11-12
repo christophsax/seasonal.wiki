@@ -24,8 +24,8 @@ download X-13ARIMA-SEATS sourcecode from
 
     http://www.census.gov/ts/x13as/unix/x13assrc.tar.gz
     
-Unpack, change to the directory. Compile with:
+Unpack, change to the directory. Xcode (available in the Appstore) must be installed. Compile with:
 
-    make -f makefile.g77 
+    sudo make -f makefile.g77 
 
 Inspired by: http://www.webmo.net/support/fortran_osx.html
