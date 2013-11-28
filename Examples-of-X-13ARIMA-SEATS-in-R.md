@@ -1,4 +1,4 @@
-This page collects the R translations of the examples in the X-13ARIMA-SEATS [manual][manual]. It is not yet exhaustive, but will grow over time. If you have reproduced an example, or if you suggest a correction to one of the examples, you are invited to add it to the wiki.
+This page collects the R translations of the examples in the X-13ARIMA-SEATS [manual][manual]. It is not yet exhaustive, but will grow over time. If you have reproduced an example, or if you suggest a correction to one of the examples, you are invited to add it to the wiki. All models have been tested and should actually work.
 
 ### 7.1 ARIMA
 
@@ -47,7 +47,7 @@ R-code:
     seas(AirPassengers,
          x11 = list(),
          transform.function = "log",
-         regression.variables = c("season", "const"),
+         regression.variables = c("seasonal", "const"),
          arima.model = "(0 1 1)"
     )
 
@@ -63,8 +63,6 @@ R-code:
 
     seas(AirPassengers,
          x11 = list(),
-         transform.function = "log",
-         regression.variables = c("season", "const"),
          arima.model = "([2] 1 0)"
     )
 
@@ -82,7 +80,7 @@ R-code:
     seas(AirPassengers,
          x11 = list(),
          transform.function = "log",
-         regression.variables = c("variables", "const"),
+         regression.variables = c("const"),
          arima.model = "(0 1 1)12"
     )
 
@@ -99,7 +97,7 @@ R-code:
          x11 = list(),
          transform.function = "log",
          regression.variables = c("const", "seasonal"),
-         arima.model = "(110)(100)3(001)"
+         arima.model = "(1 1 0)(1 0 0)3(0 0 1)"
     )
 
 #### Example 7
@@ -117,8 +115,10 @@ R-code:
          x11 = list(),
          transform.function = "log",
          arima.model = "(0 1 1)(0 1 1)12",
-         arima.ma = "( ,1.0f)"
+         arima.ma = " , 1.0f"
     )
+
+Because the first element in the `arima.ma` argument is emptly, it has to be entered as a character string instead of a numeric vector.
 
 ### 7.2 AUTOMDL
 
@@ -133,7 +133,7 @@ R-code:
 R-code:
 
     seas(AirPassengers, 
-         x11 = list()
+         x11 = list(),
          regression.variables = c("td", "seasonal")
     )
     
@@ -202,7 +202,7 @@ R-code:
     seas(AirPassengers, 
          x11 = list(),
          regression.variables = c("seasonal"),
-         arima.model = "(0,1,1)",
+         arima.model = "0, 1, 1",
          arima.ma = "0.25f"
     )
     
@@ -222,9 +222,10 @@ R-code:
 
     seas(AirPassengers, 
          x11 = list(),
-         regression.variables = c("td", "ao1999.01"),
-         arima.model = "(0,1,1)(0,1,1)",
-         arima.ma = "0.25f",
+         transform.function = "log",
+         regression.variables = c("td", "ao1959.01"),
+         arima.model = "(0 1 1)(0 1 1)",
+         regression.aictest = NULL,
          estimate.tol = 1e-4,
          estimate.maxiter = 100,
          estimate.exact = "ma"
@@ -382,9 +383,11 @@ If the `x11regression` spec is specified, the `regression` spec is automatically
     }
 
 R-code:
-      
+    
+    # we have monthly data
     seas(AirPassengers, 
-         x11.seasonalma = c("s3x3", "s3x3", "s3x5", "s3x5"),
+         x11.seasonalma = c("s3x3", "s3x3", "s3x3", "s3x3", "s3x3", "s3x3",
+         "s3x3", "s3x3", "s3x3", "s3x3", "s3x5", "s3x5"),
          x11.trendma = 7
     )
 
@@ -477,7 +480,7 @@ R-code:
          x11regression.variables = "td"
     )
 
-If the `x11regression` spec is specified, the `regression` spec is automatically removed.
+If the `x11regression` spec is specified, the `regression` spec is automatically disabled.
     
 #### Example 2
     
@@ -498,7 +501,7 @@ R-code:
     
 #### Example 3
     
-Currently, no exogenous variables. 
+
 
 
 [manual]: http://www.census.gov/ts/x13as/docX13AS.pdf "Reference Manual"
