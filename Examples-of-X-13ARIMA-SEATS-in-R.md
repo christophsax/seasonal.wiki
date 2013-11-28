@@ -154,10 +154,10 @@ If the `x11` spec is specified (here, as an empty `list`), the default `seats` s
 R-code:
 
     seas(AirPassengers, 
-               x11 = list(),
-               regression.variables = c("td"),
-               automdl.diff = c(1, 1),
-               automdl.maxorder = "3, "
+         x11 = list(),
+         regression.variables = c("td"),
+         automdl.diff = c(1, 1),
+         automdl.maxorder = "3, "
     )
     
 Because the second element in the `automdl.maxorder` argument is emptly, it has to be entered as a character string instead of a numeric vector.
@@ -172,8 +172,8 @@ Because the second element in the `automdl.maxorder` argument is emptly, it has 
 R-code:
 
     seas(AirPassengers, 
-               x11 = list(),
-               regression.aictest = c("td")
+         x11 = list(),
+         regression.aictest = c("td")
     )
     
 No manual modifications of the output should be performed.
