@@ -1,4 +1,4 @@
-This page collects the R translations of the examples in the X-13ARIMA-SEATS [manual][manual]. It is not yet exhaustive, but will grow over time. If you have reproduced an example, or if you suggest a correction to one of the examples, you are invited to add it to the wiki. All models have been tested and should actually work.
+This page collects the R translations of the examples in the X-13ARIMA-SEATS [manual][manual]. It is not yet exhaustive, but will grow over time. If you have reproduced an example, or if you suggest a correction to one of the examples, you are invited to add it to the wiki. All models have been tested in R.
 
 ### 7.1 ARIMA
 
