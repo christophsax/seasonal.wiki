@@ -261,10 +261,282 @@ With `static.coeff = FALSE`, the regressors and the ARIMA model would be fixed, 
 
 
 ### 7.6 FORCE
+
+#### Example 1
+
+    SERIES  { TITLE="EXPORTS OF TRUCK PARTS" START =1967.1
+             FILE = "X21109.ORI"   }
+    PICKMDL {   }
+    X11  { SEASONALMA = S3X9    }
+    FORCE  {  START = OCTOBER   }
+
+R-code:
+
+    seas(AirPassengers, 
+         pickmdl = list(), 
+         x11.seasonalma = "S3X9",
+         force.start = "oct"
+         )
+
+#### Example 2
+
+    SERIES  { TITLE="EXPORTS OF TRUCK PARTS" START =1967.1
+              FILE = "X21109.ORI"   }
+    PICKMDL {   }
+    X11  { SEASONALMA = S3X9    }
+    FORCE  {  START = OCTOBER
+              TYPE = REGRESS
+              RHO = 0.8
+    }
+
+R-code:
+  
+    seas(AirPassengers, 
+         pickmdl = list(), 
+         x11.seasonalma = "S3X9",
+         force.start = "oct",
+         force.type = "regress",
+         force.rho = 0.8
+    )
+
+#### Example 3
+
+    Series  { Title="Imports Of Truck Engines" Start =1967.1
+              File = "I21110.Ori"   }
+    Pickmdl {   }
+    X11  { Seasonalma = S3X5    }
+    Force  {  Type = None }
+
+R-code:
+  
+    seas(AirPassengers, 
+         pickmdl = list(), 
+         x11.seasonalma = "S3X5",
+         force.type = "none"
+    )
+
 ### 7.7 FORECAST
+
+#### Example 1
+
+    SERIES { TITLE = "Monthly sales"  START = 1976.JAN
+             DATA = (138 128 ... 297) }
+    TRANSFORM { FUNCTION = LOG } REGRESSION { VARIABLES = TD } ARIMA {
+      MODEL = (0 1 1)(0 1 1)12 } FORECAST { }
+
+R-code:
+  
+    seas(AirPassengers, 
+         transform.function = "log", 
+         regression.variables = "td",
+         arima.model = "(0 1 1)(0 1 1)12",
+         forecast = list()
+    )
+
+#### Example 2
+
+    Series { Title = "Monthly Sales"  Start = 1976.jan
+             Data = (138 128 ... 297) }
+    Transform { Function = Log}
+    Regression { Variables = Td }
+    Arima { Model = (0 1 1)(0 1 1)12 }
+    Estimate { }
+    Outlier { }
+    Forecast { Maxlead = 24 }
+
+R-code:
+  
+    seas(AirPassengers, 
+         transform.function = "log", 
+         regression.variables = "td",
+         arima.model = "(0 1 1)(0 1 1)12",
+         forecast.maxlead = 24
+    )
+
+The `estimate` and `outlier` spec are activated by default.
+
+#### Example 3
+
+series { title = "Monthly sales"  start = 1976.jan
+         data = (138 128 ... 297) }
+transform { function = log }
+regression { variables = td }
+arima { model = (0 1 1)(0 1 1)12 }
+estimate { }
+forecast { maxlead = 15
+           probability = .90
+           exclude = 10 }
+
+R-code:
+  
+    seas(AirPassengers, 
+         transform.function = "log", 
+         regression.variables = "td",
+         arima.model = "(0 1 1)(0 1 1)12",
+         forecast.maxlead = 15,
+         forecast.probability = 0.9,
+         forecast.exclude = 10
+    )
+
+
+#### Example 4
+
+    series { title = "Monthly sales"  start = 1976.jan
+             data = (138 128 ... 297)
+             span = ( ,1990.mar) }
+    transform { function = log}
+    regression { variables = td }
+    arima { model = (0 1 1)(0 1 1)12 }
+    estimate { }
+    forecast { maxlead = 24 }
+
+R-code:
+  
+    seas(AirPassengers, 
+         series.span = " ,1958.mar",
+         transform.function = "log", 
+         regression.variables = "td",
+         arima.model = "(0 1 1)(0 1 1)12",
+         forecast.maxlead = 24
+    )
+
+#### Example 5
+
+    series { title = "monthly sales"  start = 2000.jan
+             file = "ussales.dat"     }
+    transform { function = log }
+    regression { variables = td }
+    arima { model = (0 1 1)(0 1 1)12 }
+    forecast {  maxback=12  }
+    x11{   }
+
+R-code:
+  
+    seas(AirPassengers, 
+         transform.function = "log", 
+         regression.variables = "td",
+         arima.model = "(0 1 1)(0 1 1)12",
+         forecast.maxback = 12,
+         x11 = list()
+    )
+
+#### Example 6
+
+    Series { Title = "Monthly Sales"  Start = 1976.jan
+             Data = (138 128 ... 297) }
+    Transform { Function = Log}
+    Regression { Variables = Td }
+    Arima { Model = (0 1 1)(0 1 1)12 }
+    Estimate { }
+    Outlier { }
+    Forecast { Maxlead = 24  Lognormal = Yes }
+
+R-code:
+  
+    seas(AirPassengers, 
+         transform.function = "log", 
+         regression.variables = "td",
+         arima.model = "(0 1 1)(0 1 1)12",
+         forecast.maxlead = 24,
+         forecast.lognormal = "yes"
+    )
+
+
 ### 7.8 HISTORY
 
-Currently there is no support for this spec. 
+#### Example 1
+
+    Series {  Title = "Sales Of Livestock"  Start = 1967.1
+              File = "cattle.ori"  }
+    X11 {  SeasonalMA = S3X9   }
+    History  {  sadjlags = 2  }
+
+
+R-code:
+  
+    seas(AirPassengers, 
+         x11.seasonalma = "S3X9", 
+         history.sadjlags = 2
+    )
+
+#### Example 2
+
+    series     {  title = "Exports of Leather goods"
+                  start = 1969.jul  file = "expleth.dat"  }
+    regression { variables = (const td ls1972.may ls1976.oct) } arima { model=(012)(110) }
+    estimate { }
+    history { estimates = fcst fstep = 1 start=1975.jan }
+
+R-code:
+  
+    seas(AirPassengers, 
+         regression.variables = c("const", "td", "ls1952.may", "ls1956.oct"),
+         arima.model= "(0 1 2)(1 1 0)",
+         x11.seasonalma = "S3X9", 
+         history.estimates = "fcst",
+         history.fstep = 1,
+         history.start = "1955.jan"
+    )
+
+#### Example 3
+
+    series     {  title = "Exports of Leather goods"
+                  start = 1969.jul
+                  file = "expleth.dat" }
+    regression { variables = (const td ls1972.may ls1976.oct) } arima { model=(012)(110) }
+    estimate { }
+    history { estimates = fcst save = r6 start = 1975.jan }
+
+R-code:
+  
+    seas(AirPassengers, 
+         regression.variables = c("const", "td", "ls1952.may", "ls1956.oct"),
+         arima.model= "(0 1 2)(1 1 0)",
+         x11.seasonalma = "S3X9", 
+         history.estimates = "fcst",
+         history.save = "r6",
+         history.start = "1955.jan",
+         dir = "~/tmp"
+    )
+
+Save X-13ARIMA-SEATS output in a directory if you are interested in non supported output.
+
+#### Example 4
+
+    series {  title = "Housing Starts in the Midwest"
+              start = 1967.1
+              file = "hsmwtot.ori"
+              modelspan = (,0.Dec)
+              comptype=add
+    }
+    regression { variables = td } arima{model=(012)(011) }
+    x11 { seasonalMA = S3X3 }
+    history { estimates = (sadj trend) }
+
+
+R-code:
+  
+    seas(AirPassengers, 
+         series.modelspan = ", 0.dec",
+         regression.variables = "td",
+         arima.model= "(0 1 2)(0 1 1)",
+         x11.seasonalma = "S3X9", 
+         history.estimates = c("sadj", "trend"),
+         dir = "~/tmp"
+    )
+
+Save X-13ARIMA-SEATS output in a directory if you are interested in non supported output.
+
+#### Example 5
+
+    composite{ title = "Total Housing Starts in the US"
+               modelspan = (,0.Dec)
+    }
+    regression { variables = td } arima{model=(011)(011) } x11 { seasonalMA = S3X3 }
+    history { estimates = (sadj trend)
+              save = (sar iar trr)  }
+
+Currently there is no support for the composite spec.
 
 ### 7.9 METADATA
 
