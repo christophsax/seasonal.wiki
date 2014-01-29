@@ -185,7 +185,7 @@ Output and diagnostics are handeled by the seasonal package. No manual modificat
 
 ### 7.4 COMPOSITE
 
-Currently there is no support for this spec. 
+The `composite` spec is currently not supported. 
 
 ### 7.5 ESTIMATE
 
@@ -392,13 +392,15 @@ R-code:
 
 R-code:
   
-    seas(AirPassengers, 
-         series.span = " ,1958.mar",
+    seas(window(AirPassengers,  end = c(1958, 3)),
          transform.function = "log", 
          regression.variables = "td",
          arima.model = "(0 1 1)(0 1 1)12",
          forecast.maxlead = 24
     )
+
+- Handling the `series.span` argument with the base funcion `window` is more 
+elegant and R-like.
 
 #### Example 5
 
@@ -454,10 +456,18 @@ R-code:
 
 R-code:
   
-    seas(AirPassengers, 
-         x11.seasonalma = "S3X9", 
-         history.sadjlags = 2
+    m <- seas(AirPassengers, 
+              x11.seasonalma = "S3X9"
     )
+    revisions(m, 
+              history.sadjlags = 2
+              )
+
+For an unknown X-13-ARIMA SEATS related reason, the `S3X9` filter does not work 
+here. 
+
+For the history spec, use `revisions` with the appropriate options on the 
+`"seas"` object.
 
 #### Example 2
 
@@ -469,14 +479,19 @@ R-code:
 
 R-code:
   
-    seas(AirPassengers, 
+    m <- seas(AirPassengers, 
          regression.variables = c("const", "td", "ls1952.may", "ls1956.oct"),
          arima.model= "(0 1 2)(1 1 0)",
-         x11.seasonalma = "S3X9", 
-         history.estimates = "fcst",
-         history.fstep = 1,
-         history.start = "1955.jan"
+         x11.seasonalma = "S3X9"
     )
+    revisions(m, 
+              history.estimates = "fcst",
+              history.fstep = 1,
+              history.start = "1955.jan"
+    )
+
+For the history spec, use `revisions` with the appropriate options on the 
+`"seas"` object.
 
 #### Example 3
 
@@ -489,17 +504,23 @@ R-code:
 
 R-code:
   
-    seas(AirPassengers, 
+    m <- seas(AirPassengers, 
          regression.variables = c("const", "td", "ls1952.may", "ls1956.oct"),
          arima.model= "(0 1 2)(1 1 0)",
-         x11.seasonalma = "S3X9", 
-         history.estimates = "fcst",
-         history.save = "r6",
-         history.start = "1955.jan",
-         dir = "~/tmp"
     )
 
-Save X-13ARIMA-SEATS output in a directory if you are interested in non supported output.
+    revisions(m, 
+              history.estimates = "fcst",
+              history.save = "r6",
+              history.start = "1955.jan",
+              dir = "~/userdir"
+    )
+
+For the history spec, use `revisions` with the appropriate options on the 
+`"seas"` object.
+If you are interested in non-supported output tables, use the `dir` argument to 
+copy the X-13ARIMA-SEATS output files to a user defined directory (see `?seas`).
+
 
 #### Example 4
 
@@ -513,7 +534,6 @@ Save X-13ARIMA-SEATS output in a directory if you are interested in non supporte
     x11 { seasonalMA = S3X3 }
     history { estimates = (sadj trend) }
 
-
 R-code:
   
     seas(AirPassengers, 
@@ -525,7 +545,9 @@ R-code:
          dir = "~/tmp"
     )
 
-Save X-13ARIMA-SEATS output in a directory if you are interested in non supported output.
+Output and diagnostics are handeled by the seasonal package. 
+If you are interested in non-supported output tables, use the `dir` argument to 
+copy the X-13ARIMA-SEATS output files to a user defined directory (see `?seas`).
 
 #### Example 5
 
@@ -536,14 +558,105 @@ Save X-13ARIMA-SEATS output in a directory if you are interested in non supporte
     history { estimates = (sadj trend)
               save = (sar iar trr)  }
 
-Currently there is no support for the composite spec.
+R-code:
+  
+    seas(AirPassengers, 
+         regression.variables = "td",
+         arima.model= "(0 1 2)(0 1 1)",
+         x11.seasonalma = "S3X9", 
+         history.estimates = c("sadj", "trend"),
+         dir = "~/userdir"
+    )
+
+The `composite` spec is currently not supported. 
 
 ### 7.9 METADATA
 
-Output and diagnostics are handeled by the seasonal package. No manual modifications of this spec should be performed.
+Output and diagnostics are handeled by the seasonal package. No need to use this spec.
 
 ### 7.10 IDENTIFY
+
+For ACFs and PACF, use the R functions `acf` and `pacf` on the series of interest. 
+If you are interested in non-supported output tables, use the `dir` argument to 
+copy the X-13ARIMA-SEATS output files to a user defined directory (see `?seas`).
+
 ### 7.11 OUTLIER
+
+#### Example 1
+
+    series {  title = "Monthly sales"  start = 1976.jan
+              data = (138 128 ... 297) }
+    arima {   model = (0 1 1)(0 1 1)12 }
+    outlier { lsrun = 5  types=(ao ls) }
+
+R-code:
+  
+    seas(AirPassengers, 
+         arima.model= "(0 1 1)(0 1 1)12",
+         outlier.lsrun = 5, 
+         outlier.types = c("ao", "ls")
+    )
+
+#### Example 2
+
+    Series { Title = "Monthly Sales"  Start = 1976.Jan
+             Data = (138 128 ... 297)
+             Span = (1980.Jan, 1992.Dec) }
+    Regression { Variables = (LS1981.Jun LS1990.Nov) }
+    Arima { Model = (0 1 1)(0 1 1)12 }
+    Estimate {  }
+    Outlier { Types = AO   Method = Addall  Critical = 4.0  }
+
+R-code:
+  
+    seas(window(AirPassengers, start = c(1950, 1), end = c(1959, 12)), 
+         regression.variables = c("ls1951.jun", "ls1952.nov"),
+         arima.model= "(0 1 1)(0 1 1)12",
+         outlier.lsrun = 5, 
+         outlier.types = "ao",
+         outlier.method = "addall",
+         outlier.critical = 4
+    )
+
+
+#### Example 3
+
+    series { title = "Monthly sales"  start = 1976.jan
+             data = (138 128 ... 297)
+             span = (1980.jan, 1992.dec) } arima{ model=(011)(011)12}
+    estimate { }
+    outlier { types = ls
+              critical = 3.0
+              lsrun = 2
+              span = (1987.jan, 1988.dec) }
+
+R-code:
+  
+    seas(window(AirPassengers, start = c(1950, 1), end = c(1959, 12)
+         outlier.types = "ls",
+         outlier.critical = 3,
+         outlier.lsrun = 2, 
+         outlier.span = "1953.jan, 1958.dec"
+    )
+
+#### Example 4
+
+    series { title = "Monthly sales"  start = 1976.jan
+             data = (138 128 ... 297)
+             span = (1980.jan, 1992.dec) } arima{model =(011)(011)12}
+    estimate { }
+    outlier { critical = (3.0, 4.5, 4.0)
+              types = all }
+
+R-code:
+  
+    seas(window(AirPassengers, start = c(1950, 1), end = c(1959, 12), 
+         arima.model= "(0 1 1)(0 1 1)12",
+         outlier.critical = c(3, 4.5, 4)
+         outlier.types = "all"
+    )
+
+
 ### 7.12 PICKMDL
 
 #### Example 1
@@ -607,9 +720,445 @@ R-code:
 
 ### 7.13 REGRESSION
 ### 7.14 SEATS
+
+# Example 1 
+
+    SERIES  { TITLE="EXPORTS OF TRUCK PARTS"
+              START =1987.1
+              FILE = "X21109.ORI"
+              PERIOD = 12
+    }
+    TRANSFORM {  FUNCTION = AUTO  }
+    REGRESSION {  AICTEST = TD  }
+    AUTOMDL {   }
+    OUTLIER {  TYPES = (AO LS TC)  }
+    FORECAST {  MAXLEAD = 36  }
+    SEATS  { SAVE = S11  }
+
+R-code:
+  
+    seas(AirPassengers, 
+         regression.aictest = "td",
+         outlier.types = c("ao", "ls", "tc"),
+         forecast.maxlead = 36
+    )
+
+`transform.function = "auto"`, and `automdl = list()` and `seats = list()` are activated by default.
+
+# Example 2 
+
+    Series  { Title="Quarterly Exports Of Mangos"
+              Start =1990.1  File = "Xmango.Ori"  Period = 4 }
+    Transform { Function = Log } Regression { Aictest = Td } Arima{ Model=(011)(011) } Forecast { Maxlead = 12 }
+    Seats {  Finite = yes
+             Save = ( Squaredgainsaconc Timeshiftsaconc )
+             Savelog = Overunderestimation
+    }
+    History { Estimates = (Sadj Trend)
+              Save = ( Sarevisions Trendrevisions )
+    }
+
+R-code:
+  
+    m <- seas(AirPassengers, 
+              regression.aictest = "td",
+              arima.model = "(0 1 1)(0 1 1)",
+              forecast.maxlead = 12,
+              seats.finite = "yes"
+    )
+    revisions(m, 
+              history.estimates = c("sadj", "trend"),
+              history.save = c("sarevisions", "trendrevisions"),
+              dir = "~/userdir"
+    )
+
+If you are interested in non-supported output tables, use the `dir` argument to 
+copy the X-13ARIMA-SEATS output files to a user defined directory (see `?seas`).
+
+For the history spec, use `revisions` with the appropriate options on the 
+`"seas"` object.
+
+
+# Example 3 
+
+    Series  { Title="Model based adjustment of Bimonthly exports"
+              Start = 1995.1  File = "Xports6.Ori"  Period = 6 }
+    Transform { Function = Log } Regression { Variables = Td } Arima{ Model=(011)(011) } Outlier { types = (ao ls tc) } Forecast { Maxlead = 18 }
+    Seats {  save = (S11 S10 S12)  }
+
+R-code:
+  
+    # bimonthly data
+    require(tempdisagg)
+    AirPassengersBM <- ta(AirPassengers, to = 6)
+    m <- seas(AirPassengersBM, 
+         regression.aictest = NULL,
+         outlier.types = c("ao", "ls", "tc"),
+         forecast.maxlead = 18
+    )
+    final(m)  # BUG: this has freq 12
+
+X-13ARIMA-SEATS needs monthly or quarterly data for trading day.
+
 ### 7.15 SERIES
+
+#### Example 1
+
+    series{
+      title = "A Simple Example"
+      start = 1967.jan    # period defaults to 12
+    data=(480 467 514 505 534 546 539 541 551 537 584 854 522 506 558 538 605 583 607 624 570 609 675 861 .
+          .
+          .
+          1684 1582 1512 1508 1574 2303 1425 1386) }
+
+R-code:
+  
+    seas(AirPassengers)
+
+Time series specification is handled by `seasonal`. No manual input needed.
+
+#### Example 2
+
+    series { data = (879 899 985 ...)   # There are 216 data values
+             start = 1940.1              #       ending in 1993.4
+             period = 4                # Quarterly series
+             span = (1946.1, 1990.4)  }
+
+R-code:
+  
+    seas(window(AirPassengers, start = c(1950, 1), end = c(1959, 12))
+
+Handling the `series.span` argument with the base funcion `window` is more 
+elegant and R-like.
+
+
+#### Example 3
+
+    SERIES{ TITLE = "Monthly data in an X-11 format"
+            PERIOD = 12
+            FILE = "C:\DATA\SALES1.DAT"    # a DOS path and file
+            PRECISION = 1
+            FORMAT = "1r" }
+
+R-code:
+  
+    seas(AirPassengers)
+
+Time series specification is handled by `seasonal`. No manual input needed.
+
+
+#### Example 4
+
+    series {title = "Data read correctly in with trimzero = no"
+            start = 1980.2   period = 12
+            file = "example4.new" }    # file is in current directory
+
+R-code:
+  
+    seas(AirPassengers)
+
+Time series specification is handled by `seasonal`. No manual input needed.
+
+#### Example 5
+
+    SERIES{  TITLE = "Monthly data in a datevalue format"
+             PERIOD = 12
+             FILE = "C:\DATA\SALES1.EDT"    # a DOS path and file
+             FORMAT = "DATEVALUE"  TYPE = FLOW }
+
+R-code:
+  
+    seas(AirPassengers,
+         series.type = "flow"
+         )
+
+#### Example 6
+
+    SERIES{  TITLE = "Monthly data in a datevalue format"
+             PERIOD = 12
+             Example 6
+             Example 7
+             This example shows how the X-13ARIMA-SEATS program handles missing data. The same data format is used as in the previous two examples, except a missing value code is inserted for January of 1990:
+               FILE = "C:\DATA\SALES1.EDT"
+             FORMAT = "DATEVALUE"
+             COMPTYPE = ADD
+             DECIMALS = 2
+             MODELSPAN = (,1992.DEC)
+    }
+
+R-code:
+  
+    seas(window(AirPassengers, end = c(1992, 12)))
+
+- Handling the `series.span` argument with the base funcion `window` is more 
+elegant and R-like.
+- The `composite` spec is currently not supported. Defining `comptype` has no 
+ueseful effect.
+
+
+#### Example 7
+
+    SERIES{ TITLE = "Monthly data in a date-value format"
+            PERIOD = 12
+            FILE = "C:\DATA\SALES1.EDT"    # a DOS path and file
+            FORMAT = "DATEVALUE"
+    }
+
+R-code:
+  
+    seas(AirPassengers)
+
+- Time series specification is handled by `seasonal`. No manual input needed.
+
+#### Example 8
+
+
+
+SERIES{ TITLE = "Monthly data in a file saved by \thisprogram\ "
+        PERIOD = 12
+        FILE = "C:\DATA\SALES1.A11"    # a DOS path and file
+        FORMAT = "X13SAVE" }
+
+R-code:
+  
+    seas(AirPassengers)
+
+Time series specification is handled by `seasonal`. No manual input needed.
+
+#### Example 9
+
+SERIES{  TITLE = "Monthly data in the comma variant of datevalue format"
+         PERIOD = 12
+         FILE = "C:\DATA\SALES1C.EDT"    # a DOS path and file
+         FORMAT = "DATEVALUECOMMA"  }
+
+R-code:
+  
+    seas(AirPassengers)
+
+Time series specification is handled by `seasonal`. No manual input needed.
+
+
 ### 7.16 SLIDINGSPANS
+
+#### Example 1
+
+    SERIES { FILE = "TOURIST.DAT"   START = 1976.1   }
+    X11 {   SEASONALMA = S3X9    }
+    SLIDINGSPANS {    }
+
+R-code:
+  
+    m <- seas(AirPassengers, 
+              x11.seasonalma = "S3X9"
+    )
+    slidingspans(m)
+
+For the slidingspans spec, use `slidingspans` with the appropriate options on 
+the `"seas"` object.
+
+
+#### Example 2
+
+    Series       {
+      File = "qstocks.dat"
+      Start = 1967.1
+      Title = "Quarterly stock prices on NASDAC"
+      Freq = 4
+    }
+    X11 {
+      Seasonalma = (  S3x9 S3x9 S3x5 S3x5  )
+      Trendma = 7
+      Mode = Logadd
+    }
+    Slidingspans {
+      cutseas = 5.0
+      cutchng = 5.0
+    }
+
+R-code:
+  
+    m <- seas(AirPassengers, 
+              x11.seasonalma = c("S3x9", "S3x9", "S3x5"),
+              x11.trendma = 7,
+              x11.mode = "logadd"
+    )
+    slidingspans(m, 
+                 slidingspans.cutseas = 5,
+                 slidingspans.cutchng = 5
+    )
+
+For the slidingspans spec, use `slidingspans` with the appropriate options on 
+the `"seas"` object.
+
+#### Example 3
+    
+    series {  title = "Number of employed machinists - X-11"
+              start = 1980.jan  file = "machine.emp"
+    }
+    regression { variables = (const td rp82.may-82.oct) } arima {model=(012)(011)}
+    outlier {}
+    estimate {}
+    check {}
+    forecast {}
+    x11 { mode = add save = d11}
+    slidingspans { outlier = keep
+                   length = 144 }
+
+R-code:
+  
+    m <- seas(AirPassengers, 
+              regression.variables = c("const", "td", "rp1952.may-1952.oct"),
+              arima.model = "(0 1 2)(0 1 1)",
+              x11.mode = "add",
+              transform.function = "none"
+    )
+    slidingspans(m, 
+                 slidingspans.outlier = "keep",
+                 slidingspans.length = 50
+    )
+
+For the slidingspans spec, use `slidingspans` with the appropriate options on 
+the `"seas"` object.
+
+#### Example 4
+
+    series {  title = "Number of employed machinists - SEATS"
+              start = 1980.jan  file = "machine.emp"
+    }
+    regression { variables = (const td rp82.may-82.oct) } arima {model=(012)(011)}
+    outlier {}
+    estimate {}
+    check {}
+    forecast {}
+    seats { save = s11 }
+    slidingspans { outlier = keep
+                   length = 144 }
+
+R-code:
+  
+    m <- seas(AirPassengers, 
+              regression.variables = c("const", "td", "rp1952.may-1952.oct"),
+              arima.model = "(0 1 2)(0 1 1)"
+    )
+    slidingspans(m, 
+                 slidingspans.outlier = "keep",
+                 slidingspans.length = 50
+    )
+
+For the slidingspans spec, use `slidingspans` with the appropriate options on 
+the `"seas"` object.
+
+#### Example 5
+
+    series { title = "Cheese Sales in Wisconsin"
+             file = "cheez.fil"   start = 1975.1   }
+    transform { function = log }
+    regression { variables = (const seasonal tdnolpyear) } arima{ model=(310) }
+    forecast { maxlead = 60 }
+    x11 { save = seasonal appendfcst = yes } slidingspans { fixmdl = no }
+
+R-code:
+
+    m <- seas(AirPassengers, 
+              transform.function = "log",
+              regression.variables = c("const", "seasonal", "tdnolpyear"),
+              arima.model = "(3 1 0)",
+              x11.appendfcst = "yes"
+    )
+    slidingspans(m, 
+                 slidingspans.fixmdl = "no"
+    )
+
+For the slidingspans spec, use `slidingspans` with the appropriate options on 
+the `"seas"` object.
+
+#### Example 6
+
+    Series       {
+      File = "qstocks.dat"
+      Start = 1987.1
+      Title = "Quarterly stock prices on NASDAC"
+      Freq = 4
+    }
+    X11 {
+      Seasonalma = S3x9
+    }
+    Slidingspans {
+      Length = 40
+      Numspans = 3 }
+
+R-code:
+  
+    m <- seas(AirPassengers, 
+              x11.seasonalma = "S3X9"
+    )
+    slidingspans(m, 
+                 slidingspans.length = 40,
+                 slidingspans.numspans = 3
+    )
+
+For the slidingspans spec, use `slidingspans` with the appropriate options on 
+the `"seas"` object.
+
+
 ### 7.17 SPECTRUM
+
+#### Example 1
+
+    series{ title = "Spectrum analysis of Building Permits Series"
+            start = 1967.Jan
+            file = "permits.dat"
+            format = "(12f6.0)"
+            print = none
+    } transform{
+      function = log
+      print = none }
+    spectrum{
+      start = 1987.Jan
+      print = (none +specorig)
+      savelog = all
+    }
+
+R-code:
+      
+    m <- seas(AirPassengers, 
+              transform.function = "log"
+    )
+    out(m, 
+        spectrum.start = "1952.jan",
+        spectrum.print = c("none", "+specorig")
+    )
+
+For spectral plots, use the R function `spectrum` on the series of interest. 
+If you are interested in specific outputs from the spectrum spec, you can 
+analyze the X-13ARIMA-SETATS main output file with the `out` function, adding 
+the appropriate options.
+
+#### Example 2
+
+    composite {  title="TOTAL ONE-FAMILY Housing Starts"
+                 name="C1FTHS" save=(indseasonal) }
+    x11 { seasonalma=(s3x9)
+          title="Composite adj. of 1-Family housing starts"
+          save=(D10) }
+    spectrum { savelog = (indpeaks indqs)
+               type = periodogram
+               save = is1 }
+
+R-code:
+  
+    m <- seas(AirPassengers, 
+              transform.function = "log"
+    )
+    out(m, 
+        spectrum.start = "1952.jan",
+        spectrum.print = c("none", "+specorig")
+    )
+
+The `composite` spec is currently not supported. 
+
 ### 7.18 TRANSFORM
 ### 7.19 X11
 
@@ -676,7 +1225,7 @@ R-code:
 R-code:    
     
     seas(AirPassengers, 
-         transform.function = NULL, 
+         transform.function = "none", 
          regression.variables = c("const", "td", "ls1960.may", "ls1960.oct"),
          arima.model = "(0 1 2)(1 1 0)",
          forecast.maxlead = 0,
