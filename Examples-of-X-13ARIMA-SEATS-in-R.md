@@ -399,6 +399,8 @@ R-code:
          forecast.maxlead = 24
     )
 
+Remark(s):
+  
 - Handling the `series.span` argument with the base funcion `window` is more 
 elegant and R-like.
 
@@ -463,10 +465,10 @@ R-code:
               history.sadjlags = 2
               )
 
-For an unknown X-13-ARIMA SEATS related reason, the `S3X9` filter does not work 
+Remark(s):
+- For an unknown X-13-ARIMA SEATS related reason, the `S3X9` filter does not work 
 here. 
-
-For the history spec, use `revisions` with the appropriate options on the 
+- For the history spec, use `revisions` with the appropriate options on the 
 `"seas"` object.
 
 #### Example 2
@@ -490,7 +492,8 @@ R-code:
               history.start = "1955.jan"
     )
 
-For the history spec, use `revisions` with the appropriate options on the 
+Remark(s):
+- For the history spec, use `revisions` with the appropriate options on the 
 `"seas"` object.
 
 #### Example 3
@@ -516,9 +519,10 @@ R-code:
               dir = "~/userdir"
     )
 
-For the history spec, use `revisions` with the appropriate options on the 
+Remark(s):
+- For the history spec, use `revisions` with the appropriate options on the 
 `"seas"` object.
-If you are interested in non-supported output tables, use the `dir` argument to 
+- If you are interested in non-supported output tables, use the `dir` argument to 
 copy the X-13ARIMA-SEATS output files to a user defined directory (see `?seas`).
 
 
@@ -545,8 +549,9 @@ R-code:
          dir = "~/tmp"
     )
 
-Output and diagnostics are handeled by the seasonal package. 
-If you are interested in non-supported output tables, use the `dir` argument to 
+Remark(s):
+- Output and diagnostics are handeled by the seasonal package. 
+- If you are interested in non-supported output tables, use the `dir` argument to 
 copy the X-13ARIMA-SEATS output files to a user defined directory (see `?seas`).
 
 #### Example 5
@@ -572,12 +577,14 @@ The `composite` spec is currently not supported.
 
 ### 7.9 METADATA
 
-Output and diagnostics are handeled by the seasonal package. No need to use this spec.
+Remark(s):
+- Output and diagnostics are handeled by the seasonal package. No need to use this spec.
 
 ### 7.10 IDENTIFY
 
-For ACFs and PACF, use the R functions `acf` and `pacf` on the series of interest. 
-If you are interested in non-supported output tables, use the `dir` argument to 
+Remark(s):
+- For ACFs and PACF, use the R functions `acf` and `pacf` on the series of interest. 
+- If you are interested in non-supported output tables, use the `dir` argument to 
 copy the X-13ARIMA-SEATS output files to a user defined directory (see `?seas`).
 
 ### 7.11 OUTLIER
@@ -672,8 +679,9 @@ R-code:
          x11 = list(),
          pickmdl.mode = "fcst"
     )
-    
-If the `x11` spec is specified (here, as an empty `list`), the default `seats` spec is automatically removed. If the `pickmdl` spec is specified, the default `automdl` spec is automatically removed. No manual modifications of the output should be performed.
+ 
+Remark(s):
+- If the `x11` spec is specified (here, as an empty `list`), the default `seats` spec is automatically removed. If the `pickmdl` spec is specified, the default `automdl` spec is automatically removed. No manual modifications of the output should be performed.
 
 #### Example 2
 
@@ -743,7 +751,9 @@ R-code:
          forecast.maxlead = 36
     )
 
-`transform.function = "auto"`, and `automdl = list()` and `seats = list()` are activated by default.
+Remark(s):
+- `transform.function = "auto"`, and `automdl = list()` and `seats = list()` are 
+         activated by default.
 
 # Example 2 
 
@@ -772,10 +782,10 @@ R-code:
               dir = "~/userdir"
     )
 
-If you are interested in non-supported output tables, use the `dir` argument to 
+Remark(s):
+- If you are interested in non-supported output tables, use the `dir` argument to 
 copy the X-13ARIMA-SEATS output files to a user defined directory (see `?seas`).
-
-For the history spec, use `revisions` with the appropriate options on the 
+- For the history spec, use `revisions` with the appropriate options on the 
 `"seas"` object.
 
 
