@@ -2,7 +2,6 @@ This document collects the examples from the official X-13ARIMA-SEATS [manual][m
 
 
 
-
 ## 7.1 ARIMA
 
 
