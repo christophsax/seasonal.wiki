@@ -1835,18 +1835,19 @@ the appropriate options.
 
 #### R-code:
   
-    # transform
-    tf <- rnorm(144)
-    AirPassengers.tf <- AirPassengers * tf
+    # adjustment series
+    tf <- ts(runif(250), start = c(1945, 1), frequency = 12)
     
-    m <- seas(AirPassengers.tf)
-    
-    # transform back
-    final(m) / tf
-    
+    m <- seas(AirPassengers, 
+              transform.xreg = tf,
+              transform.mode = "ratio",
+              transform.adjust = "lom",
+              transform.function = "log",
+              regression.aictest = NULL
+              )
 
 #### Remark(s):
-- Transformation with user supplied data is currently not supported. However, a manual transform can be done in directly in R.
+- Length-of-month prior adjustment cannot be specified when td is given in the aictest argument of the regression spec
 
 
 ### Example 2
@@ -1864,7 +1865,7 @@ the appropriate options.
     
 
 #### Remark(s):
-- transform.function = "auto"` is the default setting in `seas`.
+- `transform.function = "auto"` is the default setting in `seas`.
 
 
 ### Example 3
@@ -1880,14 +1881,13 @@ the appropriate options.
                   
 #### R-code:
   
+    # adjustment series
+    tf <- ts(runif(250), start = c(1945, 1), frequency = 12)
+    
     m <- seas(AirPassengers, 
+              transform.xreg = tf,
               transform.function = "log"
-    )
-    
-    
-#### Remark(s):
-- Transformation with user supplied data is currently not supported. However, a manual transform can be done in directly in R.
-
+              )
 
 ### Example 4
 
@@ -1906,14 +1906,15 @@ the appropriate options.
                   
 #### R-code:
   
+  
+    # adjustment series
+    tf <- ts(runif(250), start = c(1945, 1), frequency = 12)
+    
     m <- seas(AirPassengers, 
+              transform.xreg = tf,
+              transform.type = "temporary",
               transform.function = "log"
-    )
-    
-    
-#### Remark(s):
-- Transformation with user supplied data is currently not supported. However, a manual transform can be done in directly in R.
-
+              )
 
 ### Example 5
 
@@ -1948,15 +1949,20 @@ the appropriate options.
                   
 #### R-code:
   
+  
+    # temporary and permanent adjustment
+    cpi <- ts(runif(250), start = c(1945, 1), frequency = 12)
+    strike <- ts(runif(250), start = c(1945, 1), frequency = 12)
+    
     m <- seas(AirPassengers, 
-              transform.power = 0.3333
-    )
-    
-    
+              transform.xreg = cbind(cpi, strike),
+              transform.type = c("temporary", "permanent"),
+              transform.function = "log"
+              )
+  
+
 #### Remark(s):
-- Transformation with user supplied data is currently not supported. However, a manual transform can be done in directly in R.
-
-
+- This is currently not working.
 
 
 ### Example 7
@@ -1966,8 +1972,8 @@ the appropriate options.
             start = 1978.jan
             }
      transform {function = auto
-                aicdiff = 0.0
-               }
+            aicdiff = 0.0
+            }
                   
 #### R-code:
   
@@ -2184,7 +2190,7 @@ the appropriate options.
     easter2 <- genhol(easter, start = 0, end = 5, frequency = 12)
     seas(AirPassengers, 
          x11 = list(),
-         xreg = cbind(easter1, easter2),  
+         x11regression.xreg = cbind(easter1, easter2),  
          x11regression.aictest = "td",
          x11regression.usertype = "holiday",
          outlier = NULL
