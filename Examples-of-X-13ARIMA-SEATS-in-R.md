@@ -9,7 +9,19 @@ This document collects the examples from the official X-13ARIMA-SEATS [manual][m
 - [7.5 ESTIMATE](#wiki-75-estimate)
 - [7.6 FORCE](#wiki-76-force)
 - [7.7 FORECAST](#wiki-77-forecast)
-
+- [7.8 HISTORY](#wiki-78-history)
+- [7.9 METADATA](#wiki-79-metadata)
+- [7.10 IDENTIFY](#wiki-710-identify)
+- [7.11 OUTLIER](#wiki-711-outlier)
+- [7.12 PICKMDL](#wiki-712-pickmdl)
+- [7.13 REGRESSION](#wiki-713-regression)
+- [7.14 SEATS](#wiki-714-seats)
+- [7.14 SERIES](#wiki-714-series)
+- [7.14 SLIDINGSPANS](#wiki-714-slidingspans)
+- [7.14 SPECTRUM](#wiki-714-spectrum)
+- [7.14 TRANSFORM](#wiki-714-transform)
+- [7.14 X11](#wiki-714-x11)
+- [7.14 X11REGRESSION](#wiki-714-x11regression)
 
 ## 7.1 ARIMA
 
@@ -298,7 +310,7 @@ copy the X-13ARIMA-SEATS output files to a user defined directory (see `?seas`).
 
     static(exmaple3, static.coeff = TRUE)
 
-With `static.coeff = FALSE`, the regressors and the ARIMA model would be fixed, but the coefficients would be estimated.
+With `static.coeff = FALSE`, the regressors and the ARIMA model is fixed, but the coefficients are estimated.
 - `regression.aictest` has to be turned of for fully manual variable specification.
 
 
@@ -1965,14 +1977,13 @@ the appropriate options.
 #### R-code:
 
     seas(AirPassengers,
+         x11 = list(),
          x11regression.variables = "td"
     )
 
 #### Remark(s):
 - If the `x11regression` spec is specified, the `regression` spec is automatically disabled.
     
-
-
 
 
 ### Example 2
@@ -1987,18 +1998,162 @@ the appropriate options.
 #### R-code:
 
     seas(AirPassengers,
-         regression = NULL,
+         x11 = list(),
          x11regression.variables = "td",
          x11regression.aictest = c("td", "easter")
     )
     
-
-
-
+#### Remark(s):
+- If the `x11regression` spec is specified, the `regression` spec is automatically disabled.
+    
 
 ### Example 3
     
+    series {
+        file = "ukclothes.dat"
+        start = 1985.Jan
+     }
+     x11 {  }
+     x11regression{
+        variables = td
+        outler = 4.0
+        user = (easter1 easter2)  file = "ukeaster.dat"
+        usertype = holiday        start = 1980.Jan
+    }
+
+
+#### R-code:
+
+    data(holiday)
+    easter1 <- genhol(easter, start = -10, end = -1, frequency = 12)
+    easter2 <- genhol(easter, start = 0, end = 5, frequency = 12)
+    seas(AirPassengers, 
+         x11 = list(),
+         xreg = cbind(easter1, easter2),  
+         x11regression.aictest = "td",
+         x11regression.usertype = "holiday",
+         outlier = NULL
+         )
+
+
+ 
+#### Remark(s):
+- For an unknown X-13-ARIMA SEATS related reason, the regressors in the `x11regression` spec do not apperar in the output.
+
+
+### Example 4
+    
+    series {
+        file = "nzstarts.dat"  start = 1980.Jan
+     }
+     x11 {  }
+     x11regression{
+        variables = td
+        tdprior = (1.4 1.4 1.4 1.4 1.4 0.0 0.0)
+    }
+
+
+#### R-code:
+
+
+    seas(AirPassengers, 
+         x11regression.variables = "td",
+         x11regression.tdprior = c(1.4, 1.4, 1.4, 1.4, 1.4, 0.0, 0.0),
+         transform.function = "log"
+    )
+
+#### Remark(s):
+- Prior Trading Day weights can only be specified for a multiplicative or log-additive seasonal adjustment.
+    
+  
+### Example 5
+    
+    series{
+    format = ’2R’
+    title = ’MIDWEST ONE FAMILY Housing Starts’
+    name = ’CMW1HS’
+    file = ’cmw1hs.ori’
+    span = (1964.01,1989.03)
+    }
+    x11{   }
+    x11regression{
+    variables = (td easter[8])
+    b = (  0.4453f  0.8550f -0.3012f  0.2717f
+          -0.1705f  0.0983f -0.0082)
+        }
+
+
+#### R-code:
+
+    seas(AirPassengers, 
+         x11 = list(),
+         x11regression.variables = c("td", "easter[8]"),
+         x11regression.critical = 5, 
+         x11regression.b = c("0.4453f", "0.8550f", "-0.3012f", "0.2717f", 
+                             "-0.1705f", "0.0983f", "-0.0082")
+         )
+         
+
+#### Remark(s):
+- For an unknown X-13-ARIMA SEATS related reason, the regressors in the `x11regression` spec do not apperar in the output.
+
+
+### Example 6
+    
+    series{
+        title = ’Motor Home Sales’
+        start = 1967.1
+        span = (1972.1, )
+        name = ’SB0562’
+        file = ’C:\final.x12\T0B05601.TXT’
+        format = ’2L’
+       }
+    X11REGRESSION {  variables = ( td/1990.1/
+       easter[8]  labor[10] thank[10] ) }
+    x11{
+        seasonalma = x11default
+        sigmalim = (1.8 2.8)
+        appendfcst = YES
+        save = (D11 D16)
+    }
+
+#### R-code:
+
+    seas(AirPassengers, 
+         x11regression.variables = c("td/1950.1/", "easter[8]", 
+                                     "labor[10]", "thank[10]"),
+         x11.seasonalma = "x11default",
+         x11.sigmalim = c(1.8, 2.9),
+         x11.appendfcst = "yes",
+         )
+         
+
+#### Remark(s):
+- For an unknown X-13-ARIMA SEATS related reason, the regressors in the `x11regression` spec do not apperar in the output.
+
+
+### Example 7
+    
+    series{ title = "Automobile Sales"
+            file = "carsales.dat"
+            start = 1975.Jan }
+    transform{ function = log }
+    regression{ variables = (const)
+                user = (strike80 strike85 strike90)
+                file = "strike.dat"
+                format = "(3f12.0)" }
+    arima{ model = (0 1 1)(0 1 1)12 }
+    x11{  title = ("Car Sales in US"
+                   "Adjust for strikes in 80, 85, 90")
+          save = seasonal appendfcst = yes
+          }
+    x11regression{   variables = ( td easter[8] )  }
+
+
+#### Remark(s):
+- Currently, x11regression and regression are mutually exclusive. That should be changed.
 
 
 
+    
 [manual]: http://www.census.gov/ts/x13as/docX13AS.pdf "Reference Manual"
