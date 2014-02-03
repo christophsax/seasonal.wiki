@@ -2,19 +2,13 @@ This document collects the examples from the official X-13ARIMA-SEATS [manual][m
 
 ## Content
 
-[Examples 7.1: ARIMA](#wiki-71-arima)
-
-[Examples 7.2: AUTOMDL](#wiki-72-automdl)
-
-[Examples 7.3: CHECK](#wiki-73-check)
-
-[Examples 7.4: COMPOSITE](#wiki-74-composite)
-
-[Examples 7.5: ESTIMATE](#wiki-75-estimate)
-
-[Examples 7.6: FORCE](#wiki-76-force)
-
-[Examples 7.7: FORECAST](#wiki-77-forecast)
+- [Examples 7.1: ARIMA](#wiki-71-arima)
+- [Examples 7.2: AUTOMDL](#wiki-72-automdl)
+- [Examples 7.3: CHECK](#wiki-73-check)
+- [Examples 7.4: COMPOSITE](#wiki-74-composite)
+- [Examples 7.5: ESTIMATE](#wiki-75-estimate)
+- [Examples 7.6: FORCE](#wiki-76-force)
+- [Examples 7.7: FORECAST](#wiki-77-forecast)
 
 
 ## 7.1 ARIMA
