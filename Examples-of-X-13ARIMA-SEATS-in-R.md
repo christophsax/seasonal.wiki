@@ -1959,11 +1959,6 @@ the appropriate options.
               transform.type = c("temporary", "permanent"),
               transform.function = "log"
               )
-  
-
-#### Remark(s):
-- This is currently not working.
-
 
 ### Example 7
 
