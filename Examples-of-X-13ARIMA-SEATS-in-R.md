@@ -1,6 +1,15 @@
 This document collects the examples from the official X-13ARIMA-SEATS [manual][manual] in the R package *seasonal*. With the exception of the currently unsupported `composite` spec, it is possible to reproduce all examples in R. All models have been tested and should run without additional data in R. If you discover an error or want to make a remark to any example, you may edit the wiki or send me an email.
 
-[test](#wiki-713-regression)
+## Content
+
+[Examples 7.1: ARIMA](#wiki-71-arima)
+[Examples 7.2: AUTOMDL](#wiki-72-automdl)
+[Examples 7.3: CHECK](#wiki-73-check)
+[Examples 7.4: COMPOSITE](#wiki-74-composite)
+[Examples 7.5: ESTIMATE](#wiki-75-estimate)
+[Examples 7.6: FORCE](#wiki-76-force)
+[Examples 7.7: FORECAST](#wiki-77-forecast)
+
 
 ## 7.1 ARIMA
 
