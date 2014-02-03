@@ -1,4 +1,4 @@
-This page collects the examples from the official X-13ARIMA-SEATS [manual][manual] in the R package *seasonal*. With the exception of the currently unsupported `composite` spec, it is possible to reproduce all examples in R. All models have been tested and should run without additional data in R. If you discover an error or want to make a remark to any example, you may edit the wiki or send me an an [e-mail](mailto:christoph.sax@gmail.com).
+This page collects the examples from the official X-13ARIMA-SEATS [manual][manual] in the R package *seasonal*. With the exception of the currently unsupported `composite` spec, it is possible to reproduce all examples in R. All models have been tested and should run without additional data in R. If you discover an error or want to comment on an example, you may edit the wiki or send me an an [e-mail](mailto:christoph.sax@gmail.com).
 
 ## Content
 
@@ -1824,8 +1824,163 @@ the appropriate options.
 #### Remark(s):
 - The `composite` spec is currently not supported. 
 
-
 ## 7.18 TRANSFORM
+
+### Example 1
+
+    series { data = (879 899 462 670 985 973 ...)
+              start = 1967.jan }
+    transform{data =(1 1.5.75 1 1...) mode = ratio
+    adjust = lom }
+
+#### R-code:
+  
+    # transform
+    tf <- rnorm(144)
+    AirPassengers.tf <- AirPassengers * tf
+    
+    m <- seas(AirPassengers.tf)
+    
+    # transform back
+    final(m) / tf
+    
+
+#### Remark(s):
+- Transformation with user supplied data is currently not supported. However, a manual transform can be done in directly in R.
+
+
+### Example 2
+
+    series { data = (6 79 98 42 4 73 85 26 ...)
+              start = 1997.1  period=4 }
+      transform { constant=45  function = auto  }
+
+#### R-code:
+  
+    m <- seas(AirPassengers, 
+              transform.constant = 45
+    )
+    
+    
+
+#### Remark(s):
+- transform.function = "auto"` is the default setting in `seas`.
+
+
+### Example 3
+
+    series {title = "Total U.S. Retail Sales --- Current Dollars"
+               file = "retail.dat"
+               start = 1980.jan }
+       transform {function = log
+                  title = "Consumer Price Index"
+                  start = 1970.jan  # adj. factors start January, 1970
+                  file = "cpi.dat"
+                  format  =  "(12f6.3)" }
+                  
+#### R-code:
+  
+    m <- seas(AirPassengers, 
+              transform.function = "log"
+    )
+    
+    
+#### Remark(s):
+- Transformation with user supplied data is currently not supported. However, a manual transform can be done in directly in R.
+
+
+### Example 4
+
+    series {title = "Total U.S. Retail Sales --- Current Dollars"
+               file = "retail.dat"
+               start = 1980.jan }
+       transform {function = log
+                  title = "Consumer Price Index"
+                  start = 1970.jan  # adj. factors start January, 1970
+                  file = "cpi.dat"
+                  format  =  "1R"
+                  precision = 3
+                  name = "cpi"
+                  type = temporary
+    }
+                  
+#### R-code:
+  
+    m <- seas(AirPassengers, 
+              transform.function = "log"
+    )
+    
+    
+#### Remark(s):
+- Transformation with user supplied data is currently not supported. However, a manual transform can be done in directly in R.
+
+
+### Example 5
+
+     SERIES {TITLE="Annual Rainfall"
+               FILE="RAIN.DAT"
+    PERIOD=4
+               START=1901.1}
+       TRANSFORM {POWER=.3333}
+                  
+#### R-code:
+  
+    m <- seas(AirPassengers, 
+              transform.power = 0.3333
+    )
+    
+    
+
+
+### Example 6
+
+     series {title = "Retail Sales of computers --- Current Dollars"
+               file = "rscomp.dat"     start = 1980.jan
+       }
+       transform { function = log
+               title = "Consumer Price Index & Strike Effect"
+               type = (permanent temporary)
+               start = 1970.jan  # adj. factors start January, 1970
+               file = ("cpi.dat" "strike.dat")
+               format  = "1R"     precision = 3
+               name = ("cpi" "strike")
+    }
+                  
+#### R-code:
+  
+    m <- seas(AirPassengers, 
+              transform.power = 0.3333
+    )
+    
+    
+#### Remark(s):
+- Transformation with user supplied data is currently not supported. However, a manual transform can be done in directly in R.
+
+
+
+
+### Example 7
+
+     series {title = "Total U.K. Retail Sales"
+            file = "ukretail.dat"
+            start = 1978.jan
+            }
+     transform {function = auto
+                aicdiff = 0.0
+               }
+                  
+#### R-code:
+  
+    m <- seas(AirPassengers, 
+              transform.aicdiff = 0.0
+    )
+    
+    
+#### Remark(s):
+- transform.function = "auto"` is the default setting in `seas`.
+
+
+
 
 ## 7.19 X11
 
