@@ -1,5 +1,3 @@
-### 7.1 ARIMA
-
 #### Example 1
 
     series { title  =  "Quarterly Grape Harvest" start = 1950.1
