@@ -2,11 +2,12 @@ This document collects the examples from the official X-13ARIMA-SEATS [manual][m
 
 
 
-# 7.1 ARIMA
+
+## 7.1 ARIMA
 
 
 
-## Example 1
+### Example 1
 
     series { title  =  "Quarterly Grape Harvest" start = 1950.1
              period =  4
@@ -26,7 +27,7 @@ This document collects the examples from the official X-13ARIMA-SEATS [manual][m
 
 
 
-## Example 2
+### Example 2
 
     series { title = "Monthly sales" start = 1976.jan
              data = (138 128 ... 297) }
@@ -41,7 +42,7 @@ This document collects the examples from the official X-13ARIMA-SEATS [manual][m
     )
 
 
-## Example 3
+### Example 3
 
     Series { Title = "Monthly Sales"  Start = 1976.jan
              Data = (138 128 ... 297)  }
@@ -59,7 +60,7 @@ This document collects the examples from the official X-13ARIMA-SEATS [manual][m
     )
 
 
-## Example 4
+### Example 4
 
     series{title = "Annual Olive Harvest" start = 1950
             data = (251 271 ... 240)  }
@@ -73,7 +74,7 @@ This document collects the examples from the official X-13ARIMA-SEATS [manual][m
          arima.model = "([2] 1 0)"
     )
 
-## Example 5
+### Example 5
 
     series { title = "Monthly sales"  start = 1976.jan
              data = (138 128 ... 297) }
@@ -91,7 +92,7 @@ This document collects the examples from the official X-13ARIMA-SEATS [manual][m
          arima.model = "(0 1 1)12"
     )
 
-## Example 6
+### Example 6
 
     series { title = "Monthly sales"  start = 1976.jan
               data = (138 128 ... 297) }
@@ -107,7 +108,7 @@ This document collects the examples from the official X-13ARIMA-SEATS [manual][m
          arima.model = "(1 1 0)(1 0 0)3(0 0 1)"
     )
 
-## Example 7
+### Example 7
 
     series { title = "Monthly sales"  start = 1976.jan
              data = (138 128 ...  297) }
@@ -128,9 +129,10 @@ This document collects the examples from the official X-13ARIMA-SEATS [manual][m
 #### Remark(s):
 - Because the first element in the `arima.ma` argument is emptly, it has to be entered as a character string instead of a numeric vector.
 
-# 7.2 AUTOMDL
 
-## Example 1
+## 7.2 AUTOMDL
+
+### Example 1
 
     series      { title = "Monthly sales"   start = 1976.jan
                 file="ussales.dat"  }
@@ -149,7 +151,7 @@ This document collects the examples from the official X-13ARIMA-SEATS [manual][m
 #### Remark(s):
 - If the `x11` spec is specified (here, as an empty `list`), the default `seats` spec is automatically disabled. 
 
-## Example 2
+### Example 2
 
     series      { title = "Monthly sales"
                   file="ussales.dat" }
@@ -174,7 +176,7 @@ This document collects the examples from the official X-13ARIMA-SEATS [manual][m
 #### Remark(s):
 - Because the second element in the `automdl.maxorder` argument is empty, it has to be entered as a character string instead of a numeric vector.
 
-## Example 3
+### Example 3
 
     series      { title = "Monthly sales"
                   file="ussales.dat" }
@@ -194,21 +196,24 @@ This document collects the examples from the official X-13ARIMA-SEATS [manual][m
 - If you are interested in non-supported output tables, use the `dir` argument to 
 copy the X-13ARIMA-SEATS output files to a user defined directory (see `?seas`).
 
-# 7.3 CHECK
+
+## 7.3 CHECK
 
 #### Remark(s):
 - Output and diagnostics are handeled by the seasonal package.
 - If you are interested in non-supported output tables, use the `dir` argument to 
 copy the X-13ARIMA-SEATS output files to a user defined directory (see `?seas`).
 
-# 7.4 COMPOSITE
+
+## 7.4 COMPOSITE
 
 #### Remark(s):
 - The `composite` spec is currently not supported. 
 
-# 7.5 ESTIMATE
 
-## Example 1
+## 7.5 ESTIMATE
+
+### Example 1
 
     series { title = "Monthly Sales" start = 1976.1
               data = (138 128 ... 297) }
@@ -228,7 +233,11 @@ copy the X-13ARIMA-SEATS output files to a user defined directory (see `?seas`).
 #### Remark(s):
 - Residuals are imported by default and can be accessed with `resid`.
     
-## Example 2 
+
+
+
+
+### Example 2 
     
     series { title = "Monthly Inventory" start = 1978.12
               data = (1209 834 ... 1002) }
@@ -254,7 +263,7 @@ copy the X-13ARIMA-SEATS output files to a user defined directory (see `?seas`).
 #### Remark(s):
 - `regression.aictest` has to be turned of for fully manual variable specification.
 
-## Example 3
+### Example 3
 
     series { title = "Monthly Inventory" start = 1978.12
                   data = (1209 834 ... 1002) }
@@ -285,9 +294,10 @@ With `static.coeff = FALSE`, the regressors and the ARIMA model would be fixed, 
 - `regression.aictest` has to be turned of for fully manual variable specification.
 
 
-# 7.6 FORCE
 
-## Example 1
+## 7.6 FORCE
+
+### Example 1
 
     SERIES  { TITLE="EXPORTS OF TRUCK PARTS" START =1967.1
              FILE = "X21109.ORI"   }
@@ -303,7 +313,7 @@ With `static.coeff = FALSE`, the regressors and the ARIMA model would be fixed, 
          force.start = "oct"
          )
 
-## Example 2
+### Example 2
 
     SERIES  { TITLE="EXPORTS OF TRUCK PARTS" START =1967.1
               FILE = "X21109.ORI"   }
@@ -324,7 +334,7 @@ With `static.coeff = FALSE`, the regressors and the ARIMA model would be fixed, 
          force.rho = 0.8
     )
 
-## Example 3
+### Example 3
 
     Series  { Title="Imports Of Truck Engines" Start =1967.1
               File = "I21110.Ori"   }
@@ -340,9 +350,10 @@ With `static.coeff = FALSE`, the regressors and the ARIMA model would be fixed, 
          force.type = "none"
     )
 
-# 7.7 FORECAST
 
-## Example 1
+## 7.7 FORECAST
+
+### Example 1
 
     SERIES { TITLE = "Monthly sales"  START = 1976.JAN
              DATA = (138 128 ... 297) }
@@ -358,7 +369,7 @@ With `static.coeff = FALSE`, the regressors and the ARIMA model would be fixed, 
          forecast = list()
     )
 
-## Example 2
+### Example 2
 
     Series { Title = "Monthly Sales"  Start = 1976.jan
              Data = (138 128 ... 297) }
@@ -381,7 +392,7 @@ With `static.coeff = FALSE`, the regressors and the ARIMA model would be fixed, 
 #### Remark(s):
 - The `estimate` and `outlier` spec are activated by default.
 
-## Example 3
+### Example 3
 
     series { title = "Monthly sales"  start = 1976.jan
              data = (138 128 ... 297) }
@@ -405,7 +416,7 @@ With `static.coeff = FALSE`, the regressors and the ARIMA model would be fixed, 
     )
 
 
-## Example 4
+### Example 4
 
     series { title = "Monthly sales"  start = 1976.jan
              data = (138 128 ... 297)
@@ -428,7 +439,7 @@ With `static.coeff = FALSE`, the regressors and the ARIMA model would be fixed, 
 #### Remark(s):
 - Handling the `series.span` argument with the base funcion `window` is more  elegant and R-like.
 
-## Example 5
+### Example 5
 
     series { title = "monthly sales"  start = 2000.jan
              file = "ussales.dat"     }
@@ -448,7 +459,7 @@ With `static.coeff = FALSE`, the regressors and the ARIMA model would be fixed, 
          x11 = list()
     )
 
-## Example 6
+### Example 6
 
     Series { Title = "Monthly Sales"  Start = 1976.jan
              Data = (138 128 ... 297) }
@@ -470,9 +481,10 @@ With `static.coeff = FALSE`, the regressors and the ARIMA model would be fixed, 
     )
 
 
-# 7.8 HISTORY
 
-## Example 1
+## 7.8 HISTORY
+
+### Example 1
 
     Series {  Title = "Sales Of Livestock"  Start = 1967.1
               File = "cattle.ori"  }
@@ -492,7 +504,7 @@ With `static.coeff = FALSE`, the regressors and the ARIMA model would be fixed, 
 - For an unknown X-13-ARIMA SEATS related reason, the `S3X9` filter does not work here. 
 - For the history spec, use `revisions` with the appropriate options on the `"seas"` object.
 
-## Example 2
+### Example 2
 
     series     {  title = "Exports of Leather goods"
                   start = 1969.jul  file = "expleth.dat"  }
@@ -516,7 +528,7 @@ With `static.coeff = FALSE`, the regressors and the ARIMA model would be fixed, 
 #### Remark(s):
 - For the history spec, use `revisions` with the appropriate options on the `"seas"` object.
 
-## Example 3
+### Example 3
 
     series     {  title = "Exports of Leather goods"
                   start = 1969.jul
@@ -546,7 +558,7 @@ With `static.coeff = FALSE`, the regressors and the ARIMA model would be fixed, 
 copy the X-13ARIMA-SEATS output files to a user defined directory (see `?seas`).
 
 
-## Example 4
+### Example 4
 
     series {  title = "Housing Starts in the Midwest"
               start = 1967.1
@@ -574,7 +586,7 @@ copy the X-13ARIMA-SEATS output files to a user defined directory (see `?seas`).
 - If you are interested in non-supported output tables, use the `dir` argument to 
 copy the X-13ARIMA-SEATS output files to a user defined directory (see `?seas`).
 
-## Example 5
+### Example 5
 
     composite{ title = "Total Housing Starts in the US"
                modelspan = (,0.Dec)
@@ -595,21 +607,24 @@ copy the X-13ARIMA-SEATS output files to a user defined directory (see `?seas`).
 
 The `composite` spec is currently not supported. 
 
-# 7.9 METADATA
+
+## 7.9 METADATA
 
 #### Remark(s):
 - Output and diagnostics are handeled by the seasonal package. No need to use this spec.
 
-# 7.10 IDENTIFY
+
+## 7.10 IDENTIFY
 
 #### Remark(s):
 - For ACFs and PACF, use the R functions `acf` and `pacf` on the series of interest. 
 - If you are interested in non-supported output tables, use the `dir` argument to 
 copy the X-13ARIMA-SEATS output files to a user defined directory (see `?seas`).
 
-# 7.11 OUTLIER
 
-## Example 1
+## 7.11 OUTLIER
+
+### Example 1
 
     series {  title = "Monthly sales"  start = 1976.jan
               data = (138 128 ... 297) }
@@ -624,7 +639,7 @@ copy the X-13ARIMA-SEATS output files to a user defined directory (see `?seas`).
          outlier.types = c("ao", "ls")
     )
 
-## Example 2
+### Example 2
 
     Series { Title = "Monthly Sales"  Start = 1976.Jan
              Data = (138 128 ... 297)
@@ -646,7 +661,7 @@ copy the X-13ARIMA-SEATS output files to a user defined directory (see `?seas`).
     )
 
 
-## Example 3
+### Example 3
 
     series { title = "Monthly sales"  start = 1976.jan
              data = (138 128 ... 297)
@@ -666,7 +681,7 @@ copy the X-13ARIMA-SEATS output files to a user defined directory (see `?seas`).
          outlier.span = "1953.jan, 1958.dec"
     )
 
-## Example 4
+### Example 4
 
     series { title = "Monthly sales"  start = 1976.jan
              data = (138 128 ... 297)
@@ -684,9 +699,10 @@ copy the X-13ARIMA-SEATS output files to a user defined directory (see `?seas`).
     )
 
 
-# 7.12 PICKMDL
 
-## Example 1
+## 7.12 PICKMDL
+
+### Example 1
     series      { title = "Monthly sales"   start = 1976.jan
                     data = (138 128  ...  297) }
     regression { variables = (td seasonal) }
@@ -704,7 +720,7 @@ copy the X-13ARIMA-SEATS output files to a user defined directory (see `?seas`).
 - If the `x11` spec is specified (here, as an empty `list`), the default `seats` spec is automatically disabled. 
 - If the `pickmdl` spec is specified, the default `automdl` spec is automatically disabled.
 
-## Example 2
+### Example 2
 
     series      { title = "Monthly sales"   start = 1976.jan
                     data = (138 128  ...  297) }
@@ -729,7 +745,8 @@ copy the X-13ARIMA-SEATS output files to a user defined directory (see `?seas`).
          pickmdl.identify = "all"
     )
  
-## Example 3
+
+### Example 3
     series      { title = "Monthly sales"   start = 1976.jan
                     data = (138 128  ...  297) }
     regression  { variables = td }
@@ -747,10 +764,11 @@ copy the X-13ARIMA-SEATS output files to a user defined directory (see `?seas`).
          pickmdl.outofsample = "yes"
     )
 
-# 7.13 REGRESSION
+
+## 7.13 REGRESSION
 
 
-## Example 1
+### Example 1
 
     SERIES      { TITLE = "Monthly sales"  START = 1976.JAN
                      DATA = (138 128 ... 297) }
@@ -769,7 +787,7 @@ copy the X-13ARIMA-SEATS output files to a user defined directory (see `?seas`).
 #### Remark(s):
 - `regression.aictest` has to be turned of for fully manual variable specification.
 
-## Example 2
+### Example 2
 
     series { title = "Irregular Component of Monthly Sales"
              start = 1976.jan
@@ -792,7 +810,7 @@ copy the X-13ARIMA-SEATS output files to a user defined directory (see `?seas`).
 - If you are interested in non-supported output tables, use the `dir` argument to copy the X-13ARIMA-SEATS output files to a user defined directory (see `?seas`).
 - `regression.aictest` has to be turned of for fully manual variable specification.
 
-## Example 3
+### Example 3
 
     Series { Title = "Monthly Sales"  Start = 1976.Jan
               Data = (138 128 ... 297) }
@@ -813,7 +831,7 @@ copy the X-13ARIMA-SEATS output files to a user defined directory (see `?seas`).
 #### Remark(s):
 - `regression.aictest` has to be turned of for fully manual variable specification.
 
-## Example 4
+### Example 4
 
     series      { title = "Monthly sales"  start = 1976.jan
                     data = (138 128 ... 297) }
@@ -836,7 +854,7 @@ copy the X-13ARIMA-SEATS output files to a user defined directory (see `?seas`).
 #### Remark(s):
 - `regression.aictest` has to be turned of for fully manual variable specification.
 
-## Example 5
+### Example 5
 
     series     {  title = "Retail inventory of food products"
                     start = 1990.jan  data = "foodri.dat"  type = stock
@@ -856,7 +874,7 @@ copy the X-13ARIMA-SEATS output files to a user defined directory (see `?seas`).
     )
 
 
-## Example 6
+### Example 6
 
     Series     { Title  = "Quarterly Sales"  Start = 1990.1  Period = 4
                    Data  = (1039 1241 ...  2210)  }
@@ -878,7 +896,7 @@ copy the X-13ARIMA-SEATS output files to a user defined directory (see `?seas`).
 - `regression.aictest` has to be turned of for fully manual variable specification.
 
 
-## Example 7
+### Example 7
 
     Series     { Title  = "Quarterly Sales"  Start = 1990.1  Period = 4
                    Data  = (1039 1241 ...  2210)  }
@@ -902,7 +920,7 @@ copy the X-13ARIMA-SEATS output files to a user defined directory (see `?seas`).
 
 
 
-## Example 8
+### Example 8
 
 
     series {title = "Quarterly sales"  start = 1981.1
@@ -925,7 +943,7 @@ copy the X-13ARIMA-SEATS output files to a user defined directory (see `?seas`).
          outlier = NULL
     )
 
-## Example 9
+### Example 9
 
     series {title = "Quarterly sales"  start = 1981.1
                data = (301 294 ...  391)  period = 4  }
@@ -943,7 +961,7 @@ copy the X-13ARIMA-SEATS output files to a user defined directory (see `?seas`).
 #### Remark(s):
 - `outlier` has to be turned of for manual outlier specification.
 
-## Example 10
+### Example 10
 
     series { title = "Monthly Riverflow"      start = 1970.1
               data  = (8.234 8.209 ...  8.104) period = 12 }
@@ -969,7 +987,7 @@ copy the X-13ARIMA-SEATS output files to a user defined directory (see `?seas`).
 - use R time series as external variables.
 - `regression.aictest` has to be turned of for fully manual variable specification.
 
-## Example 11
+### Example 11
 
     series {title = "Retail Inventory - Family Apparel"
             start = 1967.1  period = 12
@@ -991,7 +1009,11 @@ copy the X-13ARIMA-SEATS output files to a user defined directory (see `?seas`).
     )
     
     
-## Example 12
+
+
+
+
+### Example 12
 
     series { title = "Retail Sales - Televisions"
              start = 1976.1  period = 12  type = flow
@@ -1011,7 +1033,7 @@ copy the X-13ARIMA-SEATS output files to a user defined directory (see `?seas`).
     )
     
 
-## Example 13
+### Example 13
 
      series {title = "Retail Sales - Televisions"
               start = 1976.1  period = 12  type = flow
@@ -1032,7 +1054,7 @@ copy the X-13ARIMA-SEATS output files to a user defined directory (see `?seas`).
     )
     
 
-## Example 14
+### Example 14
 
     Series     { Title  = "Quarterly Sales"  Start = 1993.1  Period = 4
                    Data  = (1039 1241 ...  2210)  }
@@ -1049,7 +1071,7 @@ copy the X-13ARIMA-SEATS output files to a user defined directory (see `?seas`).
          arima.model = "(0 1 1)(0 1 1)"
     )
 
-## Example 15
+### Example 15
 
     Series     { Title  = "Quarterly Sales"  Start = 1993.1  Period = 4
                    Data  = (1039 1241 ...  2210)  }
@@ -1066,7 +1088,7 @@ copy the X-13ARIMA-SEATS output files to a user defined directory (see `?seas`).
          arima.model = "(0 1 1)(0 1 1)"
     )
 
-## Example 16
+### Example 16
 
       Series     { Title  = "Quarterly Sales"  Start = 1993.1  Period = 4
                    Data  = (1039 1241 ...  2210)  }
@@ -1083,7 +1105,7 @@ copy the X-13ARIMA-SEATS output files to a user defined directory (see `?seas`).
          arima.model = "(0 1 1)(0 1 1)"
     )
 
-## Example 17
+### Example 17
 
     series     {  title = "Exports of pasta products"
                     start = 1980.jan  data = "pasta.dat" }
@@ -1099,7 +1121,7 @@ copy the X-13ARIMA-SEATS output files to a user defined directory (see `?seas`).
          x11.mode = "add"
     )
 
-## Example 18
+### Example 18
 
     series{ title = "Retail sales of children’s apparel"
      file = "capprl.dat" start = 1975.1  }
@@ -1126,7 +1148,7 @@ copy the X-13ARIMA-SEATS output files to a user defined directory (see `?seas`).
          x11.appendfcst = "yes"
     )
 
-## Example 19
+### Example 19
 
     series{ title = "Retail sales of children’s apparel"
        file = "capprl.dat" start = 1975.1  }
@@ -1157,7 +1179,7 @@ copy the X-13ARIMA-SEATS output files to a user defined directory (see `?seas`).
          x11.appendfcst = "yes"
     )
 
-## Example 20
+### Example 20
 
        series{
            format = "2L"
@@ -1194,7 +1216,7 @@ copy the X-13ARIMA-SEATS output files to a user defined directory (see `?seas`).
 - `regression.aictest` has to be turned of for fully manual variable specification.
 
 
-## Example 21
+### Example 21
 
     Series {
         Format="1L"   File="bdptrs.dat"   Name="BDPTRS"
@@ -1227,7 +1249,7 @@ copy the X-13ARIMA-SEATS output files to a user defined directory (see `?seas`).
 #### Remark(s):
 - `regression.aictest` has to be turned of for fully manual variable specification.
 
-## Example 22
+### Example 22
 
     series{ title = "US Total Housing Starts"
        file = "ustoths.dat" start = 1990.1
@@ -1261,7 +1283,7 @@ copy the X-13ARIMA-SEATS output files to a user defined directory (see `?seas`).
 - use R time series as external variables.
 - `regression.aictest` has to be turned of for fully manual variable specification.
 
-## Example 23
+### Example 23
 
     series{
         file="serv.dat"  start=1991.jan  span=(1993.jan,)
@@ -1317,9 +1339,10 @@ copy the X-13ARIMA-SEATS output files to a user defined directory (see `?seas`).
 - use `genhol`to construct holiday time series (see `?genhol`).
 
 
-# 7.14 SEATS
 
-## Example 1 
+## 7.14 SEATS
+
+### Example 1 
 
     SERIES  { TITLE="EXPORTS OF TRUCK PARTS"
               START =1987.1
@@ -1345,7 +1368,7 @@ copy the X-13ARIMA-SEATS output files to a user defined directory (see `?seas`).
 - `transform.function = "auto"`, and `automdl = list()` and `seats = list()` are 
          activated by default.
 
-## Example 2 
+### Example 2 
 
     Series  { Title="Quarterly Exports Of Mangos"
               Start =1990.1  File = "Xmango.Ori"  Period = 4 }
@@ -1379,7 +1402,7 @@ copy the X-13ARIMA-SEATS output files to a user defined directory (see `?seas`).
 `"seas"` object.
 
 
-## Example 3 
+### Example 3 
 
     Series  { Title="Model based adjustment of Bimonthly exports"
               Start = 1995.1  File = "Xports6.Ori"  Period = 6 }
@@ -1405,9 +1428,10 @@ copy the X-13ARIMA-SEATS output files to a user defined directory (see `?seas`).
 - `regression.aictest` has to be turned of for fully manual variable specification.
 
 
-# 7.15 SERIES
 
-## Example 1
+## 7.15 SERIES
+
+### Example 1
 
     series{
       title = "A Simple Example"
@@ -1425,7 +1449,7 @@ copy the X-13ARIMA-SEATS output files to a user defined directory (see `?seas`).
 #### Remark(s):
 - Time series specification is handled by `seasonal`. No manual input needed.
 
-## Example 2
+### Example 2
 
     series { data = (879 899 985 ...)   # There are 216 data values
              start = 1940.1              #       ending in 1993.4
@@ -1440,7 +1464,7 @@ copy the X-13ARIMA-SEATS output files to a user defined directory (see `?seas`).
 - Handling the `series.span` argument with the base funcion `window` is more 
 elegant and R-like.
 
-## Example 3
+### Example 3
 
     SERIES{ TITLE = "Monthly data in an X-11 format"
             PERIOD = 12
@@ -1456,7 +1480,7 @@ elegant and R-like.
 - Time series specification is handled by `seasonal`. No manual input needed.
 
 
-## Example 4
+### Example 4
 
     series {title = "Data read correctly in with trimzero = no"
             start = 1980.2   period = 12
@@ -1469,7 +1493,7 @@ elegant and R-like.
 #### Remark(s):
 - Time series specification is handled by `seasonal`. No manual input needed.
 
-## Example 5
+### Example 5
 
     SERIES{  TITLE = "Monthly data in a datevalue format"
              PERIOD = 12
@@ -1482,7 +1506,7 @@ elegant and R-like.
          series.type = "flow"
          )
 
-## Example 6
+### Example 6
 
     SERIES{  TITLE = "Monthly data in a datevalue format"
              PERIOD = 12
@@ -1507,7 +1531,7 @@ elegant and R-like.
 ueseful effect.
 
 
-## Example 7
+### Example 7
 
     SERIES{ TITLE = "Monthly data in a date-value format"
             PERIOD = 12
@@ -1522,7 +1546,7 @@ ueseful effect.
 #### Remark(s):
 - Time series specification is handled by `seasonal`. No manual input needed.
 
-## Example 8
+### Example 8
 
     SERIES{ TITLE = "Monthly data in a file saved by \thisprogram\ "
             PERIOD = 12
@@ -1536,7 +1560,7 @@ ueseful effect.
 #### Remark(s):
 - Time series specification is handled by `seasonal`. No manual input needed.
 
-## Example 9
+### Example 9
 
     SERIES{  TITLE = "Monthly data in the comma variant of datevalue format"
              PERIOD = 12
@@ -1551,9 +1575,10 @@ ueseful effect.
 - Time series specification is handled by `seasonal`. No manual input needed.
 
 
-# 7.16 SLIDINGSPANS
 
-## Example 1
+## 7.16 SLIDINGSPANS
+
+### Example 1
 
     SERIES { FILE = "TOURIST.DAT"   START = 1976.1   }
     X11 {   SEASONALMA = S3X9    }
@@ -1571,7 +1596,7 @@ ueseful effect.
 the `"seas"` object.
 
 
-## Example 2
+### Example 2
 
     Series       {
       File = "qstocks.dat"
@@ -1605,7 +1630,7 @@ the `"seas"` object.
 - For the slidingspans spec, use `slidingspans` with the appropriate options on 
 the `"seas"` object.
 
-## Example 3
+### Example 3
     
     series {  title = "Number of employed machinists - X-11"
               start = 1980.jan  file = "machine.emp"
@@ -1636,7 +1661,7 @@ the `"seas"` object.
 - For the slidingspans spec, use `slidingspans` with the appropriate options on 
 the `"seas"` object.
 
-## Example 4
+### Example 4
 
     series {  title = "Number of employed machinists - SEATS"
               start = 1980.jan  file = "machine.emp"
@@ -1665,7 +1690,7 @@ the `"seas"` object.
 - For the slidingspans spec, use `slidingspans` with the appropriate options on 
 the `"seas"` object.
 
-## Example 5
+### Example 5
 
     series { title = "Cheese Sales in Wisconsin"
              file = "cheez.fil"   start = 1975.1   }
@@ -1690,7 +1715,7 @@ the `"seas"` object.
 - For the slidingspans spec, use `slidingspans` with the appropriate options on 
 the `"seas"` object.
 
-## Example 6
+### Example 6
 
     Series       {
       File = "qstocks.dat"
@@ -1720,9 +1745,10 @@ the `"seas"` object.
 the `"seas"` object.
 
 
-# 7.17 SPECTRUM
 
-## Example 1
+## 7.17 SPECTRUM
+
+### Example 1
 
     series{ title = "Spectrum analysis of Building Permits Series"
             start = 1967.Jan
@@ -1754,7 +1780,7 @@ the `"seas"` object.
 analyze the X-13ARIMA-SETATS main output file with the `out` function, adding 
 the appropriate options.
 
-## Example 2
+### Example 2
 
     composite {  title="TOTAL ONE-FAMILY Housing Starts"
                  name="C1FTHS" save=(indseasonal) }
@@ -1778,11 +1804,13 @@ the appropriate options.
 #### Remark(s):
 - The `composite` spec is currently not supported. 
 
-# 7.18 TRANSFORM
-# 7.19 X11
+
+## 7.18 TRANSFORM
+
+## 7.19 X11
 
 
-## Example 1
+### Example 1
 
     Series { File="klaatu.dat" Start = 1976.1 }
     X11 {  }
@@ -1796,7 +1824,7 @@ the appropriate options.
 #### Remark(s):
 - If the `x11` spec is specified (here, as an empty `list`), the default `seats` spec is automatically disabled. 
 
-## Example 2
+### Example 2
 
     X11 { SeasonalMA =  s3x9  TrendMA = 23  }
     X11regression { variables = td   aictest=td  }
@@ -1813,7 +1841,11 @@ the appropriate options.
 #### Remark(s):
 - If the `x11regression` spec is specified, the `regression` spec is automatically disabled.
     
-## Example 3
+
+
+
+
+### Example 3
 
     series {
       file="qhstarts.dat"
@@ -1833,7 +1865,7 @@ the appropriate options.
          x11.trendma = 7
     )
 
-## Example 4
+### Example 4
 
     SERIES { TITLE = "EXPORTS OF LEATHER GOODS"  START = 1969.JUL
              DATA = (815 866 926 ... 942)  }
@@ -1857,7 +1889,11 @@ the appropriate options.
 #### Remark(s):
 - Automatic transformation has to be turned off.
     
-## Example 5
+
+
+
+
+### Example 5
     
     series {  title = "Unit Auto Sales"  file = "autosal.dat"
               start = 1985.1  }
@@ -1879,7 +1915,7 @@ the appropriate options.
     )
 
 
-## Example 6
+### Example 6
 
     series { title="NORTHEAST ONE FAMILY Housing Starts"
              file="cne1hs.ori"   name="CNE1HS"    format="2R" }
@@ -1907,9 +1943,10 @@ the appropriate options.
     )
     
 
-# 7.20 X11REGRESSION
 
-## Example 1
+## 7.20 X11REGRESSION
+
+### Example 1
 
     Series { File = "westus.dat"
              Start = 1976.1
@@ -1926,7 +1963,11 @@ the appropriate options.
 #### Remark(s):
 - If the `x11regression` spec is specified, the `regression` spec is automatically disabled.
     
-## Example 2
+
+
+
+
+### Example 2
     
     Series { File = "westus.dat"
              Start = 1976.1
@@ -1943,7 +1984,11 @@ the appropriate options.
          x11regression.aictest = c("td", "easter")
     )
     
-## Example 3
+
+
+
+
+### Example 3
     
 
 
