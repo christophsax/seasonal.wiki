@@ -16,12 +16,12 @@ This page collects the examples from the official X-13ARIMA-SEATS [manual][manua
 - [7.12 PICKMDL](#wiki-712-pickmdl)
 - [7.13 REGRESSION](#wiki-713-regression)
 - [7.14 SEATS](#wiki-714-seats)
-- [7.14 SERIES](#wiki-714-series)
-- [7.14 SLIDINGSPANS](#wiki-714-slidingspans)
-- [7.14 SPECTRUM](#wiki-714-spectrum)
-- [7.14 TRANSFORM](#wiki-714-transform)
-- [7.14 X11](#wiki-714-x11)
-- [7.14 X11REGRESSION](#wiki-714-x11regression)
+- [7.15 SERIES](#wiki-715-series)
+- [7.16 SLIDINGSPANS](#wiki-716-slidingspans)
+- [7.17 SPECTRUM](#wiki-717-spectrum)
+- [7.18 TRANSFORM](#wiki-718-transform)
+- [7.19 X11](#wiki-719-x11)
+- [7.20 X11REGRESSION](#wiki-720-x11regression)
 
 ## 7.1 ARIMA
 
