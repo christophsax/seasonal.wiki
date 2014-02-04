@@ -1,4 +1,6 @@
-This page collects the examples from the official X-13ARIMA-SEATS [manual][manual] in the R package *seasonal*. With the exception of the currently unsupported `composite` spec, it is possible to reproduce most examples in R. **All models have been tested and run without additional data in R**. If you discover an error or want to comment on an example, you may edit the wiki or send me an an [e-mail](mailto:christoph.sax@gmail.com).
+This page collects the examples from the official X-13ARIMA-SEATS [manual][manual] in the R package [seasonal][seasonal]. With the exception of the currently unsupported `composite` spec, it is possible to reproduce most examples in R. **All models have been tested and run without additional data in R**. If you discover an error or want to comment on an example, you may edit the wiki or send me an an [e-mail](mailto:christoph.sax@gmail.com).
+
+
 
 ## Content
 
@@ -2343,7 +2345,10 @@ the appropriate options.
 
 
 
-    
+  
 [manual]: http://www.census.gov/ts/x13as/docX13AS.pdf "Reference Manual"
+[seasonal]: http://cran.r-project.org/web/packages/seasonal/index.html "CRAN Package"
+
+
 
  
