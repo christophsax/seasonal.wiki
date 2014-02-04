@@ -4661,13 +4661,4 @@ the appropriate options.
     
 [manual]: http://www.census.gov/ts/x13as/docX13AS.pdf "Reference Manual"
 
-  
-#### Remark(s):
-- For an unknown X-13-ARIMA SEATS related reason, user defined regressors do not work well with both `x11regression` and `regression` specified.
-- `x11regression` regressors are not shown in `summary`. Use `out(m, search = " Regression Model")` to inspect the regression output.
-
-
-
-
-    
-[manual]: http://www.census.gov/ts/x13as/docX13AS.pdf "Reference Manual"
+ 
