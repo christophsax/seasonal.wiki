@@ -2094,7 +2094,8 @@ the appropriate options.
     series {  title = "Unit Auto Sales"  file = "autosal.dat"
               start = 1985.1  }
     transform {  function = log  }
-    regression  { variables = (const td)~~~user = (sale88 sale90)
+    regression  { variables = (const td)
+    user = (sale88 sale90)
                   file = "special.dat" format = "(2f12.2)" } arima {model=(310)(011)12 }
     forecast  { maxlead=12    maxback=12  }
     x11  {  title = ( "Unit Auto Sales"}
