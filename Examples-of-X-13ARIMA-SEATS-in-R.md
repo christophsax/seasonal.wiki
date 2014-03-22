@@ -1,5 +1,4 @@
-This page collects the examples from the official X-13ARIMA-SEATS [manual][manual] in the R package [seasonal][seasonal]. With the exception of the currently unsupported `composite` spec, it is possible to reproduce most examples in R. **All models have been tested and run without additional data in R**. If you discover an error or want to comment on an example, you may edit the wiki or send me an an [e-mail](mailto:christoph.sax@gmail.com).
-
+This page collects the examples from the official X-13ARIMA-SEATS [manual][manual] in the R package [seasonal][seasonal]. With the exception of the currently unsupported `composite` spec, it is possible to reproduce all examples in R. The models have been tested and run without additional data in R. If you discover an error or want to comment on an example, you may edit the wiki or send me an an [e-mail](mailto:christoph.sax@gmail.com).
 
 
 ## Content
@@ -149,7 +148,7 @@ This page collects the examples from the official X-13ARIMA-SEATS [manual][manua
     )
 
 #### Remark(s):
-- Because the first element in the `arima.ma` argument is emptly, it has to be entered as a character string instead of a numeric vector.
+- Because the first element in the `arima.ma` argument is empty, it has to be entered as a character string instead of a numeric vector.
 
 
 ## 7.2 AUTOMDL
@@ -207,24 +206,66 @@ This page collects the examples from the official X-13ARIMA-SEATS [manual][manua
     
 #### R-code:
 
-    seas(AirPassengers, 
-         x11 = list(),
-         regression.aictest = c("td"),
-         automdl.savelog = "amd",
-         dir = "~/userdir"
-    )
+    m <- seas(AirPassengers, 
+             x11 = list(),
+             regression.aictest = c("td"),
+             automdl.savelog = "amd"
+             )
+    logfile(m)
 
 #### Remark(s):
-- If you are interested in non-supported output tables, use the `dir` argument to 
-copy the X-13ARIMA-SEATS output files to a user defined directory (see `?seas`).
+- The logfile can be analyzed by `logfile`.
 
 
 ## 7.3 CHECK
 
+### Example 1
+
+    series { title = "Monthly Retail Sales"
+             start = 1964.jan
+             file = "sales1.dat" }
+    regression { variables = (td ao1967.jun
+                              ls1971.jun easter[14]) }
+    arima { model = (0 1 1)(0 1 1) }
+    check { print = (all) }
+     
+#### R-code:
+
+    m <- seas(AirPassengers, 
+             x11 = list(),
+             arima.model = "(0 1 1)(0 1 1)",
+             check.print = "all"
+             )
+    out(m)
+
 #### Remark(s):
-- Output and diagnostics are handeled by the seasonal package.
-- If you are interested in non-supported output tables, use the `dir` argument to 
-copy the X-13ARIMA-SEATS output files to a user defined directory (see `?seas`).
+- The .out file can be analyzed by `out`.
+
+
+### Example 2
+
+    series { title = "Monthly Retail Sales"
+             start = 1964.jan
+             file = "sales1.dat" }
+    regression { variables = (td ao1967.jun
+                              ls1971.jun easter[14]) }
+    arima { model = (0 1 1)(0 1 1) }
+    check { print = (all -pacf -pacfplot)
+            maxlag = 36 }
+
+#### R-code:
+
+    m <- seas(AirPassengers, 
+             x11 = list(),
+             regression.variables = c("td", "ao1951.jun", "ls1953.jun", "easter[14]"),
+             arima.model = "(0 1 1)(0 1 1)",
+             check.print = c("all", "-pacf", "-pacfplot"),
+             check.maxlag = 36
+             )
+    out(m)
+
+#### Remark(s):
+- The .out file can be analyzed by `out`.
 
 
 ## 7.4 COMPOSITE
@@ -254,9 +295,6 @@ copy the X-13ARIMA-SEATS output files to a user defined directory (see `?seas`).
 
 #### Remark(s):
 - Residuals are imported by default and can be accessed with `resid`.
-    
-
-
 
 
 ### Example 2 
@@ -401,12 +439,14 @@ With `static.coeff = FALSE`, the regressors and the ARIMA model is fixed, but th
 
 #### R-code:
   
-    seas(AirPassengers, 
+    m <- seas(AirPassengers, 
          transform.function = "log", 
          regression.variables = "td",
          arima.model = "(0 1 1)(0 1 1)12",
          forecast = list()
     )
+
+    series(m, "forecast.forecasts")
 
 ### Example 2
 
@@ -474,9 +514,17 @@ With `static.coeff = FALSE`, the regressors and the ARIMA model is fixed, but th
          arima.model = "(0 1 1)(0 1 1)12",
          forecast.maxlead = 24
     )
+    
+    seas(AirPassengers,
+         series.span = " ,1958.mar",
+         transform.function = "log", 
+         regression.variables = "td",
+         arima.model = "(0 1 1)(0 1 1)12",
+         forecast.maxlead = 24
+    )
 
 #### Remark(s):
-- Handling the `series.span` argument with the base funcion `window` is more  elegant and R-like.
+- Shortening the span in R or X-13 is equivalent.
 
 ### Example 5
 
@@ -556,16 +604,14 @@ With `static.coeff = FALSE`, the regressors and the ARIMA model is fixed, but th
     m <- seas(AirPassengers, 
          regression.variables = c("const", "td", "ls1952.may", "ls1956.oct"),
          arima.model= "(0 1 2)(1 1 0)",
-         x11.seasonalma = "S3X9"
+         x11.seasonalma = "S3X9",
+         history.estimates = "fcst",
+         history.fstep = 1,
+         history.start = "1955.jan"
     )
-    revisions(m, 
-              history.estimates = "fcst",
-              history.fstep = 1,
-              history.start = "1955.jan"
-    )
+    revisions(m)
+    series(m, "fch")
 
-#### Remark(s):
-- For the history spec, use `revisions` with the appropriate options on the `"seas"` object.
 
 ### Example 3
 
@@ -580,21 +626,16 @@ With `static.coeff = FALSE`, the regressors and the ARIMA model is fixed, but th
   
     m <- seas(AirPassengers, 
          regression.variables = c("const", "td", "ls1952.may", "ls1956.oct"),
-         arima.model= "(0 1 2)(1 1 0)",
+         arima.model= "(0 1 2)(1 1 0)", 
+         history.estimates = "fcst",
+         history.save = "fch"
     )
-
-    revisions(m, 
-              history.estimates = "fcst",
-              history.save = "r6",
-              history.start = "1955.jan",
-              dir = "~/userdir"
-    )
+ 
+    revisions(m)
+    series(m, "fch")
 
 #### Remark(s):
-- For the history spec, use `revisions` with the appropriate options on the 
-`"seas"` object.
-- If you are interested in non-supported output tables, use the `dir` argument to 
-copy the X-13ARIMA-SEATS output files to a user defined directory (see `?seas`).
+- the `series` function imports all tables that can be saved in X-13ARIMA-SEATS.
 
 
 ### Example 4
@@ -609,21 +650,26 @@ copy the X-13ARIMA-SEATS output files to a user defined directory (see `?seas`).
     x11 { seasonalMA = S3X3 }
     history { estimates = (sadj trend) }
 
+
 #### R-code:
   
-    seas(AirPassengers, 
-         series.modelspan = ", 0.dec",
+    m <- seas(AirPassengers, 
          regression.variables = "td",
-         arima.model= "(0 1 2)(0 1 1)",
-         x11.seasonalma = "S3X9", 
-         history.estimates = c("sadj", "trend"),
-         dir = "~/tmp"
+         arima.model= "(0 1 1)(0 1 1)",
+         x11.seasonalma = "S3X3",
+         history.estimates = c("sadj", "trend")
     )
+    
+    revisions(m)
+    plot(revisions(m))
+    
+    series(m, "sar")
+    series(m, "iar")
+    series(m, "trr")
 
 #### Remark(s):
-- Output and diagnostics are handeled by the seasonal package. 
-- If you are interested in non-supported output tables, use the `dir` argument to 
-copy the X-13ARIMA-SEATS output files to a user defined directory (see `?seas`).
+- the `series` function imports all tables that can be saved in X-13ARIMA-SEATS.
+
 
 ### Example 5
 
@@ -634,17 +680,10 @@ copy the X-13ARIMA-SEATS output files to a user defined directory (see `?seas`).
     history { estimates = (sadj trend)
               save = (sar iar trr)  }
 
-#### R-code:
+#### Remark(s:
   
-    seas(AirPassengers, 
-         regression.variables = "td",
-         arima.model= "(0 1 2)(0 1 1)",
-         x11.seasonalma = "S3X9", 
-         history.estimates = c("sadj", "trend"),
-         dir = "~/userdir"
-    )
-
-The `composite` spec is currently not supported. 
+- The `composite` spec is currently not supported. Defining `comptype` has no 
+ueseful effect.
 
 
 ## 7.9 METADATA
@@ -655,10 +694,86 @@ The `composite` spec is currently not supported.
 
 ## 7.10 IDENTIFY
 
+### Example 1
+
+    series {  title = "Monthly Sales"  start = 1976.jan
+                 data = (138 128 ... 297) }
+    transform { function = log }
+    identify { diff = (0, 1)
+                sdiff = (0, 1)
+                print = (none +acf) }
+
+#### R-code:
+  
+    m <- seas(AirPassengers, 
+         transform.function = "log",
+         identify.diff = c(0, 1), 
+         identify.sdiff = c(0, 1),
+         identify.print = c("none", "+acf")
+    )
+
+    out(m)
+
 #### Remark(s):
-- For ACFs and PACF, use the R functions `acf` and `pacf` on the series of interest. 
-- If you are interested in non-supported output tables, use the `dir` argument to 
-copy the X-13ARIMA-SEATS output files to a user defined directory (see `?seas`).
+- The .out file can be analyzed by `out`.
+
+
+### Example 2
+
+    SERIES      { TITLE = "MONTHLY SALES"  START = 1976.JAN
+                  DATA = (138 128 ... 297) }
+    REGRESSION  { VARIABLES = (CONST SEASONAL) }
+    IDENTIFY    { DIFF = (0,1) }
+
+#### R-code:
+  
+    m <- seas(AirPassengers, 
+         regression.variables = c("const", "seasonal"),
+         identify.diff = c(0,1)
+    )
+    
+
+### Example 3
+
+    Series { Title = "Monthly Sales"  Start = 1976.Jan
+             Data = (138 128 ... 297) }
+    Transform { Function = Log }
+    Regression { Variables = (Td Easter[14])}
+    Identify { Diff = (1)  Sdiff = (1)  Maxlag = 30
+                Print = (None +ACFplot +PACFplot)  }
+
+#### R-code:
+  
+    m <- seas(AirPassengers, 
+         transform.function = "log",
+         regression.variables = c("td", "easter[14]"),
+         identify.diff = 1, 
+         identify.sdiff = 1,
+         identify.maxlag = 30,
+         identify.print = c("none", "+acfplot", "+pacfplot")
+    )
+
+    out(m, search = "Sample Partial Autocorrelations")
+
+
+### Example 4
+
+    series { title = "Quarterly Sales"  start = 1963.1  period = 4
+             data = (56.7 57.7 ... 68.0) }
+    regression { variables = (ls1971.1) }
+    arima { model = (0 1 1)(0 1 1) }
+    identify { diff = (0, 1)  sdiff = (0, 1)  maxlag = 16 }
+    estimate {  }
+    check {  }
+
+#### R-code:
+  
+    seas(AirPassengers, 
+         regression.variables = c("ls1952.1"),
+         identify.diff = c(0, 1), 
+         identify.sdiff = c(0, 1),
+         identify.maxlag = 16
+    )
 
 
 ## 7.11 OUTLIER
@@ -839,15 +954,17 @@ copy the X-13ARIMA-SEATS output files to a user defined directory (see `?seas`).
 
 #### R-code:
   
-    seas(AirPassengers, 
+    m <- seas(AirPassengers, 
          x11 = list(),
          regression.aictest = NULL,
          regression.variables = c("const", "sincos[4,5]"),
          spectrum.savelog = "peaks"
     )
+    
+    logfile(m)
          
 #### Remark(s):
-- If you are interested in non-supported output tables, use the `dir` argument to copy the X-13ARIMA-SEATS output files to a user defined directory (see `?seas`).
+- The logfile can be analyzed by `logfile`.
 - `regression.aictest` has to be turned of for fully manual variable specification.
 
 ### Example 3
@@ -1048,10 +1165,6 @@ copy the X-13ARIMA-SEATS output files to a user defined directory (see `?seas`).
          arima.model = "(0 1 0)(0 1 1)",
          regression.aictest = "tdstock"
     )
-    
-    
-
-
 
 
 ### Example 12
@@ -1428,19 +1541,16 @@ copy the X-13ARIMA-SEATS output files to a user defined directory (see `?seas`).
               regression.aictest = "td",
               arima.model = "(0 1 1)(0 1 1)",
               forecast.maxlead = 12,
-              seats.finite = "yes"
-    )
-    revisions(m, 
+              seats.finite = "yes",
               history.estimates = c("sadj", "trend"),
-              history.save = c("sarevisions", "trendrevisions"),
-              dir = "~/userdir"
+              history.save = c("sarevisions", "trendrevisions")
     )
+    
+    series(m, c("history.sarevisions", "history.trendrevisions"))
 
 #### Remark(s):
-- If you are interested in non-supported output tables, use the `dir` argument to 
-copy the X-13ARIMA-SEATS output files to a user defined directory (see `?seas`).
-- For the history spec, use `revisions` with the appropriate options on the 
-`"seas"` object.
+- the `series` function imports all tables that can be saved in X-13ARIMA-SEATS.
+
 
 
 ### Example 3 
@@ -1499,11 +1609,13 @@ copy the X-13ARIMA-SEATS output files to a user defined directory (see `?seas`).
 
 #### R-code:
   
-    seas(window(AirPassengers, start = c(1950, 1), end = c(1959, 12))
+    seas(window(AirPassengers, start = c(1950, 1), end = c(1959, 12)))
+    
+    seas(AirPassengers, series.span = "1950.1, 1959.12")
 
 #### Remark(s):
-- Handling the `series.span` argument with the base funcion `window` is more 
-elegant and R-like.
+- Shortening the span in R or X-13 is equivalent.
+
 
 ### Example 3
 
@@ -1563,11 +1675,11 @@ elegant and R-like.
 
 #### R-code:
   
-    seas(window(AirPassengers, end = c(1952, 12)))
+    seas(AirPassengers,
+         series.modelspan = ",1952.dec"
+         )
 
 #### Remark(s):
-- Handling the `series.span` argument with the base funcion `window` is more 
-elegant and R-like.
 - The `composite` spec is currently not supported. Defining `comptype` has no 
 ueseful effect.
 
@@ -1810,18 +1922,14 @@ the `"seas"` object.
 #### R-code:
       
     m <- seas(AirPassengers, 
-              transform.function = "log"
-    )
-    out(m, 
-        spectrum.start = "1952.jan",
-        spectrum.print = c("none", "+specorig")
+              transform.function = "log",
+              spectrum.start = "1952.jan",
+              spectrum.print = "specorig",
+              spectrum.savelog = "all"
     )
 
-#### Remark(s):
-- For spectral plots, use the R function `spectrum` on the series of interest. 
-- If you are interested in specific outputs from the `spectrum` spec, you can 
-analyze the X-13ARIMA-SETATS main output file with the `out` function, adding 
-the appropriate options.
+    out(m)
+    logfile(m)
 
 ### Example 2
 
@@ -1834,18 +1942,9 @@ the appropriate options.
                type = periodogram
                save = is1 }
 
-#### R-code:
-  
-    m <- seas(AirPassengers, 
-              transform.function = "log"
-    )
-    out(m, 
-        spectrum.start = "1952.jan",
-        spectrum.print = c("none", "+specorig")
-    )
-
 #### Remark(s):
 - The `composite` spec is currently not supported. 
+
 
 ## 7.18 TRANSFORM
 
@@ -1971,8 +2070,7 @@ the appropriate options.
     }
                   
 #### R-code:
-  
-  
+    
     # temporary and permanent adjustment
     cpi <- ts(runif(250), start = c(1945, 1), frequency = 12)
     strike <- ts(runif(250), start = c(1945, 1), frequency = 12)
@@ -2155,10 +2253,12 @@ the appropriate options.
 
     seas(AirPassengers,
          x11 = list(),
+         regression.aictest = NULL,
          x11regression.variables = "td"
     )
 
 #### Remark(s):
+- Irregular component regression and regARIMA model-based trading day adjustment cannot be specified in the same run.
 - `x11regression` regressors are not shown in `summary`. Use `out(m, search = " Regression Model")` to inspect the regression output.
     
 
@@ -2176,12 +2276,15 @@ the appropriate options.
 
     seas(AirPassengers,
          x11 = list(),
+         regression.aictest = NULL,
          x11regression.variables = "td",
          x11regression.aictest = c("td", "easter")
     )
     
 #### Remark(s):
+- Irregular component regression and regARIMA model-based trading day adjustment cannot be specified in the same run.
 - `x11regression` regressors are not shown in `summary`. Use `out(m, search = " Regression Model")` to inspect the regression output.
+
     
 
 ### Example 3
@@ -2206,15 +2309,16 @@ the appropriate options.
     easter2 <- genhol(easter, start = 0, end = 5, frequency = 12)
     seas(AirPassengers, 
          x11 = list(),
-         x11regression.xreg = cbind(easter1, easter2),  
+         regression.aictest = NULL,
+         xreg = cbind(easter1, easter2),  
          x11regression.aictest = "td",
          x11regression.usertype = "holiday",
          outlier = NULL
          )
 
 
- 
 #### Remark(s):
+- Irregular component regression and regARIMA model-based trading day adjustment cannot be specified in the same run.
 - `x11regression` regressors are not shown in `summary`. Use `out(m, search = " Regression Model")` to inspect the regression output.
 
 ### Example 4
@@ -2231,14 +2335,16 @@ the appropriate options.
 
 #### R-code:
 
-
     seas(AirPassengers, 
+         x11 = list(),
+         regression.aictest = NULL,
          x11regression.variables = "td",
          x11regression.tdprior = c(1.4, 1.4, 1.4, 1.4, 1.4, 0.0, 0.0),
          transform.function = "log"
     )
 
 #### Remark(s):
+- Irregular component regression and regARIMA model-based trading day adjustment cannot be specified in the same run.
 - `x11regression` regressors are not shown in `summary`. Use `out(m, search = " Regression Model")` to inspect the regression output.
     
   
@@ -2263,6 +2369,7 @@ the appropriate options.
 
     seas(AirPassengers, 
          x11 = list(),
+         regression.aictest = NULL,
          x11regression.variables = c("td", "easter[8]"),
          x11regression.critical = 5, 
          x11regression.b = c("0.4453f", "0.8550f", "-0.3012f", "0.2717f", 
@@ -2271,6 +2378,7 @@ the appropriate options.
          
 
 #### Remark(s):
+- Irregular component regression and regARIMA model-based trading day adjustment cannot be specified in the same run.
 - `x11regression` regressors are not shown in `summary`. Use `out(m, search = " Regression Model")` to inspect the regression output.
 
 
@@ -2296,7 +2404,9 @@ the appropriate options.
 
 #### R-code:
 
-    seas(AirPassengers, 
+    seas(AirPassengers,
+         x11 = list(),
+         regression.aictest = NULL,
          x11regression.variables = c("td/1950.1/", "easter[8]", 
                                      "labor[10]", "thank[10]"),
          x11.seasonalma = "x11default",
@@ -2306,6 +2416,7 @@ the appropriate options.
          
 
 #### Remark(s):
+- Irregular component regression and regARIMA model-based trading day adjustment cannot be specified in the same run.
 - `x11regression` regressors are not shown in `summary`. Use `out(m, search = " Regression Model")` to inspect the regression output.
 
 
