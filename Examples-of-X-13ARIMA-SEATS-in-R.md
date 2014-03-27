@@ -42,10 +42,15 @@ This page collects the examples from the official X-13ARIMA-SEATS [manual][manua
          x11 = list(),
          arima.model = "(0 1 1)"
     )
+
+    seas(AirPassengers,
+         x11 = list(),
+         arima.model = c(0, 1, 1)
+    )
  
 #### Remark(s):
 - If the `x11` spec is specified (here, as an empty `list`), the default `seats` spec is automatically disabled.
-
+- ARIMA models may be specified as a character or as a numeric vector.
 
 
 ### Example 2
