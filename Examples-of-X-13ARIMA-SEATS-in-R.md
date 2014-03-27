@@ -1982,6 +1982,7 @@ ueseful effect.
     tf <- ts(runif(250), start = c(1945, 1), frequency = 12)
     
     m <- seas(AirPassengers, 
+              x11 = list(),
               xtrans = tf,
               transform.mode = "ratio",
               transform.adjust = "lom",
