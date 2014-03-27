@@ -489,6 +489,7 @@ With `coef = FALSE`, the specification of the regARIMA is fixed, but the coeffic
 #### R-code:
   
     m <- seas(AirPassengers, 
+         x11 = list(),
          transform.function = "log", 
          regression.variables = "td",
          arima.model = "(0 1 1)(0 1 1)12",
