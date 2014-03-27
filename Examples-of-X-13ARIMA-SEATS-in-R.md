@@ -1,4 +1,4 @@
-This page collects the examples from the official X-13ARIMA-SEATS [manual][manual] in the R package [seasonal][seasonal]. With the exception of the currently unsupported `composite` spec, it is possible to reproduce all examples in R. The models have been tested and run without additional data in R. If you discover an error or want to comment on an example, you may edit the wiki or send me an an [e-mail](mailto:christoph.sax@gmail.com).
+This page collects the examples from the official X-13ARIMA-SEATS [manual][manual] in the R package [seasonal][seasonal]. With the exception of the `composite` spec, it is possible to reproduce all examples in R. The models have been tested and run without additional data in R. If you discover an error or want to comment on an example, you may edit the wiki or send me an an [e-mail](mailto:christoph.sax@gmail.com).
 
 
 ## Content
@@ -30,11 +30,11 @@ This page collects the examples from the official X-13ARIMA-SEATS [manual][manua
 
 ### Example 1
 
-    series { title  =  "Quarterly Grape Harvest" start = 1950.1
-             period =  4
-             data  = (8997 9401 ... 11346) }
-    arima { model = (0 1 1) }
-    estimate { }
+#     series { title  =  "Quarterly Grape Harvest" start = 1950.1
+#              period =  4
+#              data  = (8997 9401 ... 11346) }
+#     arima { model = (0 1 1) }
+#     estimate { }
 
 #### R-code:
 
@@ -44,7 +44,7 @@ This page collects the examples from the official X-13ARIMA-SEATS [manual][manua
     )
  
 #### Remark(s):
-- If the `x11` spec is specified (here, as an empty `list`), the default `seats` spec is automatically disabled.
+# - If the `x11` spec is specified (here, as an empty `list`), the default `seats` spec is automatically disabled.
 
 
 
@@ -211,10 +211,10 @@ This page collects the examples from the official X-13ARIMA-SEATS [manual][manua
              regression.aictest = c("td"),
              automdl.savelog = "amd"
              )
-    logfile(m)
+    out(m, file = "log")
 
 #### Remark(s):
-- The logfile can be analyzed by `logfile`.
+- The `.log` output can be analyzed with the `file = "log"` option.
 
 
 ## 7.3 CHECK
@@ -239,7 +239,7 @@ This page collects the examples from the official X-13ARIMA-SEATS [manual][manua
     out(m)
 
 #### Remark(s):
-- The .out file can be analyzed by `out`.
+- The `.out` output can be analyzed with the `out` function.
 
 
 ### Example 2
@@ -265,7 +265,7 @@ This page collects the examples from the official X-13ARIMA-SEATS [manual][manua
     out(m)
 
 #### Remark(s):
-- The .out file can be analyzed by `out`.
+- The `.out` output can be analyzed with the `out` function.
 
 
 ## 7.4 COMPOSITE
@@ -432,8 +432,10 @@ With `coef = FALSE`, the specification of the regARIMA is fixed, but the coeffic
          arima.model = "(0 1 1)(0 1 1)12",
          forecast = list()
     )
-
     series(m, "forecast.forecasts")
+
+#### Remark(s):
+- the `series` function imports all tables that can be saved in X-13ARIMA-SEATS.
 
 ### Example 2
 
@@ -448,14 +450,16 @@ With `coef = FALSE`, the specification of the regARIMA is fixed, but the coeffic
 
 #### R-code:
   
-    seas(AirPassengers, 
+    m <- seas(AirPassengers, 
          transform.function = "log", 
          regression.variables = "td",
          arima.model = "(0 1 1)(0 1 1)12",
          forecast.maxlead = 24
     )
+    series(m, "forecast.forecasts")
 
 #### Remark(s):
+- the `series` function imports all tables that can be saved in X-13ARIMA-SEATS.
 - The `estimate` and `outlier` spec are activated by default.
 
 ### Example 3
@@ -472,7 +476,7 @@ With `coef = FALSE`, the specification of the regARIMA is fixed, but the coeffic
 
 #### R-code:
   
-    seas(AirPassengers, 
+    m <- seas(AirPassengers, 
          transform.function = "log", 
          regression.variables = "td",
          arima.model = "(0 1 1)(0 1 1)12",
@@ -480,6 +484,10 @@ With `coef = FALSE`, the specification of the regARIMA is fixed, but the coeffic
          forecast.probability = 0.9,
          forecast.exclude = 10
     )
+    series(m, "forecast.forecasts")
+
+#### Remark(s):
+- the `series` function imports all tables that can be saved in X-13ARIMA-SEATS.
 
 
 ### Example 4
@@ -525,13 +533,18 @@ With `coef = FALSE`, the specification of the regARIMA is fixed, but the coeffic
 
 #### R-code:
   
-    seas(AirPassengers, 
+    m <- seas(AirPassengers, 
          transform.function = "log", 
          regression.variables = "td",
          arima.model = "(0 1 1)(0 1 1)12",
          forecast.maxback = 12,
          x11 = list()
     )
+    series(m, "forecast.forecasts")
+
+#### Remark(s):
+- the `series` function imports all tables that can be saved in X-13ARIMA-SEATS.
+
 
 ### Example 6
 
@@ -546,13 +559,17 @@ With `coef = FALSE`, the specification of the regARIMA is fixed, but the coeffic
 
 #### R-code:
   
-    seas(AirPassengers, 
+    m <- seas(AirPassengers, 
          transform.function = "log", 
          regression.variables = "td",
          arima.model = "(0 1 1)(0 1 1)12",
          forecast.maxlead = 24,
          forecast.lognormal = "yes"
     )
+    series(m, "forecast.forecasts")
+
+#### Remark(s):
+- the `series` function imports all tables that can be saved in X-13ARIMA-SEATS.
 
 
 
@@ -568,14 +585,13 @@ With `coef = FALSE`, the specification of the regARIMA is fixed, but the coeffic
 #### R-code:
   
     m <- seas(austres, 
-              x11.seasonalma = "S3X9"
-    )
-    revisions(m, 
+              x11.seasonalma = "S3X9",
               history.sadjlags = 2
-              )
+    )
+    series(m, "history.sarevisions")
 
 #### Remark(s):
-- For the history spec, use `revisions` with the appropriate options on the `"seas"` object.
+- the `series` function imports all tables that can be saved in X-13ARIMA-SEATS.
 
 ### Example 2
 
@@ -595,8 +611,10 @@ With `coef = FALSE`, the specification of the regARIMA is fixed, but the coeffic
          history.fstep = 1,
          history.start = "1955.jan"
     )
-    revisions(m)
     series(m, "fch")
+
+#### Remark(s):
+- the `series` function imports all tables that can be saved in X-13ARIMA-SEATS.
 
 
 ### Example 3
@@ -616,8 +634,6 @@ With `coef = FALSE`, the specification of the regARIMA is fixed, but the coeffic
          history.estimates = "fcst",
          history.save = "fch"
     )
- 
-    revisions(m)
     series(m, "fch")
 
 #### Remark(s):
@@ -641,16 +657,11 @@ With `coef = FALSE`, the specification of the regARIMA is fixed, but the coeffic
   
     m <- seas(AirPassengers, 
          regression.variables = "td",
-         arima.model= "(0 1 1)(0 1 1)",
+         arima.model= "(0 1 2)(0 1 1)",
          x11.seasonalma = "S3X3",
          history.estimates = c("sadj", "trend")
     )
-    
-    revisions(m)
-    plot(revisions(m))
-    
     series(m, "sar")
-    series(m, "iar")
     series(m, "trr")
 
 #### Remark(s):
@@ -666,10 +677,20 @@ With `coef = FALSE`, the specification of the regARIMA is fixed, but the coeffic
     history { estimates = (sadj trend)
               save = (sar iar trr)  }
 
-#### Remark(s:
+#### R-code:
   
-- The `composite` spec is currently not supported. Defining `comptype` has no 
-ueseful effect.
+    m <- seas(AirPassengers, 
+         regression.variables = "td",
+         arima.model= "(0 1 1)(0 1 1)",
+         x11.seasonalma = "S3X3",
+         history.estimates = c("sadj", "trend")
+    )
+    series(m, "sar")
+    series(m, "trr")
+
+#### Remark(s:
+- the `series` function imports all tables that can be saved in X-13ARIMA-SEATS.
+- The `composite` spec is not supported.
 
 
 ## 7.9 METADATA
@@ -701,7 +722,7 @@ ueseful effect.
     out(m)
 
 #### Remark(s):
-- The .out file can be analyzed by `out`.
+- The `.out` output can be analyzed with the `out` function.
 
 
 ### Example 2
@@ -946,11 +967,11 @@ ueseful effect.
          regression.variables = c("const", "sincos[4,5]"),
          spectrum.savelog = "peaks"
     )
-    
-    logfile(m)
+    out(m, file = "log")
+
          
 #### Remark(s):
-- The logfile can be analyzed by `logfile`.
+- The `.log` output can be analyzed with the `file = "log"` option.
 - `regression.aictest` has to be turned of for fully manual variable specification.
 
 ### Example 3
@@ -1531,7 +1552,6 @@ ueseful effect.
               history.estimates = c("sadj", "trend"),
               history.save = c("sarevisions", "trendrevisions")
     )
-    
     series(m, c("history.sarevisions", "history.trendrevisions"))
 
 #### Remark(s):
@@ -1728,11 +1748,12 @@ ueseful effect.
     m <- seas(AirPassengers, 
               x11.seasonalma = "S3X9"
     )
-    slidingspans(m)     
+    out(m, search = "Sliding spans analysis")
+    series(m, "slidingspans.sfspans")
 
 #### Remark(s):
-- For the slidingspans spec, use `slidingspans` with the appropriate options on 
-the `"seas"` object.
+- the `series` function imports all tables that can be saved in X-13ARIMA-SEATS.
+
 
 
 ### Example 2
@@ -1760,16 +1781,17 @@ the `"seas"` object.
               x11.seasonalma = c("S3x9", "S3x9", "S3x5", "S3x5", "S3x5", "S3x5",
                                  "S3x5", "S3x5", "S3x5", "S3x5", "S3x5", "S3x5"),
               x11.trendma = 7,
-              x11.mode = "logadd"
+              x11.mode = "logadd",
+              slidingspans.cutseas = 5,
+              slidingspans.cutchng = 5
     )
-    slidingspans(m, 
-                 slidingspans.cutseas = 5,
-                 slidingspans.cutchng = 5
-    )        
+    out(m, search = "Sliding spans analysis")
+    series(m, "slidingspans.sfspans")
 
 #### Remark(s):
-- For the slidingspans spec, use `slidingspans` with the appropriate options on 
-the `"seas"` object.
+- the `series` function imports all tables that can be saved in X-13ARIMA-SEATS.
+
+
 
 ### Example 3
     
@@ -1791,16 +1813,14 @@ the `"seas"` object.
               regression.variables = c("const", "td", "rp1952.may-1952.oct"),
               arima.model = "(0 1 2)(0 1 1)",
               x11.mode = "add",
-              transform.function = "none"
+              transform.function = "none",
+              slidingspans.outlier = "keep",
+              slidingspans.length = 50
     )
-    slidingspans(m, 
-                 slidingspans.outlier = "keep",
-                 slidingspans.length = 50
-    )         
+    series(m, "slidingspans.sfspans")
 
 #### Remark(s):
-- For the slidingspans spec, use `slidingspans` with the appropriate options on 
-the `"seas"` object.
+- the `series` function imports all tables that can be saved in X-13ARIMA-SEATS.
 
 ### Example 4
 
@@ -1820,16 +1840,15 @@ the `"seas"` object.
   
     m <- seas(AirPassengers, 
               regression.variables = c("const", "td", "rp1952.may-1952.oct"),
-              arima.model = "(0 1 2)(0 1 1)"
-    )
-    slidingspans(m, 
-                 slidingspans.outlier = "keep",
-                 slidingspans.length = 50
+              arima.model = "(0 1 2)(0 1 1)",
+              slidingspans.outlier = "keep",
+              slidingspans.length = 50
     )        
+    series(m, "slidingspans.sfspans")
 
 #### Remark(s):
-- For the slidingspans spec, use `slidingspans` with the appropriate options on 
-the `"seas"` object.
+- the `series` function imports all tables that can be saved in X-13ARIMA-SEATS.
+
 
 ### Example 5
 
@@ -1846,15 +1865,14 @@ the `"seas"` object.
               transform.function = "log",
               regression.variables = c("const", "seasonal", "tdnolpyear"),
               arima.model = "(3 1 0)",
-              x11.appendfcst = "yes"
+              x11.appendfcst = "yes",
+              slidingspans.fixmdl = "no"
     )
-    slidingspans(m, 
-                 slidingspans.fixmdl = "no"
-    )
+    series(m, "slidingspans.sfspans")
 
 #### Remark(s):
-- For the slidingspans spec, use `slidingspans` with the appropriate options on 
-the `"seas"` object.
+- the `series` function imports all tables that can be saved in X-13ARIMA-SEATS.
+
 
 ### Example 6
 
@@ -1874,16 +1892,16 @@ the `"seas"` object.
 #### R-code:
   
     m <- seas(AirPassengers, 
-              x11.seasonalma = "S3X9"
+              x11.seasonalma = "S3X9",
+              slidingspans.length = 40,
+              slidingspans.numspans = 3
     )
-    slidingspans(m, 
-                 slidingspans.length = 40,
-                 slidingspans.numspans = 3
-    )
+    series(m, "slidingspans.sfspans")
+
 
 #### Remark(s):
-- For the slidingspans spec, use `slidingspans` with the appropriate options on 
-the `"seas"` object.
+- the `series` function imports all tables that can be saved in X-13ARIMA-SEATS.
+
 
 
 
@@ -1913,9 +1931,12 @@ the `"seas"` object.
               spectrum.print = "specorig",
               spectrum.savelog = "all"
     )
-
     out(m)
-    logfile(m)
+    out(m, file = "log")
+
+
+#### Remark(s):
+- The `.log` output can be analyzed with the `file = "log"` option.
 
 ### Example 2
 
