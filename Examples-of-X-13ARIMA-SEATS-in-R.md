@@ -30,11 +30,11 @@ This page collects the examples from the official X-13ARIMA-SEATS [manual][manua
 
 ### Example 1
 
-#     series { title  =  "Quarterly Grape Harvest" start = 1950.1
-#              period =  4
-#              data  = (8997 9401 ... 11346) }
-#     arima { model = (0 1 1) }
-#     estimate { }
+    series { title  =  "Quarterly Grape Harvest" start = 1950.1
+             period =  4
+             data  = (8997 9401 ... 11346) }
+    arima { model = (0 1 1) }
+    estimate { }
 
 #### R-code:
 
@@ -44,7 +44,7 @@ This page collects the examples from the official X-13ARIMA-SEATS [manual][manua
     )
  
 #### Remark(s):
-# - If the `x11` spec is specified (here, as an empty `list`), the default `seats` spec is automatically disabled.
+- If the `x11` spec is specified (here, as an empty `list`), the default `seats` spec is automatically disabled.
 
 
 
