@@ -1445,6 +1445,7 @@ With `coef = FALSE`, the specification of the regARIMA is fixed, but the coeffic
     ser2 = ts(runif(200), start = 1948, frequency = 12)
     ser3 = ts(runif(200), start = 1948, frequency = 12)
     seas(AirPassengers,
+         x11 = list(),
          transform.function = "log",
          xreg = cbind(ser1, ser2, ser3),
          regression.usertype = "seasonal",
