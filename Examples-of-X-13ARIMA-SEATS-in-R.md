@@ -1762,7 +1762,7 @@ ueseful effect.
     m <- seas(AirPassengers, 
               x11.seasonalma = "S3X9"
     )
-    out(m, search = "Sliding spans analysis")
+    out(m, search = "  Sliding spans analysis")
     series(m, "slidingspans.sfspans")
 
 #### Remark(s):
