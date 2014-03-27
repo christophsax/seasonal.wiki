@@ -276,7 +276,7 @@ This page collects the examples from the official X-13ARIMA-SEATS [manual][manua
 ## 7.4 COMPOSITE
 
 #### Remark(s):
-- The `composite` spec is currently not supported. 
+- The `composite` spec is not supported. 
 
 
 ## 7.5 ESTIMATE
@@ -1698,7 +1698,7 @@ With `coef = FALSE`, the specification of the regARIMA is fixed, but the coeffic
          )
 
 #### Remark(s):
-- The `composite` spec is currently not supported. Defining `comptype` has no 
+- The `composite` spec is not supported. Defining `comptype` has no 
 ueseful effect.
 
 
@@ -1962,7 +1962,7 @@ ueseful effect.
                save = is1 }
 
 #### Remark(s):
-- The `composite` spec is currently not supported. 
+- The `composite` spec is not supported. 
 
 
 ## 7.18 TRANSFORM
