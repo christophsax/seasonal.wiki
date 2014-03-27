@@ -2030,6 +2030,7 @@ ueseful effect.
     tf <- ts(runif(250), start = c(1945, 1), frequency = 12)
     
     m <- seas(AirPassengers, 
+              x11 = list(),
               xtrans = tf,
               transform.function = "log"
               )
@@ -2056,6 +2057,7 @@ ueseful effect.
     tf <- ts(runif(250), start = c(1945, 1), frequency = 12)
     
     m <- seas(AirPassengers, 
+              x11 = list(),
               xtrans = tf,
               transform.type = "temporary",
               transform.function = "log"
