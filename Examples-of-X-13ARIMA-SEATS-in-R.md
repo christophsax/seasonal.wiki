@@ -1799,7 +1799,7 @@ ueseful effect.
               slidingspans.cutseas = 5,
               slidingspans.cutchng = 5
     )
-    out(m, search = "Sliding spans analysis")
+    out(m, search = "  Sliding spans analysis")
     series(m, "slidingspans.sfspans")
 
 #### Remark(s):
