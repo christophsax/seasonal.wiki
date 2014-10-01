@@ -16,17 +16,17 @@ This page collects the examples from the official X-13ARIMA-SEATS [manual][manua
 #### R-code:
 
     seas(AirPassengers,
-         x11 = list(),
+         x11 = "",
          arima.model = "(0 1 1)"
     )
 
     seas(AirPassengers,
-         x11 = list(),
+         x11 = "",
          arima.model = c(0, 1, 1)
     )
  
 #### Remark(s):
-- If the `x11` spec is specified (here, as an empty `list`), the default `seats` spec is automatically disabled.
+- If the `x11` spec is specified (here, as an empty spec), the default `seats` spec is automatically disabled.
 - ARIMA models may be specified as a character string or as a numeric vector.
 
 
@@ -39,7 +39,7 @@ This page collects the examples from the official X-13ARIMA-SEATS [manual][manua
 #### R-code:
 
     seas(AirPassengers,
-         x11 = list(),
+         x11 = "",
          transform.function = "log",
          arima.model = "(2 1 0)(0 1 1)"
     )
@@ -56,7 +56,7 @@ This page collects the examples from the official X-13ARIMA-SEATS [manual][manua
 #### R-code:
 
     seas(AirPassengers,
-         x11 = list(),
+         x11 = "",
          transform.function = "log",
          regression.variables = c("seasonal", "const"),
          arima.model = "(0 1 1)"
@@ -73,7 +73,7 @@ This page collects the examples from the official X-13ARIMA-SEATS [manual][manua
 #### R-code:
 
     seas(AirPassengers,
-         x11 = list(),
+         x11 = "",
          arima.model = "([2] 1 0)"
     )
 
@@ -89,7 +89,7 @@ This page collects the examples from the official X-13ARIMA-SEATS [manual][manua
 #### R-code:
 
     seas(AirPassengers,
-         x11 = list(),
+         x11 = "",
          transform.function = "log",
          regression.variables = c("const"),
          arima.model = "(0 1 1)12"
@@ -105,7 +105,7 @@ This page collects the examples from the official X-13ARIMA-SEATS [manual][manua
 #### R-code:
 
     seas(AirPassengers,
-         x11 = list(),
+         x11 = "",
          transform.function = "log",
          regression.variables = c("const", "seasonal"),
          arima.model = "(1 1 0)(1 0 0)3(0 0 1)"
@@ -123,7 +123,7 @@ This page collects the examples from the official X-13ARIMA-SEATS [manual][manua
 #### R-code:
 
     seas(AirPassengers,
-         x11 = list(),
+         x11 = "",
          transform.function = "log",
          arima.model = "(0 1 1)(0 1 1)12",
          arima.ma = " , 1.0f"
@@ -146,13 +146,13 @@ This page collects the examples from the official X-13ARIMA-SEATS [manual][manua
 #### R-code:
 
     seas(AirPassengers, 
-         x11 = list(),
+         x11 = "",
          regression.variables = c("td", "seasonal")
     )
     
 
 #### Remark(s):
-- If the `x11` spec is specified (here, as an empty `list`), the default `seats` spec is automatically disabled. 
+- If the `x11` spec is specified (here, as an empty spec), the default `seats` spec is automatically disabled. 
 
 ### Example 2
 
@@ -169,7 +169,7 @@ This page collects the examples from the official X-13ARIMA-SEATS [manual][manua
 #### R-code:
 
     seas(AirPassengers, 
-         x11 = list(),
+         x11 = "",
          regression.variables = c("td"),
          automdl.diff = c(1, 1),
          automdl.maxorder = "3, "
@@ -189,14 +189,14 @@ This page collects the examples from the official X-13ARIMA-SEATS [manual][manua
 #### R-code:
 
     m <- seas(AirPassengers, 
-             x11 = list(),
+             x11 = "",
              regression.aictest = c("td"),
              automdl.savelog = "amd"
              )
-    out(m, file = "log")
+    out(m)
 
 #### Remark(s):
-- The `.log` output can be analyzed with the `file = "log"` option.
+- With the HTML version, the `log` output can be analyzed in the browser with the `out()` function. Click on `Log Entry` in the sidebar.
 
 
 ## 7.3 CHECK
@@ -214,15 +214,14 @@ This page collects the examples from the official X-13ARIMA-SEATS [manual][manua
 #### R-code:
 
     m <- seas(AirPassengers, 
-             x11 = list(),
+             x11 = "",
              arima.model = "(0 1 1)(0 1 1)",
              check.print = "all"
              )
     out(m)
 
 #### Remark(s):
-- The `.out` output can be analyzed with the `out` function.
-
+- With the HTML version, the output can be analyzed in the browser.
 
 ### Example 2
 
@@ -238,17 +237,16 @@ This page collects the examples from the official X-13ARIMA-SEATS [manual][manua
 #### R-code:
 
     m <- seas(AirPassengers, 
-             x11 = list(),
+             x11 = "",
              regression.variables = c("td", "ao1951.jun", "ls1953.jun", "easter[14]"),
-             arima.model = "(0 1 1)(0 1 1)",
+             arima.model = c(0, 1, 1, 0, 1, 1),
              check.print = c("all", "-pacf", "-pacfplot"),
              check.maxlag = 36
              )
     out(m)
 
 #### Remark(s):
-- The `.out` output can be analyzed with the `out` function.
-
+- With the HTML version, the output can be analyzed in the browser.
 
 ## 7.4 COMPOSITE
 
@@ -268,12 +266,13 @@ This page collects the examples from the official X-13ARIMA-SEATS [manual][manua
     
 #### R-code:
 
-    seas(AirPassengers, 
-         x11 = list(),
+    m <- seas(AirPassengers, 
+         x11 = "",
          regression.variables = c("seasonal"),
-         arima.model = "0, 1, 1",
+         arima.model = c(0, 1, 1),
          arima.ma = "0.25f"
     )
+    resid(m)
 
 #### Remark(s):
 - Residuals are imported by default and can be accessed with `resid`.
@@ -292,11 +291,11 @@ This page collects the examples from the official X-13ARIMA-SEATS [manual][manua
 #### R-code:
 
     m <- seas(AirPassengers, 
-         x11 = list(),
+         x11 = "",
          outlier = NULL, 
          transform.function = "log",
          regression.variables = c("td", "ao1959.01"),
-         arima.model = "(1 1 0)(0 1 1)",
+         arima.model = c(1, 1, 0, 0, 1, 1),
          regression.aictest = NULL,
          estimate.tol = 1e-4,
          estimate.maxiter = 100,
@@ -317,7 +316,7 @@ This page collects the examples from the official X-13ARIMA-SEATS [manual][manua
 #### R-code:
 
     seas(x = AirPassengers, 
-         x11 = list(), 
+         x11 = "", 
          regression.variables = c("td", "ao1959.01"), 
          estimate.maxiter = 100, 
          estimate.exact = "ma", 
@@ -341,7 +340,7 @@ This page collects the examples from the official X-13ARIMA-SEATS [manual][manua
 This can be done with the help of the `static` function. The R-code above was generated by:
 
 ```
-static(example2, coef = TRUE)
+static(m, coef = TRUE)
 ```
 
 With `coef = FALSE`, the specification of the regARIMA is fixed, but the coefficients are estimated.
@@ -361,7 +360,7 @@ With `coef = FALSE`, the specification of the regARIMA is fixed, but the coeffic
 #### R-code:
 
     seas(AirPassengers, 
-         pickmdl = list(), 
+         pickmdl = "", 
          x11.seasonalma = "S3X9",
          force.start = "oct"
          )
@@ -380,7 +379,7 @@ With `coef = FALSE`, the specification of the regARIMA is fixed, but the coeffic
 #### R-code:
   
     seas(AirPassengers, 
-         pickmdl = list(), 
+         pickmdl = "", 
          x11.seasonalma = "S3X9",
          force.start = "oct",
          force.type = "regress",
@@ -398,7 +397,7 @@ With `coef = FALSE`, the specification of the regARIMA is fixed, but the coeffic
 #### R-code:
   
     seas(AirPassengers, 
-         pickmdl = list(), 
+         pickmdl = "", 
          x11.seasonalma = "S3X5",
          force.type = "none"
     )
@@ -419,7 +418,7 @@ With `coef = FALSE`, the specification of the regARIMA is fixed, but the coeffic
          transform.function = "log", 
          regression.variables = "td",
          arima.model = "(0 1 1)(0 1 1)12",
-         forecast = list()
+         forecast = ""
     )
     series(m, "forecast.forecasts")
 
@@ -466,7 +465,7 @@ With `coef = FALSE`, the specification of the regARIMA is fixed, but the coeffic
 #### R-code:
   
     m <- seas(AirPassengers, 
-         x11 = list(),
+         x11 = "",
          transform.function = "log", 
          regression.variables = "td",
          arima.model = "(0 1 1)(0 1 1)12",
@@ -528,7 +527,7 @@ With `coef = FALSE`, the specification of the regARIMA is fixed, but the coeffic
          regression.variables = "td",
          arima.model = "(0 1 1)(0 1 1)12",
          forecast.maxback = 12,
-         x11 = list()
+         x11 = ""
     )
     series(m, "forecast.forecasts")
 
@@ -708,12 +707,10 @@ With `coef = FALSE`, the specification of the regARIMA is fixed, but the coeffic
          identify.sdiff = c(0, 1),
          identify.print = c("none", "+acf")
     )
-
     out(m)
 
 #### Remark(s):
-- The `.out` output can be analyzed with the `out` function.
-
+- With the HTML version, the output can be analyzed in the browser.
 
 ### Example 2
 
@@ -750,7 +747,10 @@ With `coef = FALSE`, the specification of the regARIMA is fixed, but the coeffic
          identify.print = c("none", "+acfplot", "+pacfplot")
     )
 
-    out(m, search = "Sample Partial Autocorrelations")
+    out(m)
+
+#### Remark(s):
+- With the HTML version, the output can be analyzed in the browser.
 
 
 ### Example 4
@@ -863,12 +863,12 @@ With `coef = FALSE`, the specification of the regARIMA is fixed, but the coeffic
 #### R-code:
 
     seas(AirPassengers, 
-         x11 = list(),
+         x11 = "",
          pickmdl.mode = "fcst"
     )
  
 #### Remark(s):
-- If the `x11` spec is specified (here, as an empty `list`), the default `seats` spec is automatically disabled. 
+- If the `x11` spec is specified (here, as an empty spec), the default `seats` spec is automatically disabled. 
 - If the `pickmdl` spec is specified, the default `automdl` spec is automatically disabled.
 
 ### Example 2
@@ -886,7 +886,7 @@ With `coef = FALSE`, the specification of the regARIMA is fixed, but the coeffic
 #### R-code:
 
     seas(AirPassengers, 
-         x11 = list(),
+         x11 = "",
          regression.variables = "td",
          pickmdl.mode = "fcst",
          pickmdl.method = "first",
@@ -909,7 +909,7 @@ With `coef = FALSE`, the specification of the regARIMA is fixed, but the coeffic
 #### R-code:
 
     seas(AirPassengers, 
-         x11 = list(),
+         x11 = "",
          regression.variables = "td",
          pickmdl.mode = "fcst",
          pickmdl.outofsample = "yes"
@@ -952,16 +952,16 @@ With `coef = FALSE`, the specification of the regARIMA is fixed, but the coeffic
 #### R-code:
   
     m <- seas(AirPassengers, 
-         x11 = list(),
+         x11 = "",
          regression.aictest = NULL,
          regression.variables = c("const", "sincos[4,5]"),
          spectrum.savelog = "peaks"
     )
-    out(m, file = "log")
+    out(m)
 
          
 #### Remark(s):
-- The `.log` output can be analyzed with the `file = "log"` option.
+- With the HTML version, the `log` output can be analyzed in the browser with the `out()` function. Click on `Log Entry` in the sidebar.
 - `regression.aictest` has to be turned of for fully manual variable specification.
 
 ### Example 3
@@ -1024,7 +1024,7 @@ With `coef = FALSE`, the specification of the regARIMA is fixed, but the coeffic
          transform.function = "log",
          regression.variables = c("tdstock1coef[31]", "easterstock[8]"),
          arima.model = "(0 1 1)(0 1 1)",
-         x11 = list()
+         x11 = ""
     )
 
 
@@ -1131,7 +1131,7 @@ With `coef = FALSE`, the specification of the regARIMA is fixed, but the coeffic
     temp = ts(runif(200), start = 1948, frequency = 12)
     precip = ts(runif(200), start = 1948, frequency = 12)
     seas(AirPassengers,
-         x11 = list(),
+         x11 = "",
          xreg = cbind(temp, precip),
          regression.variables = c("seasonal", "const"),
          arima.model = "(3 0 0)(0 0 0)",
@@ -1180,7 +1180,7 @@ With `coef = FALSE`, the specification of the regARIMA is fixed, but the coeffic
          transform.function = "log",
          regression.variables = c("td/1952.dec/", "seasonal/1952.dec/"),
          arima.model = "(0 1 1)",
-         x11 = list()
+         x11 = ""
     )
     
 
@@ -1201,7 +1201,7 @@ With `coef = FALSE`, the specification of the regARIMA is fixed, but the coeffic
          regression.variables = c("td", "td//1952.dec/", "seasonal", 
                                   "seasonal//1952.dec/"),
          arima.model = "(0 1 1)",
-         x11 = list()
+         x11 = ""
     )
     
 
@@ -1359,7 +1359,7 @@ With `coef = FALSE`, the specification of the regARIMA is fixed, but the coeffic
                           "-0.0074"),
          regression.aictest = NULL,
          arima.model =  "(0 1 2)(0 1 1)", 
-         x11 = list()
+         x11 = ""
     )
 
 #### Remark(s):
@@ -1422,7 +1422,7 @@ With `coef = FALSE`, the specification of the regARIMA is fixed, but the coeffic
     ser2 = ts(runif(200), start = 1948, frequency = 12)
     ser3 = ts(runif(200), start = 1948, frequency = 12)
     seas(AirPassengers,
-         x11 = list(),
+         x11 = "",
          transform.function = "log",
          xreg = cbind(ser1, ser2, ser3),
          regression.usertype = "seasonal",
@@ -1484,7 +1484,7 @@ With `coef = FALSE`, the specification of the regARIMA is fixed, but the coeffic
          regression.variables = c("AO1955.Sep", "AO1957.Jan", "AO1957.Feb"),
          arima.model = "(0 1 1)(0 1 0)",
          forecast.maxlead = 12,
-         x11 = list()
+         x11 = ""
     )
 
 #### Remark(s):
@@ -1517,7 +1517,7 @@ With `coef = FALSE`, the specification of the regARIMA is fixed, but the coeffic
     )
 
 #### Remark(s):
-- `transform.function = "auto"`, and `automdl = list()` and `seats = list()` are 
+- `transform.function = "auto"`, and `automdl = ""` and `seats = ""` are 
          activated by default.
 
 ### Example 2 
@@ -1739,10 +1739,11 @@ ueseful effect.
     m <- seas(AirPassengers, 
               x11.seasonalma = "S3X9"
     )
-    out(m, search = "  Sliding spans analysis")
+    out(m)
     series(m, "slidingspans.sfspans")
 
 #### Remark(s):
+- With the HTML version, the output can be analyzed in the browser.
 - the `series` function imports all tables that can be saved in X-13ARIMA-SEATS.
 
 
@@ -1776,10 +1777,11 @@ ueseful effect.
               slidingspans.cutseas = 5,
               slidingspans.cutchng = 5
     )
-    out(m, search = "  Sliding spans analysis")
+    out(m)
     series(m, "slidingspans.sfspans")
 
 #### Remark(s):
+- With the HTML version, the output can be analyzed in the browser.
 - the `series` function imports all tables that can be saved in X-13ARIMA-SEATS.
 
 
@@ -1923,11 +1925,10 @@ ueseful effect.
               spectrum.savelog = "all"
     )
     out(m)
-    out(m, file = "log")
 
 
 #### Remark(s):
-- The `.log` output can be analyzed with the `file = "log"` option.
+- With the HTML version, the `log` output can be analyzed in the browser with the `out()` function. Click on `Log Entry` in the sidebar.
 
 ### Example 2
 
@@ -1959,7 +1960,7 @@ ueseful effect.
     tf <- ts(runif(250), start = c(1945, 1), frequency = 12)
     
     m <- seas(AirPassengers, 
-              x11 = list(),
+              x11 = "",
               xtrans = tf,
               transform.mode = "ratio",
               transform.adjust = "lom",
@@ -2007,7 +2008,7 @@ ueseful effect.
     tf <- ts(runif(250), start = c(1945, 1), frequency = 12)
     
     m <- seas(AirPassengers, 
-              x11 = list(),
+              x11 = "",
               xtrans = tf,
               transform.function = "log"
               )
@@ -2034,7 +2035,7 @@ ueseful effect.
     tf <- ts(runif(250), start = c(1945, 1), frequency = 12)
     
     m <- seas(AirPassengers, 
-              x11 = list(),
+              x11 = "",
               xtrans = tf,
               transform.type = "temporary",
               transform.function = "log"
@@ -2116,11 +2117,11 @@ ueseful effect.
 #### R-code:
 
     seas(AirPassengers, 
-         x11 = list()
+         x11 = ""
     )    
 
 #### Remark(s):
-- If the `x11` spec is specified (here, as an empty `list`), the default `seats` spec is automatically disabled. 
+- If the `x11` spec is specified (here, as an empty spec), the default `seats` spec is automatically disabled. 
 
 ### Example 2
 
@@ -2252,15 +2253,16 @@ ueseful effect.
 
 #### R-code:
 
-    seas(AirPassengers,
-         x11 = list(),
+    m <- seas(AirPassengers,
+         x11 = "",
          regression.aictest = NULL,
          x11regression.variables = "td"
     )
 
+
 #### Remark(s):
 - Irregular component regression and regARIMA model-based trading day adjustment cannot be specified in the same run.
-- `x11regression` regressors are not shown in `summary`. Use `out(m, search = " Regression Model")` to inspect the regression output.
+- `x11regression` regressors are not shown in `summary`. Use `out(m)` to inspect the regression output.
     
 
 
@@ -2275,8 +2277,8 @@ ueseful effect.
 
 #### R-code:
 
-    seas(AirPassengers,
-         x11 = list(),
+    m <- seas(AirPassengers,
+         x11 = "",
          regression.aictest = NULL,
          x11regression.variables = "td",
          x11regression.aictest = c("td", "easter")
@@ -2284,7 +2286,7 @@ ueseful effect.
     
 #### Remark(s):
 - Irregular component regression and regARIMA model-based trading day adjustment cannot be specified in the same run.
-- `x11regression` regressors are not shown in `summary`. Use `out(m, search = " Regression Model")` to inspect the regression output.
+- `x11regression` regressors are not shown in `summary`. Use `out(m)` to inspect the regression output.
 
     
 
@@ -2309,7 +2311,7 @@ ueseful effect.
     easter1 <- genhol(easter, start = -10, end = -1, frequency = 12)
     easter2 <- genhol(easter, start = 0, end = 5, frequency = 12)
     seas(AirPassengers, 
-         x11 = list(),
+         x11 = "",
          regression.aictest = NULL,
          xreg = cbind(easter1, easter2),  
          x11regression.aictest = "td",
@@ -2320,7 +2322,7 @@ ueseful effect.
 
 #### Remark(s):
 - Irregular component regression and regARIMA model-based trading day adjustment cannot be specified in the same run.
-- `x11regression` regressors are not shown in `summary`. Use `out(m, search = " Regression Model")` to inspect the regression output.
+- `x11regression` regressors are not shown in `summary`. Use `out(m)` to inspect the regression output.
 
 ### Example 4
     
@@ -2337,7 +2339,7 @@ ueseful effect.
 #### R-code:
 
     seas(AirPassengers, 
-         x11 = list(),
+         x11 = "",
          regression.aictest = NULL,
          x11regression.variables = "td",
          x11regression.tdprior = c(1.4, 1.4, 1.4, 1.4, 1.4, 0.0, 0.0),
@@ -2346,7 +2348,7 @@ ueseful effect.
 
 #### Remark(s):
 - Irregular component regression and regARIMA model-based trading day adjustment cannot be specified in the same run.
-- `x11regression` regressors are not shown in `summary`. Use `out(m, search = " Regression Model")` to inspect the regression output.
+- `x11regression` regressors are not shown in `summary`. Use `out(m)` to inspect the regression output.
     
   
 ### Example 5
@@ -2369,7 +2371,7 @@ ueseful effect.
 #### R-code:
 
     seas(AirPassengers, 
-         x11 = list(),
+         x11 = "",
          regression.aictest = NULL,
          x11regression.variables = c("td", "easter[8]"),
          x11regression.critical = 5, 
@@ -2380,7 +2382,7 @@ ueseful effect.
 
 #### Remark(s):
 - Irregular component regression and regARIMA model-based trading day adjustment cannot be specified in the same run.
-- `x11regression` regressors are not shown in `summary`. Use `out(m, search = " Regression Model")` to inspect the regression output.
+- `x11regression` regressors are not shown in `summary`. Use `out(m)` to inspect the regression output.
 
 
 
@@ -2406,7 +2408,7 @@ ueseful effect.
 #### R-code:
 
     seas(AirPassengers,
-         x11 = list(),
+         x11 = "",
          regression.aictest = NULL,
          x11regression.variables = c("td/1950.1/", "easter[8]", 
                                      "labor[10]", "thank[10]"),
@@ -2418,7 +2420,7 @@ ueseful effect.
 
 #### Remark(s):
 - Irregular component regression and regARIMA model-based trading day adjustment cannot be specified in the same run.
-- `x11regression` regressors are not shown in `summary`. Use `out(m, search = " Regression Model")` to inspect the regression output.
+- `x11regression` regressors are not shown in `summary`. Use `out(m)` to inspect the regression output.
 
 
 ### Example 7
@@ -2442,7 +2444,7 @@ ueseful effect.
 #### R-code:
 
     seas(AirPassengers,
-         x11 = list(),
+         x11 = "",
          transform.function = "log",
          regression.variables = "const",
          regression.aictest = NULL,
@@ -2453,7 +2455,7 @@ ueseful effect.
 
 #### Remark(s):
 - For an unknown X-13-ARIMA SEATS related reason, user defined regressors do not work well with both `x11regression` and `regression` specified.
-- `x11regression` regressors are not shown in `summary`. Use `out(m, search = " Regression Model")` to inspect the regression output.
+- `x11regression` regressors are not shown in `summary`. Use `out(m)` to inspect the regression output.
 
 
 
