@@ -1,2 +1,3 @@
 - [Package Overview (README.md)](https://github.com/christophsax/seasonal/blob/master/README.md)
 - [Examples of X-13ARIMA-SEATS in R](https://github.com/christophsax/seasonal/wiki/Examples-of-X-13ARIMA-SEATS-in-R)
+- [https://github.com/christophsax/seasonal/wiki/Compiling-X-13ARIMA-SEATS-from-Source-for-OS-X](Compiling X-13ARIMA-SEATS from Source for OS-X)
