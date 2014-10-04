@@ -1,5 +1,5 @@
 This is a step-by-step guide on how to compile the HTML version of
-X-13 on a OS-X, using gfortran. It has been tested on Mavericks, but
+X-13 for OS-X, using gfortran. It has been tested on Mavericks, but
 may also work with older versions of OS-X. Parts of this post have been
 borrowed from [askubuntu](http://askubuntu.com/questions/444354/how-do-i-install-x13-arima-seats-for-rstudio-from-source).
 
