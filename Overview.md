@@ -1,0 +1,1 @@
+[Examples of X-13ARIMA-SEATS in R](https://github.com/christophsax/seasonal/wiki/Examples-of-X-13ARIMA-SEATS-in-R)
