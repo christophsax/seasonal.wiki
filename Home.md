@@ -1,2 +1,2 @@
-- [https://github.com/christophsax/seasonal/blob/master/README.md](Vignette (README))
+- [Package Overview (README)](https://github.com/christophsax/seasonal/blob/master/README.md)
 - [Examples of X-13ARIMA-SEATS in R](https://github.com/christophsax/seasonal/wiki/Examples-of-X-13ARIMA-SEATS-in-R)
