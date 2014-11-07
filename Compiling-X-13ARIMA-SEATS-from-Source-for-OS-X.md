@@ -1,9 +1,9 @@
 This is a step-by-step guide on how to compile the HTML version of
-X-13 for OS-X, using gfortran. It has been tested on Mavericks, but
+X-13 for OS-X, using gfortran. It has been tested on **Mavericks** and **Yosemite**, but
 may also work with older versions of OS-X. Parts of this post have been
 borrowed from [askubuntu](http://askubuntu.com/questions/444354/how-do-i-install-x13-arima-seats-for-rstudio-from-source).
 
-1. Install the latest version of gfortran from [here](https://gcc.gnu.org/wiki/GFortranBinaries#MacOS). 
+1. Install the latest version of gfortran from [here](https://gcc.gnu.org/wiki/GFortranBinaries#MacOS). Version 4.9 works both for Mavericks and Yosemite.
 
    (If you see the `gfortran.pkg can't be opened because it is from an unidentified developer` error, go to `System Preferences` and lower your security settings: `Security & Privacy > General > Allow apps downloaded from: Anywhere`)
 
