@@ -65,8 +65,6 @@ This page collects the examples from the official X-13ARIMA-SEATS [manual][manua
          arima.model = "(2 1 0)(0 1 1)"
     )
 
-[run online (experimental)](http://www.seasonal.website/?call=seas%28AirPassengers%2C%0A%20%20%20%20%20x11%20%3D%20%22%22%2C%0A%20%20%20%20%20transform.function%20%3D%20%22log%22%2C%0A%20%20%20%20%20arima.model%20%3D%20%22%282%201%200%29%280%201%201%29%22%0A%29)
-
 
 ### Example 3
 
