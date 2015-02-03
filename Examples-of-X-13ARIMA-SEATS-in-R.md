@@ -47,7 +47,7 @@ This page collects the examples from the official X-13ARIMA-SEATS [manual][manua
     )
 
 
-[Run Online](index.html?call=seas%28AirPassengers%2c%20x11%20%3d%20%22%22%2c%20arima.model%20%3d%20%22%280%201%201%29%22%29)
+[Run Online](http://www.seasonal.website/index.html?call=seas%28AirPassengers%2c%20x11%20%3d%20%22%22%2c%20arima.model%20%3d%20%22%280%201%201%29%22%29)
 
 
  
@@ -70,7 +70,7 @@ This page collects the examples from the official X-13ARIMA-SEATS [manual][manua
          arima.model = "(2 1 0)(0 1 1)"
     )
 
-[Run Online](index.html?call=seas%28AirPassengers%2c%20x11%20%3d%20%22%22%2c%20transform.function%20%3d%20%22log%22%2c%20arima.model%20%3d%20%22%282%201%200%29%280%201%201%29%22%29)
+[Run Online](http://www.seasonal.website/index.html?call=seas%28AirPassengers%2c%20x11%20%3d%20%22%22%2c%20transform.function%20%3d%20%22log%22%2c%20arima.model%20%3d%20%22%282%201%200%29%280%201%201%29%22%29)
 
 
 #### Example 3
@@ -90,7 +90,7 @@ This page collects the examples from the official X-13ARIMA-SEATS [manual][manua
          arima.model = "(0 1 1)"
     )
 
-[Run Online](index.html?call=seas%28AirPassengers%2c%20x11%20%3d%20%22%22%2c%20transform.function%20%3d%20%22log%22%2c%20regression.variables%20%3d%20c%28%22seasonal%22%2c%20%22const%22%29%2c%20arima.model%20%3d%20%22%280%201%201%29%22%29)
+[Run Online](http://www.seasonal.website/index.html?call=seas%28AirPassengers%2c%20x11%20%3d%20%22%22%2c%20transform.function%20%3d%20%22log%22%2c%20regression.variables%20%3d%20c%28%22seasonal%22%2c%20%22const%22%29%2c%20arima.model%20%3d%20%22%280%201%201%29%22%29)
 
 
 #### Example 4
@@ -107,7 +107,7 @@ This page collects the examples from the official X-13ARIMA-SEATS [manual][manua
          arima.model = "([2] 1 0)"
     )
 
-[Run Online](index.html?call=seas%28AirPassengers%2c%20x11%20%3d%20%22%22%2c%20arima.model%20%3d%20%22%28%5b2%5d%201%200%29%22%29)
+[Run Online](http://www.seasonal.website/index.html?call=seas%28AirPassengers%2c%20x11%20%3d%20%22%22%2c%20arima.model%20%3d%20%22%28%5b2%5d%201%200%29%22%29)
 
 
 #### Example 5
@@ -128,7 +128,7 @@ This page collects the examples from the official X-13ARIMA-SEATS [manual][manua
          arima.model = "(0 1 1)12"
     )
 
-[Run Online](index.html?call=seas%28AirPassengers%2c%20x11%20%3d%20%22%22%2c%20transform.function%20%3d%20%22log%22%2c%20regression.variables%20%3d%20c%28%22const%22%29%2c%20arima.model%20%3d%20%22%280%201%201%2912%22%29)
+[Run Online](http://www.seasonal.website/index.html?call=seas%28AirPassengers%2c%20x11%20%3d%20%22%22%2c%20transform.function%20%3d%20%22log%22%2c%20regression.variables%20%3d%20c%28%22const%22%29%2c%20arima.model%20%3d%20%22%280%201%201%2912%22%29)
 
 
 #### Example 6
@@ -147,7 +147,7 @@ This page collects the examples from the official X-13ARIMA-SEATS [manual][manua
          arima.model = "(1 1 0)(1 0 0)3(0 0 1)"
     )
 
-[Run Online](index.html?call=seas%28AirPassengers%2c%20x11%20%3d%20%22%22%2c%20transform.function%20%3d%20%22log%22%2c%20regression.variables%20%3d%20c%28%22const%22%2c%20%22seasonal%22%29%2c%20arima.model%20%3d%20%22%281%201%200%29%281%200%200%293%280%200%201%29%22%29)
+[Run Online](http://www.seasonal.website/index.html?call=seas%28AirPassengers%2c%20x11%20%3d%20%22%22%2c%20transform.function%20%3d%20%22log%22%2c%20regression.variables%20%3d%20c%28%22const%22%2c%20%22seasonal%22%29%2c%20arima.model%20%3d%20%22%281%201%200%29%281%200%200%293%280%200%201%29%22%29)
 
 
 #### Example 7
@@ -168,7 +168,7 @@ This page collects the examples from the official X-13ARIMA-SEATS [manual][manua
          arima.ma = " , 1.0f"
     )
 
-[Run Online](index.html?call=seas%28AirPassengers%2c%20x11%20%3d%20%22%22%2c%20transform.function%20%3d%20%22log%22%2c%20arima.model%20%3d%20%22%280%201%201%29%280%201%201%2912%22%2c%20arima.ma%20%3d%20%22%20%2c%201.0f%22%29)
+[Run Online](http://www.seasonal.website/index.html?call=seas%28AirPassengers%2c%20x11%20%3d%20%22%22%2c%20transform.function%20%3d%20%22log%22%2c%20arima.model%20%3d%20%22%280%201%201%29%280%201%201%2912%22%2c%20arima.ma%20%3d%20%22%20%2c%201.0f%22%29)
 
 
 ##### Remark(s):
@@ -192,7 +192,7 @@ This page collects the examples from the official X-13ARIMA-SEATS [manual][manua
          regression.variables = c("td", "seasonal")
     )
     
-[Run Online](index.html?call=seas%28AirPassengers%2c%20x11%20%3d%20%22%22%2c%20regression.variables%20%3d%20c%28%22td%22%2c%20%22seasonal%22%29%29)
+[Run Online](http://www.seasonal.website/index.html?call=seas%28AirPassengers%2c%20x11%20%3d%20%22%22%2c%20regression.variables%20%3d%20c%28%22td%22%2c%20%22seasonal%22%29%29)
 
 ##### Remark(s):
 - If the `x11` spec is specified (here, as an empty spec), the default `seats` spec is automatically disabled. 
@@ -218,7 +218,7 @@ This page collects the examples from the official X-13ARIMA-SEATS [manual][manua
          automdl.maxorder = "3, "
     )
     
-[Run Online](index.html?call=seas%28AirPassengers%2c%20x11%20%3d%20%22%22%2c%20regression.variables%20%3d%20c%28%22td%22%29%2c%20automdl.diff%20%3d%20c%281%2c%201%29%2c%20automdl.maxorder%20%3d%20%223%2c%20%22%29)
+[Run Online](http://www.seasonal.website/index.html?call=seas%28AirPassengers%2c%20x11%20%3d%20%22%22%2c%20regression.variables%20%3d%20c%28%22td%22%29%2c%20automdl.diff%20%3d%20c%281%2c%201%29%2c%20automdl.maxorder%20%3d%20%223%2c%20%22%29)
 
 ##### Remark(s):
 - Because the second element in the `automdl.maxorder` argument is empty, it has to be entered as a character string instead of a numeric vector.
@@ -239,7 +239,7 @@ This page collects the examples from the official X-13ARIMA-SEATS [manual][manua
              )
     out(m)
 
-[Run Online](index.html?call=seas%28AirPassengers%2c%20x11%20%3d%20%22%22%2c%20regression.aictest%20%3d%20c%28%22td%22%29%2c%20automdl.savelog%20%3d%20%22amd%22%20%29)
+[Run Online](http://www.seasonal.website/index.html?call=seas%28AirPassengers%2c%20x11%20%3d%20%22%22%2c%20regression.aictest%20%3d%20c%28%22td%22%29%2c%20automdl.savelog%20%3d%20%22amd%22%20%29)
 
 ##### Remark(s):
 - With the HTML version, the `log` output can be analyzed in the browser with the `out()` function. Click on `Log Entry` in the sidebar.
@@ -266,7 +266,7 @@ This page collects the examples from the official X-13ARIMA-SEATS [manual][manua
              )
     out(m)
 
-[Run Online](index.html?call=seas%28AirPassengers%2c%20x11%20%3d%20%22%22%2c%20arima.model%20%3d%20%22%280%201%201%29%280%201%201%29%22%2c%20check.print%20%3d%20%22all%22%20%29)
+[Run Online](http://www.seasonal.website/index.html?call=seas%28AirPassengers%2c%20x11%20%3d%20%22%22%2c%20arima.model%20%3d%20%22%280%201%201%29%280%201%201%29%22%2c%20check.print%20%3d%20%22all%22%20%29)
 
 ##### Remark(s):
 - With the HTML version, the output can be analyzed in the browser.
@@ -293,7 +293,7 @@ This page collects the examples from the official X-13ARIMA-SEATS [manual][manua
              )
     out(m)
 
-[Run Online](index.html?call=seas%28AirPassengers%2c%20%0ax11%20%3d%20%22%22%2c%0aregression.variables%20%3d%20c%28%22td%22%2c%20%22ao1951.jun%22%2c%20%22ls1953.jun%22%2c%20%22easter%5b14%5d%22%29%2c%0aarima.model%20%3d%20%22%280%201%201%29%280%201%201%29%22%2c%0acheck.print%20%3d%20c%28%22all%22%2c%20%22-pacf%22%2c%20%22-pacfplot%22%29%2c%0acheck.maxlag%20%3d%2036%0a%29)
+[Run Online](http://www.seasonal.website/index.html?call=seas%28AirPassengers%2c%20%0ax11%20%3d%20%22%22%2c%0aregression.variables%20%3d%20c%28%22td%22%2c%20%22ao1951.jun%22%2c%20%22ls1953.jun%22%2c%20%22easter%5b14%5d%22%29%2c%0aarima.model%20%3d%20%22%280%201%201%29%280%201%201%29%22%2c%0acheck.print%20%3d%20c%28%22all%22%2c%20%22-pacf%22%2c%20%22-pacfplot%22%29%2c%0acheck.maxlag%20%3d%2036%0a%29)
 
 ##### Remark(s):
 - With the HTML version, the output can be analyzed in the browser.
@@ -324,7 +324,7 @@ This page collects the examples from the official X-13ARIMA-SEATS [manual][manua
     )
     resid(m)
 
-[Run Online](index.html?call=seas%28AirPassengers%2c%20x11%20%3d%20%22%22%2c%20regression.variables%20%3d%20c%28%22seasonal%22%29%2c%20arima.model%20%3d%20c%280%2c%201%2c%201%29%2c%20arima.ma%20%3d%20%220.25f%22%29)
+[Run Online](http://www.seasonal.website/index.html?call=seas%28AirPassengers%2c%20x11%20%3d%20%22%22%2c%20regression.variables%20%3d%20c%28%22seasonal%22%29%2c%20arima.model%20%3d%20c%280%2c%201%2c%201%29%2c%20arima.ma%20%3d%20%220.25f%22%29)
 
 ##### Remark(s):
 - Residuals are imported by default and can be accessed with `resid`.
@@ -354,7 +354,7 @@ This page collects the examples from the official X-13ARIMA-SEATS [manual][manua
          estimate.exact = "ma"
     )
 
-[Run Online](index.html?call=seas%28AirPassengers%2c%20%0ax11%20%3d%20%22%22%2c%0aoutlier%20%3d%20NULL%2c%20%0atransform.function%20%3d%20%22log%22%2c%0aregression.variables%20%3d%20c%28%22td%22%2c%20%22ao1959.01%22%29%2c%0aarima.model%20%3d%20%22%281%201%200%29%280%201%201%29%22%2c%0aregression.aictest%20%3d%20NULL%2c%0aestimate.tol%20%3d%201e-4%2c%0aestimate.maxiter%20%3d%20100%2c%0aestimate.exact%20%3d%20%22ma%22%0a%29)
+[Run Online](http://www.seasonal.website/index.html?call=seas%28AirPassengers%2c%20%0ax11%20%3d%20%22%22%2c%0aoutlier%20%3d%20NULL%2c%20%0atransform.function%20%3d%20%22log%22%2c%0aregression.variables%20%3d%20c%28%22td%22%2c%20%22ao1959.01%22%29%2c%0aarima.model%20%3d%20%22%281%201%200%29%280%201%201%29%22%2c%0aregression.aictest%20%3d%20NULL%2c%0aestimate.tol%20%3d%201e-4%2c%0aestimate.maxiter%20%3d%20100%2c%0aestimate.exact%20%3d%20%22ma%22%0a%29)
 
 ##### Remark(s):
 - `regression.aictest` has to be turned of for fully manual variable specification.
@@ -383,7 +383,7 @@ This page collects the examples from the official X-13ARIMA-SEATS [manual][manua
          arima.ar = "-0.22557f"
     )
     
-[Run Online](index.html?call=seas%28x%20%3d%20AirPassengers%2c%20%0ax11%20%3d%20%22%22%2c%20%0aregression.variables%20%3d%20c%28%22td%22%2c%20%22ao1959.01%22%29%2c%20%0aestimate.maxiter%20%3d%20100%2c%20%0aestimate.exact%20%3d%20%22ma%22%2c%20%0aarima.model%20%3d%20%22%281%201%200%29%280%201%201%29%22%2c%20%0aregression.aictest%20%3d%20NULL%2c%20%0aoutlier%20%3d%20NULL%2c%20%0atransform.function%20%3d%20%22log%22%2c%20%0aregression.b%20%3d%20c%28%22-0.6f%22%2c%20%22-0.3f%22%2c%20%0a%20%20%22-0.3f%22%2c%20%22-0.3f%22%2c%20%220.3f%22%2c%20%220.4f%22%2c%20%220.4f%22%29%2c%20%0aarima.ma%20%3d%20%220.57462f%22%2c%20%0aarima.ar%20%3d%20%22-0.22557f%22%0a%29)
+[Run Online](http://www.seasonal.website/index.html?call=seas%28x%20%3d%20AirPassengers%2c%20%0ax11%20%3d%20%22%22%2c%20%0aregression.variables%20%3d%20c%28%22td%22%2c%20%22ao1959.01%22%29%2c%20%0aestimate.maxiter%20%3d%20100%2c%20%0aestimate.exact%20%3d%20%22ma%22%2c%20%0aarima.model%20%3d%20%22%281%201%200%29%280%201%201%29%22%2c%20%0aregression.aictest%20%3d%20NULL%2c%20%0aoutlier%20%3d%20NULL%2c%20%0atransform.function%20%3d%20%22log%22%2c%20%0aregression.b%20%3d%20c%28%22-0.6f%22%2c%20%22-0.3f%22%2c%20%0a%20%20%22-0.3f%22%2c%20%22-0.3f%22%2c%20%220.3f%22%2c%20%220.4f%22%2c%20%220.4f%22%29%2c%20%0aarima.ma%20%3d%20%220.57462f%22%2c%20%0aarima.ar%20%3d%20%22-0.22557f%22%0a%29)
 
 ##### Remark(s):
 - Instead of saving the `.mdl` file as an input, users should directly save the call to `seas`. 
@@ -409,7 +409,7 @@ This can be done with the help of the `static` function.
          force.start = "oct"
          )
 
-[Run Online](index.html?call=seas%28AirPassengers%2c%20pickmdl%20%3d%20%22%22%2c%20x11.seasonalma%20%3d%20%22S3X9%22%2c%20force.start%20%3d%20%22oct%22%20%29)
+[Run Online](http://www.seasonal.website/index.html?call=seas%28AirPassengers%2c%20pickmdl%20%3d%20%22%22%2c%20x11.seasonalma%20%3d%20%22S3X9%22%2c%20force.start%20%3d%20%22oct%22%20%29)
 
 #### Example 2
 
@@ -432,7 +432,7 @@ This can be done with the help of the `static` function.
          force.rho = 0.8
     )
 
-[Run Online](index.html?call=seas%28AirPassengers%2c%20pickmdl%20%3d%20%22%22%2c%20x11.seasonalma%20%3d%20%22S3X9%22%2c%20force.start%20%3d%20%22oct%22%2c%20force.type%20%3d%20%22regress%22%2c%20force.rho%20%3d%200.8%29)
+[Run Online](http://www.seasonal.website/index.html?call=seas%28AirPassengers%2c%20pickmdl%20%3d%20%22%22%2c%20x11.seasonalma%20%3d%20%22S3X9%22%2c%20force.start%20%3d%20%22oct%22%2c%20force.type%20%3d%20%22regress%22%2c%20force.rho%20%3d%200.8%29)
 
 #### Example 3
 
@@ -450,7 +450,7 @@ This can be done with the help of the `static` function.
          force.type = "none"
     )
 
-[Run Online](index.html?call=seas%28AirPassengers%2c%20pickmdl%20%3d%20%22%22%2c%20x11.seasonalma%20%3d%20%22S3X5%22%2c%20force.type%20%3d%20%22none%22%29)
+[Run Online](http://www.seasonal.website/index.html?call=seas%28AirPassengers%2c%20pickmdl%20%3d%20%22%22%2c%20x11.seasonalma%20%3d%20%22S3X5%22%2c%20force.type%20%3d%20%22none%22%29)
 
 ### 7.7 FORECAST
 
@@ -471,7 +471,7 @@ This can be done with the help of the `static` function.
     )
     series(m, "forecast.forecasts")
 
-[Run Online](index.html?call=seas%28AirPassengers%2c%20transform.function%20%3d%20%22log%22%2c%20regression.variables%20%3d%20%22td%22%2c%20arima.model%20%3d%20%22%280%201%201%29%280%201%201%2912%22%2c%20forecast%20%3d%20%22%22%29)
+[Run Online](http://www.seasonal.website/index.html?call=seas%28AirPassengers%2c%20transform.function%20%3d%20%22log%22%2c%20regression.variables%20%3d%20%22td%22%2c%20arima.model%20%3d%20%22%280%201%201%29%280%201%201%2912%22%2c%20forecast%20%3d%20%22%22%29)
 
 ##### Remark(s):
 - the `series` function imports all tables that can be saved in X-13ARIMA-SEATS.
@@ -497,7 +497,7 @@ This can be done with the help of the `static` function.
     )
     series(m, "forecast.forecasts")
 
-[Run Online](index.html?call=seas%28AirPassengers%2c%20transform.function%20%3d%20%22log%22%2c%20regression.variables%20%3d%20%22td%22%2c%20arima.model%20%3d%20%22%280%201%201%29%280%201%201%2912%22%2c%20forecast.maxlead%20%3d%2024%29)
+[Run Online](http://www.seasonal.website/index.html?call=seas%28AirPassengers%2c%20transform.function%20%3d%20%22log%22%2c%20regression.variables%20%3d%20%22td%22%2c%20arima.model%20%3d%20%22%280%201%201%29%280%201%201%2912%22%2c%20forecast.maxlead%20%3d%2024%29)
 
 ##### Remark(s):
 - the `series` function imports all tables that can be saved in X-13ARIMA-SEATS.
@@ -528,7 +528,7 @@ This can be done with the help of the `static` function.
     )
     series(m, "forecast.forecasts")
 
-[Run Online](index.html?call=seas%28AirPassengers%2c%20x11%20%3d%20%22%22%2c%20transform.function%20%3d%20%22log%22%2c%20regression.variables%20%3d%20%22td%22%2c%20arima.model%20%3d%20%22%280%201%201%29%280%201%201%2912%22%2c%20forecast.maxlead%20%3d%2015%2c%20forecast.probability%20%3d%200.9%2c%20forecast.exclude%20%3d%2010%29)
+[Run Online](http://www.seasonal.website/index.html?call=seas%28AirPassengers%2c%20x11%20%3d%20%22%22%2c%20transform.function%20%3d%20%22log%22%2c%20regression.variables%20%3d%20%22td%22%2c%20arima.model%20%3d%20%22%280%201%201%29%280%201%201%2912%22%2c%20forecast.maxlead%20%3d%2015%2c%20forecast.probability%20%3d%200.9%2c%20forecast.exclude%20%3d%2010%29)
 
 ##### Remark(s):
 - the `series` function imports all tables that can be saved in X-13ARIMA-SEATS.
@@ -562,7 +562,7 @@ This can be done with the help of the `static` function.
          forecast.maxlead = 24
     )
 
-[Run Online](index.html?call=seas%28window%28AirPassengers%2c%20end%20%3d%20c%281958%2c%203%29%29%2c%20transform.function%20%3d%20%22log%22%2c%20regression.variables%20%3d%20%22td%22%2c%20arima.model%20%3d%20%22%280%201%201%29%280%201%201%2912%22%2c%20forecast.maxlead%20%3d%2024%29)
+[Run Online](http://www.seasonal.website/index.html?call=seas%28window%28AirPassengers%2c%20end%20%3d%20c%281958%2c%203%29%29%2c%20transform.function%20%3d%20%22log%22%2c%20regression.variables%20%3d%20%22td%22%2c%20arima.model%20%3d%20%22%280%201%201%29%280%201%201%2912%22%2c%20forecast.maxlead%20%3d%2024%29)
 
 ##### Remark(s):
 - Shortening the span in R or X-13 is equivalent.
@@ -588,7 +588,7 @@ This can be done with the help of the `static` function.
     )
     series(m, "forecast.forecasts")
 
-[Run Online](index.html?call=seas%28AirPassengers%2c%20transform.function%20%3d%20%22log%22%2c%20regression.variables%20%3d%20%22td%22%2c%20arima.model%20%3d%20%22%280%201%201%29%280%201%201%2912%22%2c%20forecast.maxback%20%3d%2012%2c%20x11%20%3d%20%22%22%29)
+[Run Online](http://www.seasonal.website/index.html?call=seas%28AirPassengers%2c%20transform.function%20%3d%20%22log%22%2c%20regression.variables%20%3d%20%22td%22%2c%20arima.model%20%3d%20%22%280%201%201%29%280%201%201%2912%22%2c%20forecast.maxback%20%3d%2012%2c%20x11%20%3d%20%22%22%29)
 
 ##### Remark(s):
 - the `series` function imports all tables that can be saved in X-13ARIMA-SEATS.
@@ -616,7 +616,7 @@ This can be done with the help of the `static` function.
     )
     series(m, "forecast.forecasts")
 
-[Run Online](index.html?call=seas%28AirPassengers%2c%20transform.function%20%3d%20%22log%22%2c%20regression.variables%20%3d%20%22td%22%2c%20arima.model%20%3d%20%22%280%201%201%29%280%201%201%2912%22%2c%20forecast.maxlead%20%3d%2024%2c%20forecast.lognormal%20%3d%20%22yes%22%29)
+[Run Online](http://www.seasonal.website/index.html?call=seas%28AirPassengers%2c%20transform.function%20%3d%20%22log%22%2c%20regression.variables%20%3d%20%22td%22%2c%20arima.model%20%3d%20%22%280%201%201%29%280%201%201%2912%22%2c%20forecast.maxlead%20%3d%2024%2c%20forecast.lognormal%20%3d%20%22yes%22%29)
 
 ##### Remark(s):
 - the `series` function imports all tables that can be saved in X-13ARIMA-SEATS.
@@ -640,7 +640,7 @@ This can be done with the help of the `static` function.
     )
     series(m, "history.sarevisions")
 
-[Run Online](index.html?call=seas%28austres%2c%20x11.seasonalma%20%3d%20%22S3X9%22%2c%20history.sadjlags%20%3d%202%29)
+[Run Online](http://www.seasonal.website/index.html?call=seas%28austres%2c%20x11.seasonalma%20%3d%20%22S3X9%22%2c%20history.sadjlags%20%3d%202%29)
 
 ##### Remark(s):
 - the `series` function imports all tables that can be saved in X-13ARIMA-SEATS.
@@ -665,7 +665,7 @@ This can be done with the help of the `static` function.
     )
     series(m, "fch")
 
-[Run Online](index.html?call=seas%28AirPassengers%2c%20regression.variables%20%3d%20c%28%22const%22%2c%20%22td%22%2c%20%22ls1952.may%22%2c%20%22ls1956.oct%22%29%2c%20arima.model%3d%20%22%280%201%202%29%281%201%200%29%22%2c%20x11.seasonalma%20%3d%20%22S3X9%22%2c%20history.estimates%20%3d%20%22fcst%22%2c%20history.fstep%20%3d%201%2c%20history.start%20%3d%20%221955.jan%22%29)
+[Run Online](http://www.seasonal.website/index.html?call=seas%28AirPassengers%2c%20regression.variables%20%3d%20c%28%22const%22%2c%20%22td%22%2c%20%22ls1952.may%22%2c%20%22ls1956.oct%22%29%2c%20arima.model%3d%20%22%280%201%202%29%281%201%200%29%22%2c%20x11.seasonalma%20%3d%20%22S3X9%22%2c%20history.estimates%20%3d%20%22fcst%22%2c%20history.fstep%20%3d%201%2c%20history.start%20%3d%20%221955.jan%22%29)
 
 ##### Remark(s):
 - the `series` function imports all tables that can be saved in X-13ARIMA-SEATS.
@@ -690,7 +690,7 @@ This can be done with the help of the `static` function.
     )
     series(m, "fch")
 
-[Run Online](index.html?call=seas%28AirPassengers%2c%20regression.variables%20%3d%20c%28%22const%22%2c%20%22td%22%2c%20%22ls1952.may%22%2c%20%22ls1956.oct%22%29%2c%20arima.model%3d%20%22%280%201%202%29%281%201%200%29%22%2c%20history.estimates%20%3d%20%22fcst%22%2c%20history.save%20%3d%20%22fch%22%29)
+[Run Online](http://www.seasonal.website/index.html?call=seas%28AirPassengers%2c%20regression.variables%20%3d%20c%28%22const%22%2c%20%22td%22%2c%20%22ls1952.may%22%2c%20%22ls1956.oct%22%29%2c%20arima.model%3d%20%22%280%201%202%29%281%201%200%29%22%2c%20history.estimates%20%3d%20%22fcst%22%2c%20history.save%20%3d%20%22fch%22%29)
 
 ##### Remark(s):
 - the `series` function imports all tables that can be saved in X-13ARIMA-SEATS.
@@ -720,7 +720,7 @@ This can be done with the help of the `static` function.
     series(m, "sar")
     series(m, "trr")
 
-[Run Online](index.html?call=seas%28AirPassengers%2c%20regression.variables%20%3d%20%22td%22%2c%20arima.model%3d%20%22%280%201%202%29%280%201%201%29%22%2c%20x11.seasonalma%20%3d%20%22S3X3%22%2c%20history.estimates%20%3d%20c%28%22sadj%22%2c%20%22trend%22%29%29)
+[Run Online](http://www.seasonal.website/index.html?call=seas%28AirPassengers%2c%20regression.variables%20%3d%20%22td%22%2c%20arima.model%3d%20%22%280%201%202%29%280%201%201%29%22%2c%20x11.seasonalma%20%3d%20%22S3X3%22%2c%20history.estimates%20%3d%20c%28%22sadj%22%2c%20%22trend%22%29%29)
 
 ##### Remark(s):
 - the `series` function imports all tables that can be saved in X-13ARIMA-SEATS.
@@ -746,7 +746,7 @@ This can be done with the help of the `static` function.
     series(m, "sar")
     series(m, "trr")
 
-[Run Online](index.html?call=seas%28AirPassengers%2c%20regression.variables%20%3d%20%22td%22%2c%20arima.model%3d%20%22%280%201%201%29%280%201%201%29%22%2c%20x11.seasonalma%20%3d%20%22S3X3%22%2c%20history.estimates%20%3d%20c%28%22sadj%22%2c%20%22trend%22%29%29)
+[Run Online](http://www.seasonal.website/index.html?call=seas%28AirPassengers%2c%20regression.variables%20%3d%20%22td%22%2c%20arima.model%3d%20%22%280%201%201%29%280%201%201%29%22%2c%20x11.seasonalma%20%3d%20%22S3X3%22%2c%20history.estimates%20%3d%20c%28%22sadj%22%2c%20%22trend%22%29%29)
 
 ##### Remark(s:
 - the `series` function imports all tables that can be saved in X-13ARIMA-SEATS.
@@ -780,7 +780,7 @@ This can be done with the help of the `static` function.
     )
     out(m)
 
-[Run Online](index.html?call=seas%28AirPassengers%2c%20transform.function%20%3d%20%22log%22%2c%20identify.diff%20%3d%20c%280%2c%201%29%2c%20identify.sdiff%20%3d%20c%280%2c%201%29%2c%20identify.print%20%3d%20c%28%22none%22%2c%20%22%2bacf%22%29%29)
+[Run Online](http://www.seasonal.website/index.html?call=seas%28AirPassengers%2c%20transform.function%20%3d%20%22log%22%2c%20identify.diff%20%3d%20c%280%2c%201%29%2c%20identify.sdiff%20%3d%20c%280%2c%201%29%2c%20identify.print%20%3d%20c%28%22none%22%2c%20%22%2bacf%22%29%29)
 
 ##### Remark(s):
 - With the HTML version, the output can be analyzed in the browser.
@@ -800,7 +800,7 @@ This can be done with the help of the `static` function.
          identify.diff = c(0,1)
     )
     
-[Run Online](index.html?call=seas%28AirPassengers%2c%20regression.variables%20%3d%20c%28%22const%22%2c%20%22seasonal%22%29%2c%20identify.diff%20%3d%20c%280%2c1%29%29)
+[Run Online](http://www.seasonal.website/index.html?call=seas%28AirPassengers%2c%20regression.variables%20%3d%20c%28%22const%22%2c%20%22seasonal%22%29%2c%20identify.diff%20%3d%20c%280%2c1%29%29)
 
 
 #### Example 3
@@ -825,7 +825,7 @@ This can be done with the help of the `static` function.
 
     out(m)
 
-[Run Online](index.html?call=seas%28AirPassengers%2c%20transform.function%20%3d%20%22log%22%2c%20regression.variables%20%3d%20c%28%22td%22%2c%20%22easter%5b14%5d%22%29%2c%20identify.diff%20%3d%201%2c%20identify.sdiff%20%3d%201%2c%20identify.maxlag%20%3d%2030%2c%20identify.print%20%3d%20c%28%22none%22%2c%20%22%2bacfplot%22%2c%20%22%2bpacfplot%22%29%29)
+[Run Online](http://www.seasonal.website/index.html?call=seas%28AirPassengers%2c%20transform.function%20%3d%20%22log%22%2c%20regression.variables%20%3d%20c%28%22td%22%2c%20%22easter%5b14%5d%22%29%2c%20identify.diff%20%3d%201%2c%20identify.sdiff%20%3d%201%2c%20identify.maxlag%20%3d%2030%2c%20identify.print%20%3d%20c%28%22none%22%2c%20%22%2bacfplot%22%2c%20%22%2bpacfplot%22%29%29)
 
 
 ##### Remark(s):
@@ -851,7 +851,7 @@ This can be done with the help of the `static` function.
          identify.maxlag = 16
     )
 
-[Run Online](index.html?call=seas%28AirPassengers%2c%20regression.variables%20%3d%20c%28%22ls1952.1%22%29%2c%20identify.diff%20%3d%20c%280%2c%201%29%2c%20identify.sdiff%20%3d%20c%280%2c%201%29%2c%20identify.maxlag%20%3d%2016%29)
+[Run Online](http://www.seasonal.website/index.html?call=seas%28AirPassengers%2c%20regression.variables%20%3d%20c%28%22ls1952.1%22%29%2c%20identify.diff%20%3d%20c%280%2c%201%29%2c%20identify.sdiff%20%3d%20c%280%2c%201%29%2c%20identify.maxlag%20%3d%2016%29)
 
 
 ### 7.11 OUTLIER
@@ -871,7 +871,7 @@ This can be done with the help of the `static` function.
          outlier.types = c("ao", "ls")
     )
 
-[Run Online](index.html?call=seas%28AirPassengers%2c%20arima.model%3d%20%22%280%201%201%29%280%201%201%2912%22%2c%20outlier.lsrun%20%3d%205%2c%20outlier.types%20%3d%20c%28%22ao%22%2c%20%22ls%22%29%29)
+[Run Online](http://www.seasonal.website/index.html?call=seas%28AirPassengers%2c%20arima.model%3d%20%22%280%201%201%29%280%201%201%2912%22%2c%20outlier.lsrun%20%3d%205%2c%20outlier.types%20%3d%20c%28%22ao%22%2c%20%22ls%22%29%29)
 
 
 #### Example 2
@@ -895,7 +895,7 @@ This can be done with the help of the `static` function.
          outlier.critical = 4
     )
 
-[Run Online](index.html?call=seas%28window%28AirPassengers%2c%20start%20%3d%20c%281950%2c%201%29%2c%20end%20%3d%20c%281959%2c%2012%29%29%2c%20regression.variables%20%3d%20c%28%22ls1951.jun%22%2c%20%22ls1952.nov%22%29%2c%20arima.model%3d%20%22%280%201%201%29%280%201%201%2912%22%2c%20outlier.lsrun%20%3d%205%2c%20outlier.types%20%3d%20%22ao%22%2c%20outlier.method%20%3d%20%22addall%22%2c%20outlier.critical%20%3d%204%29)
+[Run Online](http://www.seasonal.website/index.html?call=seas%28window%28AirPassengers%2c%20start%20%3d%20c%281950%2c%201%29%2c%20end%20%3d%20c%281959%2c%2012%29%29%2c%20regression.variables%20%3d%20c%28%22ls1951.jun%22%2c%20%22ls1952.nov%22%29%2c%20arima.model%3d%20%22%280%201%201%29%280%201%201%2912%22%2c%20outlier.lsrun%20%3d%205%2c%20outlier.types%20%3d%20%22ao%22%2c%20outlier.method%20%3d%20%22addall%22%2c%20outlier.critical%20%3d%204%29)
 
 
 #### Example 3
@@ -918,7 +918,7 @@ This can be done with the help of the `static` function.
          outlier.span = "1953.jan, 1958.dec"
     )
     
-[Run Online](index.html?call=seas%28window%28AirPassengers%2c%20start%20%3d%20c%281950%2c%201%29%2c%20end%20%3d%20c%281959%2c%2012%29%29%2c%20outlier.types%20%3d%20%22ls%22%2c%20outlier.critical%20%3d%203%2c%20outlier.lsrun%20%3d%202%2c%20outlier.span%20%3d%20%221953.jan%2c%201958.dec%22%29)
+[Run Online](http://www.seasonal.website/index.html?call=seas%28window%28AirPassengers%2c%20start%20%3d%20c%281950%2c%201%29%2c%20end%20%3d%20c%281959%2c%2012%29%29%2c%20outlier.types%20%3d%20%22ls%22%2c%20outlier.critical%20%3d%203%2c%20outlier.lsrun%20%3d%202%2c%20outlier.span%20%3d%20%221953.jan%2c%201958.dec%22%29)
 
 
 #### Example 4
@@ -938,7 +938,7 @@ This can be done with the help of the `static` function.
          outlier.types = "all"
     )
 
-[Run Online](index.html?call=seas%28window%28AirPassengers%2c%20start%20%3d%20c%281950%2c%201%29%2c%20end%20%3d%20c%281959%2c%2012%29%29%2c%20arima.model%3d%20%22%280%201%201%29%280%201%201%2912%22%2c%20outlier.critical%20%3d%20c%283%2c%204.5%2c%204%29%2c%20outlier.types%20%3d%20%22all%22%29)
+[Run Online](http://www.seasonal.website/index.html?call=seas%28window%28AirPassengers%2c%20start%20%3d%20c%281950%2c%201%29%2c%20end%20%3d%20c%281959%2c%2012%29%29%2c%20arima.model%3d%20%22%280%201%201%29%280%201%201%2912%22%2c%20outlier.critical%20%3d%20c%283%2c%204.5%2c%204%29%2c%20outlier.types%20%3d%20%22all%22%29)
 
 
 ### 7.12 PICKMDL
@@ -957,7 +957,7 @@ This can be done with the help of the `static` function.
          pickmdl.mode = "fcst"
     )
  
-[Run Online](index.html?call=seas%28AirPassengers%2c%20x11%20%3d%20%22%22%2c%20pickmdl.mode%20%3d%20%22fcst%22%29)
+[Run Online](http://www.seasonal.website/index.html?call=seas%28AirPassengers%2c%20x11%20%3d%20%22%22%2c%20pickmdl.mode%20%3d%20%22fcst%22%29)
 
 
 ##### Remark(s):
@@ -989,7 +989,7 @@ This can be done with the help of the `static` function.
          pickmdl.identify = "all"
     )
  
-[Run Online](index.html?call=seas%28AirPassengers%2c%20x11%20%3d%20%22%22%2c%20regression.variables%20%3d%20%22td%22%2c%20pickmdl.mode%20%3d%20%22fcst%22%2c%20pickmdl.method%20%3d%20%22first%22%2c%20pickmdl.fcstlim%20%3d%2020%2c%20pickmdl.qlim%20%3d%2010%2c%20pickmdl.overdiff%20%3d%200.99%2c%20pickmdl.identify%20%3d%20%22all%22%29)
+[Run Online](http://www.seasonal.website/index.html?call=seas%28AirPassengers%2c%20x11%20%3d%20%22%22%2c%20regression.variables%20%3d%20%22td%22%2c%20pickmdl.mode%20%3d%20%22fcst%22%2c%20pickmdl.method%20%3d%20%22first%22%2c%20pickmdl.fcstlim%20%3d%2020%2c%20pickmdl.qlim%20%3d%2010%2c%20pickmdl.overdiff%20%3d%200.99%2c%20pickmdl.identify%20%3d%20%22all%22%29)
 
 
 #### Example 3
@@ -1010,7 +1010,7 @@ This can be done with the help of the `static` function.
          pickmdl.outofsample = "yes"
     )
 
-[Run Online](index.html?call=seas%28AirPassengers%2c%20x11%20%3d%20%22%22%2c%20regression.variables%20%3d%20%22td%22%2c%20pickmdl.mode%20%3d%20%22fcst%22%2c%20pickmdl.outofsample%20%3d%20%22yes%22%29)
+[Run Online](http://www.seasonal.website/index.html?call=seas%28AirPassengers%2c%20x11%20%3d%20%22%22%2c%20regression.variables%20%3d%20%22td%22%2c%20pickmdl.mode%20%3d%20%22fcst%22%2c%20pickmdl.outofsample%20%3d%20%22yes%22%29)
 
 
 ### 7.13 REGRESSION
@@ -1032,7 +1032,7 @@ This can be done with the help of the `static` function.
          arima.model = "(0 1 1)"
     )
 
-[Run Online](index.html?call=seas%28AirPassengers%2c%20regression.aictest%20%3d%20NULL%2c%20regression.variables%20%3d%20c%28%22const%22%2c%20%22seasonal%22%29%2c%20arima.model%20%3d%20%22%280%201%201%29%22%29)
+[Run Online](http://www.seasonal.website/index.html?call=seas%28AirPassengers%2c%20regression.aictest%20%3d%20NULL%2c%20regression.variables%20%3d%20c%28%22const%22%2c%20%22seasonal%22%29%2c%20arima.model%20%3d%20%22%280%201%201%29%22%29)
 
 
 ##### Remark(s):
@@ -1059,7 +1059,7 @@ This can be done with the help of the `static` function.
     )
     out(m)
 
-[Run Online](index.html?call=seas%28AirPassengers%2c%20x11%20%3d%20%22%22%2c%20regression.aictest%20%3d%20NULL%2c%20regression.variables%20%3d%20c%28%22const%22%2c%20%22sincos%5b4%2c5%5d%22%29%2c%20spectrum.savelog%20%3d%20%22peaks%22%29)
+[Run Online](http://www.seasonal.website/index.html?call=seas%28AirPassengers%2c%20x11%20%3d%20%22%22%2c%20regression.aictest%20%3d%20NULL%2c%20regression.variables%20%3d%20c%28%22const%22%2c%20%22sincos%5b4%2c5%5d%22%29%2c%20spectrum.savelog%20%3d%20%22peaks%22%29)
 
  
 ##### Remark(s):
@@ -1084,7 +1084,7 @@ This can be done with the help of the `static` function.
          identify.sdiff = c(0, 1)
     )
 
-[Run Online](index.html?call=seas%28AirPassengers%2c%20transform.function%20%3d%20%22log%22%2c%20regression.aictest%20%3d%20NULL%2c%20regression.variables%20%3d%20c%28%22const%22%2c%20%22easter%5b8%5d%22%2c%20%22thank%5b3%5d%22%29%2c%20identify.diff%20%3d%20c%280%2c%201%29%2c%20identify.sdiff%20%3d%20c%280%2c%201%29%29)
+[Run Online](http://www.seasonal.website/index.html?call=seas%28AirPassengers%2c%20transform.function%20%3d%20%22log%22%2c%20regression.aictest%20%3d%20NULL%2c%20regression.variables%20%3d%20c%28%22const%22%2c%20%22easter%5b8%5d%22%2c%20%22thank%5b3%5d%22%29%2c%20identify.diff%20%3d%20c%280%2c%201%29%2c%20identify.sdiff%20%3d%20c%280%2c%201%29%29)
 
 
 ##### Remark(s):
@@ -1110,7 +1110,7 @@ This can be done with the help of the `static` function.
          arima.model = "(0 1 1)(0 1 1)"
     )
 
-[Run Online](index.html?call=seas%28AirPassengers%2c%20transform.function%20%3d%20%22log%22%2c%20regression.aictest%20%3d%20NULL%2c%20regression.variables%20%3d%20c%28%22tdnolpyear%22%2c%20%22lom%22%2c%20%22easter%5b8%5d%22%2c%20%22labor%5b10%5d%22%2c%20%22thank%5b3%5d%22%29%2c%20arima.model%20%3d%20%22%280%201%201%29%280%201%201%29%22%29)
+[Run Online](http://www.seasonal.website/index.html?call=seas%28AirPassengers%2c%20transform.function%20%3d%20%22log%22%2c%20regression.aictest%20%3d%20NULL%2c%20regression.variables%20%3d%20c%28%22tdnolpyear%22%2c%20%22lom%22%2c%20%22easter%5b8%5d%22%2c%20%22labor%5b10%5d%22%2c%20%22thank%5b3%5d%22%29%2c%20arima.model%20%3d%20%22%280%201%201%29%280%201%201%29%22%29)
 
 
 ##### Remark(s):
@@ -1135,7 +1135,7 @@ This can be done with the help of the `static` function.
          x11 = ""
     )
 
-[Run Online](index.html?call=seas%28AirPassengers%2c%20transform.function%20%3d%20%22log%22%2c%20regression.variables%20%3d%20c%28%22tdstock1coef%5b31%5d%22%2c%20%22easterstock%5b8%5d%22%29%2c%20arima.model%20%3d%20%22%280%201%201%29%280%201%201%29%22%2c%20x11%20%3d%20%22%22%29)
+[Run Online](http://www.seasonal.website/index.html?call=seas%28AirPassengers%2c%20transform.function%20%3d%20%22log%22%2c%20regression.variables%20%3d%20c%28%22tdstock1coef%5b31%5d%22%2c%20%22easterstock%5b8%5d%22%29%2c%20arima.model%20%3d%20%22%280%201%201%29%280%201%201%29%22%2c%20x11%20%3d%20%22%22%29)
 
 
 #### Example 6
@@ -1156,7 +1156,7 @@ This can be done with the help of the `static` function.
          arima.model = "(0 1 1)(0 1 1)"
     )
 
-[Run Online](index.html?call=seas%28AirPassengers%2c%20transform.function%20%3d%20%22log%22%2c%20regression.aictest%20%3d%20NULL%2c%20regression.variables%20%3d%20c%28%22ao1950.1%22%2c%20%22rp1950.2-1950.4%22%2c%20%22ao1951.1%22%2c%20%22td%22%29%2c%20arima.model%20%3d%20%22%280%201%201%29%280%201%201%29%22%29)
+[Run Online](http://www.seasonal.website/index.html?call=seas%28AirPassengers%2c%20transform.function%20%3d%20%22log%22%2c%20regression.aictest%20%3d%20NULL%2c%20regression.variables%20%3d%20c%28%22ao1950.1%22%2c%20%22rp1950.2-1950.4%22%2c%20%22ao1951.1%22%2c%20%22td%22%29%2c%20arima.model%20%3d%20%22%280%201%201%29%280%201%201%29%22%29)
 
 
 ##### Remark(s):
@@ -1181,7 +1181,7 @@ This can be done with the help of the `static` function.
          arima.model = "(0 1 1)(0 1 1)"
     )
 
-[Run Online](index.html?call=seas%28AirPassengers%2c%20transform.function%20%3d%20%22log%22%2c%20regression.aictest%20%3d%20NULL%2c%20regression.variables%20%3d%20c%28%22ao1950.1%22%2c%20%22qi1950.2-1950.4%22%2c%20%22ao1951.1%22%2c%20%22td%22%29%2c%20arima.model%20%3d%20%22%280%201%201%29%280%201%201%29%22%29)
+[Run Online](http://www.seasonal.website/index.html?call=seas%28AirPassengers%2c%20transform.function%20%3d%20%22log%22%2c%20regression.aictest%20%3d%20NULL%2c%20regression.variables%20%3d%20c%28%22ao1950.1%22%2c%20%22qi1950.2-1950.4%22%2c%20%22ao1951.1%22%2c%20%22td%22%29%2c%20arima.model%20%3d%20%22%280%201%201%29%280%201%201%29%22%29)
 
 ##### Remark(s):
 - `regression.aictest` has to be turned of for fully manual variable specification.
@@ -1229,7 +1229,7 @@ This can be done with the help of the `static` function.
          identify.sdiff = c(0, 1),
          outlier = NULL)
 
-[Run Online](index.html?call=seas%28AirPassengers%2c%20regression.variables%20%3d%20c%28%22tl1955.01-1957.12%22%29%2c%20identify.diff%20%3d%20c%280%2c%201%29%2c%20identify.sdiff%20%3d%20c%280%2c%201%29%2c%20outlier%20%3d%20NULL%29)
+[Run Online](http://www.seasonal.website/index.html?call=seas%28AirPassengers%2c%20regression.variables%20%3d%20c%28%22tl1955.01-1957.12%22%29%2c%20identify.diff%20%3d%20c%280%2c%201%29%2c%20identify.sdiff%20%3d%20c%280%2c%201%29%2c%20outlier%20%3d%20NULL%29)
 
 
 ##### Remark(s):
@@ -1284,7 +1284,7 @@ This can be done with the help of the `static` function.
          regression.aictest = "tdstock"
     )
 
-[Run Online](index.html?call=seas%28AirPassengers%2c%20transform.function%20%3d%20%22log%22%2c%20regression.variables%20%3d%20c%28%22tdstock%5b31%5d%22%2c%20%22ao1950.jul%22%29%2c%20arima.model%20%3d%20%22%280%201%200%29%280%201%201%29%22%2c%20regression.aictest%20%3d%20%22tdstock%22%29)
+[Run Online](http://www.seasonal.website/index.html?call=seas%28AirPassengers%2c%20transform.function%20%3d%20%22log%22%2c%20regression.variables%20%3d%20c%28%22tdstock%5b31%5d%22%2c%20%22ao1950.jul%22%29%2c%20arima.model%20%3d%20%22%280%201%200%29%280%201%201%29%22%2c%20regression.aictest%20%3d%20%22tdstock%22%29)
 
 
 #### Example 12
@@ -1306,7 +1306,7 @@ This can be done with the help of the `static` function.
          x11 = ""
     )
 
-[Run Online](index.html?call=seas%28AirPassengers%2c%20transform.function%20%3d%20%22log%22%2c%20regression.variables%20%3d%20c%28%22td%2f1952.dec%2f%22%2c%20%22seasonal%2f1952.dec%2f%22%29%2c%20arima.model%20%3d%20%22%280%201%201%29%22%2c%20x11%20%3d%20%22%22%29)
+[Run Online](http://www.seasonal.website/index.html?call=seas%28AirPassengers%2c%20transform.function%20%3d%20%22log%22%2c%20regression.variables%20%3d%20c%28%22td%2f1952.dec%2f%22%2c%20%22seasonal%2f1952.dec%2f%22%29%2c%20arima.model%20%3d%20%22%280%201%201%29%22%2c%20x11%20%3d%20%22%22%29)
 
 
 #### Example 13
@@ -1329,7 +1329,7 @@ This can be done with the help of the `static` function.
          x11 = ""
     )
     
-[Run Online](index.html?call=seas%28AirPassengers%2c%20transform.function%20%3d%20%22log%22%2c%20regression.variables%20%3d%20c%28%22td%22%2c%20%22td%2f%2f1952.dec%2f%22%2c%20%22seasonal%22%2c%20%22seasonal%2f%2f1952.dec%2f%22%29%2c%20arima.model%20%3d%20%22%280%201%201%29%22%2c%20x11%20%3d%20%22%22%29)
+[Run Online](http://www.seasonal.website/index.html?call=seas%28AirPassengers%2c%20transform.function%20%3d%20%22log%22%2c%20regression.variables%20%3d%20c%28%22td%22%2c%20%22td%2f%2f1952.dec%2f%22%2c%20%22seasonal%22%2c%20%22seasonal%2f%2f1952.dec%2f%22%29%2c%20arima.model%20%3d%20%22%280%201%201%29%22%2c%20x11%20%3d%20%22%22%29)
 
 
 #### Example 14
@@ -1349,7 +1349,7 @@ This can be done with the help of the `static` function.
          arima.model = "(0 1 1)(0 1 1)"
     )
 
-[Run Online](index.html?call=seas%28AirPassengers%2c%20transform.function%20%3d%20%22log%22%2c%20regression.variables%20%3d%20c%28%22ao1950.1%22%2c%20%22ls1952.2%22%2c%20%22ls1952.3%22%2c%20%22ao1951.1%22%29%2c%20arima.model%20%3d%20%22%280%201%201%29%280%201%201%29%22%29)
+[Run Online](http://www.seasonal.website/index.html?call=seas%28AirPassengers%2c%20transform.function%20%3d%20%22log%22%2c%20regression.variables%20%3d%20c%28%22ao1950.1%22%2c%20%22ls1952.2%22%2c%20%22ls1952.3%22%2c%20%22ao1951.1%22%29%2c%20arima.model%20%3d%20%22%280%201%201%29%280%201%201%29%22%29)
 
 
 #### Example 15
@@ -1369,7 +1369,7 @@ This can be done with the help of the `static` function.
          arima.model = "(0 1 1)(0 1 1)"
     )
 
-[Run Online](index.html?call=seas%28AirPassengers%2c%20transform.function%20%3d%20%22log%22%2c%20regression.variables%20%3d%20c%28%22ao1950.1%22%2c%20%22tl1952.2-1952.3%22%2c%20%22ao1951.1%22%29%2c%20arima.model%20%3d%20%22%280%201%201%29%280%201%201%29%22%29)
+[Run Online](http://www.seasonal.website/index.html?call=seas%28AirPassengers%2c%20transform.function%20%3d%20%22log%22%2c%20regression.variables%20%3d%20c%28%22ao1950.1%22%2c%20%22tl1952.2-1952.3%22%2c%20%22ao1951.1%22%29%2c%20arima.model%20%3d%20%22%280%201%201%29%280%201%201%29%22%29)
 
 
 #### Example 16
@@ -1389,7 +1389,7 @@ This can be done with the help of the `static` function.
          arima.model = "(0 1 1)(0 1 1)"
     )
 
-[Run Online](index.html?call=seas%28AirPassengers%2c%20transform.function%20%3d%20%22log%22%2c%20regression.variables%20%3d%20c%28%22ao1950.1%22%2c%20%22ls1952.2-1952.3%22%2c%20%22ao1951.1%22%29%2c%20arima.model%20%3d%20%22%280%201%201%29%280%201%201%29%22%29)
+[Run Online](http://www.seasonal.website/index.html?call=seas%28AirPassengers%2c%20transform.function%20%3d%20%22log%22%2c%20regression.variables%20%3d%20c%28%22ao1950.1%22%2c%20%22ls1952.2-1952.3%22%2c%20%22ao1951.1%22%29%2c%20arima.model%20%3d%20%22%280%201%201%29%280%201%201%29%22%29)
 
 
 #### Example 17
@@ -1408,7 +1408,7 @@ This can be done with the help of the `static` function.
          x11.mode = "add"
     )
 
-[Run Online](index.html?call=seas%28AirPassengers%2c%20transform.function%20%3d%20%22none%22%2c%20regression.variables%20%3d%20c%28%22const%22%2c%20%22td%22%29%2c%20x11.mode%20%3d%20%22add%22%29)
+[Run Online](http://www.seasonal.website/index.html?call=seas%28AirPassengers%2c%20transform.function%20%3d%20%22none%22%2c%20regression.variables%20%3d%20c%28%22const%22%2c%20%22td%22%29%2c%20x11.mode%20%3d%20%22add%22%29)
 
 
 #### Example 18
@@ -1540,7 +1540,7 @@ This can be done with the help of the `static` function.
          x11.seasonalma = "S3X3"
     )
 
-[Run Online](index.html?call=seas%28AirPassengers%2c%20transform.function%20%3d%20%22log%22%2c%20regression.variables%20%3d%20c%28%22td%22%2c%20%22easter%5b8%5d%22%29%2c%20regression.aictest%20%3d%20NULL%2c%20arima.model%20%3d%20%22%280%201%201%29%280%201%201%29%22%2c%20x11.mode%20%3d%20%22mult%22%2c%20x11.seasonalma%20%3d%20%22S3X3%22%29)
+[Run Online](http://www.seasonal.website/index.html?call=seas%28AirPassengers%2c%20transform.function%20%3d%20%22log%22%2c%20regression.variables%20%3d%20c%28%22td%22%2c%20%22easter%5b8%5d%22%29%2c%20regression.aictest%20%3d%20NULL%2c%20arima.model%20%3d%20%22%280%201%201%29%280%201%201%29%22%2c%20x11.mode%20%3d%20%22mult%22%2c%20x11.seasonalma%20%3d%20%22S3X3%22%29)
 
 ##### Remark(s):
 - `regression.aictest` has to be turned of for fully manual variable specification.
@@ -1661,7 +1661,7 @@ This can be done with the help of the `static` function.
          forecast.maxlead = 36
     )
 
-[Run Online](index.html?call=seas%28AirPassengers%2c%20regression.aictest%20%3d%20%22td%22%2c%20outlier.types%20%3d%20c%28%22ao%22%2c%20%22ls%22%2c%20%22tc%22%29%2c%20forecast.maxlead%20%3d%2036%29)
+[Run Online](http://www.seasonal.website/index.html?call=seas%28AirPassengers%2c%20regression.aictest%20%3d%20%22td%22%2c%20outlier.types%20%3d%20c%28%22ao%22%2c%20%22ls%22%2c%20%22tc%22%29%2c%20forecast.maxlead%20%3d%2036%29)
 
 
 ##### Remark(s):
@@ -1745,7 +1745,7 @@ This can be done with the help of the `static` function.
     seas(AirPassengers)
 
 
-[Run Online](index.html?call=seas%28AirPassengers%29)
+[Run Online](http://www.seasonal.website/index.html?call=seas%28AirPassengers%29)
 
 
 ##### Remark(s):
@@ -1765,7 +1765,7 @@ This can be done with the help of the `static` function.
     seas(AirPassengers, series.span = "1950.1, 1959.12")
 
 
-[Run Online](index.html?call=seas%28window%28AirPassengers%2c%20start%20%3d%20c%281950%2c%201%29%2c%20end%20%3d%20c%281959%2c%2012%29%29%29)
+[Run Online](http://www.seasonal.website/index.html?call=seas%28window%28AirPassengers%2c%20start%20%3d%20c%281950%2c%201%29%2c%20end%20%3d%20c%281959%2c%2012%29%29%29)
 
 
 ##### Remark(s):
@@ -1784,7 +1784,7 @@ This can be done with the help of the `static` function.
   
     seas(AirPassengers)
 
-[Run Online](index.html?call=seas%28AirPassengers%29)
+[Run Online](http://www.seasonal.website/index.html?call=seas%28AirPassengers%29)
 
 
 ##### Remark(s):
@@ -1801,7 +1801,7 @@ This can be done with the help of the `static` function.
   
     seas(AirPassengers)
 
-[Run Online](index.html?call=seas%28AirPassengers%29)
+[Run Online](http://www.seasonal.website/index.html?call=seas%28AirPassengers%29)
 
 ##### Remark(s):
 - Time series specification is handled by `seasonal`. No manual input needed.
@@ -1819,7 +1819,7 @@ This can be done with the help of the `static` function.
          series.type = "flow"
          )
 
-[Run Online](index.html?call=seas%28AirPassengers%2c%20series.type%20%3d%20%22flow%22%20%29)
+[Run Online](http://www.seasonal.website/index.html?call=seas%28AirPassengers%2c%20series.type%20%3d%20%22flow%22%20%29)
 
 
 #### Example 6
@@ -1842,7 +1842,7 @@ This can be done with the help of the `static` function.
          series.modelspan = ",1952.dec"
          )
 
-[Run Online](index.html?call=seas%28AirPassengers%2c%20series.modelspan%20%3d%20%22%2c1952.dec%22%20%29)
+[Run Online](http://www.seasonal.website/index.html?call=seas%28AirPassengers%2c%20series.modelspan%20%3d%20%22%2c1952.dec%22%20%29)
 
 
 ##### Remark(s):
@@ -1862,7 +1862,7 @@ ueseful effect.
   
     seas(AirPassengers)
 
-[Run Online](index.html?call=seas%28AirPassengers%29)
+[Run Online](http://www.seasonal.website/index.html?call=seas%28AirPassengers%29)
 
 
 ##### Remark(s):
@@ -1879,7 +1879,7 @@ ueseful effect.
   
     seas(AirPassengers)
 
-[Run Online](index.html?call=seas%28AirPassengers%29)
+[Run Online](http://www.seasonal.website/index.html?call=seas%28AirPassengers%29)
 
 
 ##### Remark(s):
@@ -1896,7 +1896,7 @@ ueseful effect.
   
     seas(AirPassengers)
 
-[Run Online](index.html?call=seas%28AirPassengers%29)
+[Run Online](http://www.seasonal.website/index.html?call=seas%28AirPassengers%29)
 
 ##### Remark(s):
 - Time series specification is handled by `seasonal`. No manual input needed.
@@ -1919,7 +1919,7 @@ ueseful effect.
     out(m)
     series(m, "slidingspans.sfspans")
 
-[Run Online](index.html?call=seas%28AirPassengers%2c%20x11.seasonalma%20%3d%20%22S3X9%22%29)
+[Run Online](http://www.seasonal.website/index.html?call=seas%28AirPassengers%2c%20x11.seasonalma%20%3d%20%22S3X9%22%29)
 
 
 ##### Remark(s):
@@ -1959,7 +1959,7 @@ ueseful effect.
     out(m)
     series(m, "slidingspans.sfspans")
 
-[Run Online](index.html?call=seas%28JohnsonJohnson%2c%20%0atransform.function%20%3d%20%22log%22%2c%0ax11.seasonalma%20%3d%20c%28%22S3x9%22%2c%20%22S3x9%22%2c%20%22S3x5%22%2c%20%22S3x5%22%29%2c%0ax11.trendma%20%3d%207%2c%0ax11.mode%20%3d%20%22logadd%22%2c%0aslidingspans.cutseas%20%3d%205%2c%0aslidingspans.cutchng%20%3d%205%0a%29)
+[Run Online](http://www.seasonal.website/index.html?call=seas%28JohnsonJohnson%2c%20%0atransform.function%20%3d%20%22log%22%2c%0ax11.seasonalma%20%3d%20c%28%22S3x9%22%2c%20%22S3x9%22%2c%20%22S3x5%22%2c%20%22S3x5%22%29%2c%0ax11.trendma%20%3d%207%2c%0ax11.mode%20%3d%20%22logadd%22%2c%0aslidingspans.cutseas%20%3d%205%2c%0aslidingspans.cutchng%20%3d%205%0a%29)
 
 ##### Remark(s):
 - With the HTML version, the output can be analyzed in the browser.
@@ -1993,7 +1993,7 @@ ueseful effect.
     )
     series(m, "slidingspans.sfspans")
 
-[Run Online](index.html?call=seas%28AirPassengers%2c%20regression.variables%20%3d%20c%28%22const%22%2c%20%22td%22%2c%20%22rp1952.may-1952.oct%22%29%2c%20arima.model%20%3d%20%22%280%201%202%29%280%201%201%29%22%2c%20x11.mode%20%3d%20%22add%22%2c%20transform.function%20%3d%20%22none%22%2c%20slidingspans.outlier%20%3d%20%22keep%22%2c%20slidingspans.length%20%3d%2050%29)
+[Run Online](http://www.seasonal.website/index.html?call=seas%28AirPassengers%2c%20regression.variables%20%3d%20c%28%22const%22%2c%20%22td%22%2c%20%22rp1952.may-1952.oct%22%29%2c%20arima.model%20%3d%20%22%280%201%202%29%280%201%201%29%22%2c%20x11.mode%20%3d%20%22add%22%2c%20transform.function%20%3d%20%22none%22%2c%20slidingspans.outlier%20%3d%20%22keep%22%2c%20slidingspans.length%20%3d%2050%29)
 
 ##### Remark(s):
 - the `series` function imports all tables that can be saved in X-13ARIMA-SEATS.
@@ -2022,7 +2022,7 @@ ueseful effect.
     )        
     series(m, "slidingspans.sfspans")
 
-[Run Online](index.html?call=seas%28AirPassengers%2c%20transform.function%20%3d%20%22log%22%2c%20regression.variables%20%3d%20c%28%22const%22%2c%20%22seasonal%22%2c%20%22tdnolpyear%22%29%2c%20arima.model%20%3d%20%22%283%201%200%29%22%2c%20x11.appendfcst%20%3d%20%22yes%22%2c%20slidingspans.fixmdl%20%3d%20%22no%22%29)
+[Run Online](http://www.seasonal.website/index.html?call=seas%28AirPassengers%2c%20transform.function%20%3d%20%22log%22%2c%20regression.variables%20%3d%20c%28%22const%22%2c%20%22seasonal%22%2c%20%22tdnolpyear%22%29%2c%20arima.model%20%3d%20%22%283%201%200%29%22%2c%20x11.appendfcst%20%3d%20%22yes%22%2c%20slidingspans.fixmdl%20%3d%20%22no%22%29)
 
 ##### Remark(s):
 - the `series` function imports all tables that can be saved in X-13ARIMA-SEATS.
@@ -2048,7 +2048,7 @@ ueseful effect.
     )
     series(m, "slidingspans.sfspans")
 
-[Run Online](index.html?call=seas%28AirPassengers%2c%20x11.seasonalma%20%3d%20%22S3X9%22%2c%20slidingspans.length%20%3d%2040%2c%20slidingspans.numspans%20%3d%203%29)
+[Run Online](http://www.seasonal.website/index.html?call=seas%28AirPassengers%2c%20x11.seasonalma%20%3d%20%22S3X9%22%2c%20slidingspans.length%20%3d%2040%2c%20slidingspans.numspans%20%3d%203%29)
 
 ##### Remark(s):
 - the `series` function imports all tables that can be saved in X-13ARIMA-SEATS.
@@ -2078,7 +2078,7 @@ ueseful effect.
     )
     series(m, "slidingspans.sfspans")
 
-[Run Online](index.html?call=seas%28AirPassengers%2c%20transform.function%20%3d%20%22log%22%2c%20spectrum.start%20%3d%20%221952.jan%22%2c%20spectrum.print%20%3d%20%22specorig%22%2c%20spectrum.savelog%20%3d%20%22all%22%29)
+[Run Online](http://www.seasonal.website/index.html?call=seas%28AirPassengers%2c%20transform.function%20%3d%20%22log%22%2c%20spectrum.start%20%3d%20%221952.jan%22%2c%20spectrum.print%20%3d%20%22specorig%22%2c%20spectrum.savelog%20%3d%20%22all%22%29)
 
 ##### Remark(s):
 - the `series` function imports all tables that can be saved in X-13ARIMA-SEATS.
@@ -2114,7 +2114,7 @@ ueseful effect.
     )
     out(m)
 
-[Run Online](index.html?call=seas%28AirPassengers%2c%20%0atransform.function%20%3d%20%22log%22%2c%0aspectrum.start%20%3d%20%221952.jan%22%2c%0aspectrum.print%20%3d%20%22specorig%22%2c%0aspectrum.savelog%20%3d%20%22all%22%0a%29)
+[Run Online](http://www.seasonal.website/index.html?call=seas%28AirPassengers%2c%20%0atransform.function%20%3d%20%22log%22%2c%0aspectrum.start%20%3d%20%221952.jan%22%2c%0aspectrum.print%20%3d%20%22specorig%22%2c%0aspectrum.savelog%20%3d%20%22all%22%0a%29)
 
 ##### Remark(s):
 - With the HTML version, the `log` output can be analyzed in the browser with the `out()` function. Click on `Log Entry` in the sidebar.
@@ -2175,7 +2175,7 @@ ueseful effect.
               transform.constant = 45
     )
     
-[Run Online](index.html?call=seas%28AirPassengers%2c%20transform.constant%20%3d%2045%29)
+[Run Online](http://www.seasonal.website/index.html?call=seas%28AirPassengers%2c%20transform.constant%20%3d%2045%29)
 
 
 ##### Remark(s):
@@ -2247,7 +2247,7 @@ ueseful effect.
               transform.power = 0.3333
     )
     
-[Run Online](index.html?call=seas%28AirPassengers%2c%20transform.function%20%3d%20%22none%22%2c%20transform.power%20%3d%200.3333%29)
+[Run Online](http://www.seasonal.website/index.html?call=seas%28AirPassengers%2c%20transform.function%20%3d%20%22none%22%2c%20transform.power%20%3d%200.3333%29)
 
 
 #### Example 6
@@ -2292,7 +2292,7 @@ ueseful effect.
               transform.aicdiff = 0.0
     )
     
-[Run Online](index.html?call=seas%28AirPassengers%2c%20transform.aicdiff%20%3d%200.0%29)
+[Run Online](http://www.seasonal.website/index.html?call=seas%28AirPassengers%2c%20transform.aicdiff%20%3d%200.0%29)
 
 ##### Remark(s):
 - `transform.function = "auto"` is the default setting in `seas`.
@@ -2314,7 +2314,7 @@ ueseful effect.
          x11 = ""
     )    
 
-[Run Online](index.html?call=seas%28AirPassengers%2c%20x11%20%3d%20%22%22%29%20)
+[Run Online](http://www.seasonal.website/index.html?call=seas%28AirPassengers%2c%20x11%20%3d%20%22%22%29%20)
 
 
 ##### Remark(s):
@@ -2335,7 +2335,7 @@ ueseful effect.
          x11regression.aictest = "td"
     )
 
-[Run Online](index.html?call=seas%28AirPassengers%2c%20regression.aictest%20%3d%20NULL%2c%20x11.seasonalma%20%3d%20%22s3x9%22%2c%20x11.trendma%20%3d%2023%2c%20x11regression.variables%20%3d%20%22td%22%2c%20x11regression.aictest%20%3d%20%22td%22%29)
+[Run Online](http://www.seasonal.website/index.html?call=seas%28AirPassengers%2c%20regression.aictest%20%3d%20NULL%2c%20x11.seasonalma%20%3d%20%22s3x9%22%2c%20x11.trendma%20%3d%2023%2c%20x11regression.variables%20%3d%20%22td%22%2c%20x11regression.aictest%20%3d%20%22td%22%29)
 
 ##### Remark(s):
 - Irregular component regression and regARIMA model-based trading day adjustment cannot be specified in the same run.
@@ -2361,7 +2361,7 @@ ueseful effect.
          x11.trendma = 7
     )
 
-[Run Online](index.html?call=seas%28JohnsonJohnson%2c%20%0ax11.seasonalma%20%3d%20c%28%22s3x3%22%2c%20%22s3x3%22%2c%20%22s3x5%22%2c%20%22s3x5%22%29%2c%0ax11.trendma%20%3d%207%0a%29)
+[Run Online](http://www.seasonal.website/index.html?call=seas%28JohnsonJohnson%2c%20%0ax11.seasonalma%20%3d%20c%28%22s3x3%22%2c%20%22s3x3%22%2c%20%22s3x5%22%2c%20%22s3x5%22%29%2c%0ax11.trendma%20%3d%207%0a%29)
 
 #### Example 4
 
@@ -2384,7 +2384,7 @@ ueseful effect.
          x11.sigmalim = c(2.0, 3.5)
     )
 
-[Run Online](index.html?call=seas%28AirPassengers%2c%20transform.function%20%3d%20%22none%22%2c%20regression.variables%20%3d%20c%28%22const%22%2c%20%22td%22%2c%20%22ls1960.may%22%2c%20%22ls1960.oct%22%29%2c%20arima.model%20%3d%20%22%280%201%202%29%281%201%200%29%22%2c%20forecast.maxlead%20%3d%200%2c%20x11.mode%20%3d%20%22add%22%2c%20x11.sigmalim%20%3d%20c%282.0%2c%203.5%29%29)
+[Run Online](http://www.seasonal.website/index.html?call=seas%28AirPassengers%2c%20transform.function%20%3d%20%22none%22%2c%20regression.variables%20%3d%20c%28%22const%22%2c%20%22td%22%2c%20%22ls1960.may%22%2c%20%22ls1960.oct%22%29%2c%20arima.model%20%3d%20%22%280%201%202%29%281%201%200%29%22%2c%20forecast.maxlead%20%3d%200%2c%20x11.mode%20%3d%20%22add%22%2c%20x11.sigmalim%20%3d%20c%282.0%2c%203.5%29%29)
 
 
 ##### Remark(s):
@@ -2414,7 +2414,7 @@ ueseful effect.
          x11.sigmalim = c(2.0, 3.5)
     )
 
-[Run Online](index.html?call=seas%28AirPassengers%2c%20transform.function%20%3d%20%22none%22%2c%20regression.variables%20%3d%20c%28%22const%22%2c%20%22td%22%2c%20%22ls1960.may%22%2c%20%22ls1960.oct%22%29%2c%20arima.model%20%3d%20%22%280%201%202%29%281%201%200%29%22%2c%20forecast.maxlead%20%3d%200%2c%20x11.mode%20%3d%20%22add%22%2c%20x11.sigmalim%20%3d%20c%282.0%2c%203.5%29%29)
+[Run Online](http://www.seasonal.website/index.html?call=seas%28AirPassengers%2c%20transform.function%20%3d%20%22none%22%2c%20regression.variables%20%3d%20c%28%22const%22%2c%20%22td%22%2c%20%22ls1960.may%22%2c%20%22ls1960.oct%22%29%2c%20arima.model%20%3d%20%22%280%201%202%29%281%201%200%29%22%2c%20forecast.maxlead%20%3d%200%2c%20x11.mode%20%3d%20%22add%22%2c%20x11.sigmalim%20%3d%20c%282.0%2c%203.5%29%29)
 
 
 #### Example 6
@@ -2444,7 +2444,7 @@ ueseful effect.
          x11.seasonalma = "s3x9"
     )
     
-[Run Online](index.html?call=seas%28AirPassengers%2c%20%0atransform.function%20%3d%20%22log%22%2c%20%0aregression.variables%20%3d%20c%28%22ao1956.feb%22%2c%20%22ao1958.feb%22%2c%20%22ls1960.feb%22%2c%0a%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%22ls1952.nov%22%29%2c%0aarima.model%20%3d%20%22%280%201%202%29%280%201%201%29%22%2c%0aforecast.maxlead%20%3d%2060%2c%0ax11.seasonalma%20%3d%20%22s3x9%22%0a%29)
+[Run Online](http://www.seasonal.website/index.html?call=seas%28AirPassengers%2c%20%0atransform.function%20%3d%20%22log%22%2c%20%0aregression.variables%20%3d%20c%28%22ao1956.feb%22%2c%20%22ao1958.feb%22%2c%20%22ls1960.feb%22%2c%0a%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%22ls1952.nov%22%29%2c%0aarima.model%20%3d%20%22%280%201%202%29%280%201%201%29%22%2c%0aforecast.maxlead%20%3d%2060%2c%0ax11.seasonalma%20%3d%20%22s3x9%22%0a%29)
 
 
 ### 7.20 X11REGRESSION
@@ -2465,7 +2465,7 @@ ueseful effect.
          x11regression.variables = "td"
     )
 
-[Run Online](index.html?call=seas%28AirPassengers%2c%20x11%20%3d%20%22%22%2c%20regression.aictest%20%3d%20NULL%2c%20x11regression.variables%20%3d%20%22td%22%29)
+[Run Online](http://www.seasonal.website/index.html?call=seas%28AirPassengers%2c%20x11%20%3d%20%22%22%2c%20regression.aictest%20%3d%20NULL%2c%20x11regression.variables%20%3d%20%22td%22%29)
 
 
 ##### Remark(s):
@@ -2492,7 +2492,7 @@ ueseful effect.
          x11regression.aictest = c("td", "easter")
     )
 
-[Run Online](index.html?call=seas%28AirPassengers%2c%20x11%20%3d%20%22%22%2c%20regression.aictest%20%3d%20NULL%2c%20x11regression.variables%20%3d%20%22td%22%2c%20x11regression.aictest%20%3d%20c%28%22td%22%2c%20%22easter%22%29%29)
+[Run Online](http://www.seasonal.website/index.html?call=seas%28AirPassengers%2c%20x11%20%3d%20%22%22%2c%20regression.aictest%20%3d%20NULL%2c%20x11regression.variables%20%3d%20%22td%22%2c%20x11regression.aictest%20%3d%20c%28%22td%22%2c%20%22easter%22%29%29)
 
 
 ##### Remark(s):
@@ -2557,7 +2557,7 @@ ueseful effect.
          transform.function = "log"
     )
 
-[Run Online](index.html?call=seas%28AirPassengers%2c%20x11%20%3d%20%22%22%2c%20regression.aictest%20%3d%20NULL%2c%20x11regression.variables%20%3d%20%22td%22%2c%20x11regression.tdprior%20%3d%20c%281.4%2c%201.4%2c%201.4%2c%201.4%2c%201.4%2c%200.0%2c%200.0%29%2c%20transform.function%20%3d%20%22log%22%29)
+[Run Online](http://www.seasonal.website/index.html?call=seas%28AirPassengers%2c%20x11%20%3d%20%22%22%2c%20regression.aictest%20%3d%20NULL%2c%20x11regression.variables%20%3d%20%22td%22%2c%20x11regression.tdprior%20%3d%20c%281.4%2c%201.4%2c%201.4%2c%201.4%2c%201.4%2c%200.0%2c%200.0%29%2c%20transform.function%20%3d%20%22log%22%29)
 
 
 ##### Remark(s):
@@ -2593,7 +2593,7 @@ ueseful effect.
                              "-0.1f", "0.1f", "-0.1")
          )
          
-[Run Online](index.html?call=seas%28AirPassengers%2c%20%0ax11%20%3d%20%22%22%2c%0aregression.aictest%20%3d%20NULL%2c%0ax11regression.variables%20%3d%20c%28%22td%22%2c%20%22easter%5b8%5d%22%29%2c%0ax11regression.critical%20%3d%205%2c%20%0ax11regression.b%20%3d%20c%28%220.4f%22%2c%20%220.8f%22%2c%20%22-0.3f%22%2c%20%220.2f%22%2c%20%22-0.1f%22%2c%20%220.1f%22%2c%20%22-0.1%22%29%0a%29)
+[Run Online](http://www.seasonal.website/index.html?call=seas%28AirPassengers%2c%20%0ax11%20%3d%20%22%22%2c%0aregression.aictest%20%3d%20NULL%2c%0ax11regression.variables%20%3d%20c%28%22td%22%2c%20%22easter%5b8%5d%22%29%2c%0ax11regression.critical%20%3d%205%2c%20%0ax11regression.b%20%3d%20c%28%220.4f%22%2c%20%220.8f%22%2c%20%22-0.3f%22%2c%20%220.2f%22%2c%20%22-0.1f%22%2c%20%220.1f%22%2c%20%22-0.1%22%29%0a%29)
 
 ##### Remark(s):
 - Irregular component regression and regARIMA model-based trading day adjustment cannot be specified in the same run.
@@ -2632,7 +2632,7 @@ ueseful effect.
          x11.appendfcst = "yes",
          )
          
-[Run Online](index.html?call=seas%28AirPassengers%2c%20x11%20%3d%20%22%22%2c%20regression.aictest%20%3d%20NULL%2c%20x11regression.variables%20%3d%20c%28%22td%2f1950.1%2f%22%2c%20%22easter%5b8%5d%22%2c%20%22labor%5b10%5d%22%2c%20%22thank%5b10%5d%22%29%2c%20x11.seasonalma%20%3d%20%22x11default%22%2c%20x11.sigmalim%20%3d%20c%281.8%2c%202.9%29%2c%20x11.appendfcst%20%3d%20%22yes%22%2c%20%29%20)
+[Run Online](http://www.seasonal.website/index.html?call=seas%28AirPassengers%2c%20x11%20%3d%20%22%22%2c%20regression.aictest%20%3d%20NULL%2c%20x11regression.variables%20%3d%20c%28%22td%2f1950.1%2f%22%2c%20%22easter%5b8%5d%22%2c%20%22labor%5b10%5d%22%2c%20%22thank%5b10%5d%22%29%2c%20x11.seasonalma%20%3d%20%22x11default%22%2c%20x11.sigmalim%20%3d%20c%281.8%2c%202.9%29%2c%20x11.appendfcst%20%3d%20%22yes%22%2c%20%29%20)
 
 
 ##### Remark(s):
@@ -2670,7 +2670,7 @@ ueseful effect.
          x11regression.variables = c("td", "easter[8]")
     )
 
-[Run Online](index.html?call=seas%28AirPassengers%2c%20x11%20%3d%20%22%22%2c%20transform.function%20%3d%20%22log%22%2c%20regression.variables%20%3d%20%22const%22%2c%20regression.aictest%20%3d%20NULL%2c%20arima.model%20%3d%20%22%280%201%201%29%280%201%201%29%22%2c%20outlier%20%3d%20NULL%2c%20x11regression.variables%20%3d%20c%28%22td%22%2c%20%22easter%5b8%5d%22%29%29)
+[Run Online](http://www.seasonal.website/index.html?call=seas%28AirPassengers%2c%20x11%20%3d%20%22%22%2c%20transform.function%20%3d%20%22log%22%2c%20regression.variables%20%3d%20%22const%22%2c%20regression.aictest%20%3d%20NULL%2c%20arima.model%20%3d%20%22%280%201%201%29%280%201%201%29%22%2c%20outlier%20%3d%20NULL%2c%20x11regression.variables%20%3d%20c%28%22td%22%2c%20%22easter%5b8%5d%22%29%29)
 
 
 ##### Remark(s):
