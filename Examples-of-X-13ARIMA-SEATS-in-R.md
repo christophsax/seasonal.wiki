@@ -1,5 +1,6 @@
 This page collects the examples from the official X-13ARIMA-SEATS [manual][manual] in the R package [seasonal][seasonal]. With the exception of the `composite` spec, it is possible to reproduce all examples in R. The models have been tested and run without additional data in R. If you discover an error or want to comment on an example, you may edit the wiki or send me an an [e-mail](mailto:christoph.sax@gmail.com).
 
+Try out a [new online tool][seasweb] that demonstrates the use of *seasonal* and **allows you to run the examples online**.
 
 - [7.1 ARIMA](#wiki-71-arima)
 - [7.2 AUTOMDL](#wiki-72-automdl)
@@ -2681,7 +2682,7 @@ ueseful effect.
   
 [manual]: http://www.census.gov/ts/x13as/docX13AS.pdf "Reference Manual"
 [seasonal]: http://cran.r-project.org/web/packages/seasonal/index.html "CRAN Package"
-
+[seasweb]: http://http://www.seasonal.website "Online tool for seasonal adjustment"
 
 
  
