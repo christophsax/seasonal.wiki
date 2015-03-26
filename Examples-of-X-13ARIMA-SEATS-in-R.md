@@ -2682,7 +2682,7 @@ ueseful effect.
   
 [manual]: http://www.census.gov/ts/x13as/docX13AS.pdf "Reference Manual"
 [seasonal]: http://cran.r-project.org/web/packages/seasonal/index.html "CRAN Package"
-[seasweb]: http://http://www.seasonal.website "Online tool for seasonal adjustment"
+[seasweb]: http://www.seasonal.website "Online tool for seasonal adjustment"
 
 
  
