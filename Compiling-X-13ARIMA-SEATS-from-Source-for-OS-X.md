@@ -1,12 +1,12 @@
 
-*This does not work with the latest build of X-13 (1.1 B19), but it still works with the older build (1.1 B9) (tested on April 27, 2015)*
+**This does not work with the latest build of X-13 (1.1 B19), but it still works with the older build (1.1 B9) (tested on April 27, 2015)**
 
 This is a step-by-step guide on how to compile the HTML version of
-X-13 for OS-X, using gfortran. It has been tested on **Mavericks** and **Yosemite**, but
+X-13 for OS-X, using gfortran. It has been tested on *Mavericks* and *Yosemite*, but
 may also work with older versions of OS-X. Parts of this post have been
 borrowed from [askubuntu](http://askubuntu.com/questions/444354/how-do-i-install-x13-arima-seats-for-rstudio-from-source).
 
-1. Install the latest version of gfortran from [here](http://coudert.name).
+1. Install the latest version of gfortran from [here](http://coudert.name). **(links updated on April 27, 2015)**
 
    (If you see the `gfortran.pkg can't be opened because it is from an unidentified developer` error, go to `System Preferences` and lower your security settings: `Security & Privacy > General > Allow apps downloaded from: Anywhere`)
 
