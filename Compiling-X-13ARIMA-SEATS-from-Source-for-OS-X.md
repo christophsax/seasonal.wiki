@@ -1,5 +1,5 @@
 
-*This does not work with the newest build of X-13 (1.1 B19), but it still works with the older build (1.1 B9) (tested on April 27, 2015)*
+**This does not work with the latest build of X-13 (1.1 B19), but it still works with the older build (1.1 B9) (tested on April 27, 2015)**
 
 This is a step-by-step guide on how to compile the HTML version of
 X-13 for OS-X, using gfortran. It has been tested on **Mavericks** and **Yosemite**, but
