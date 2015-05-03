@@ -14,7 +14,7 @@ seats-for-rstudio-from-source).
 
 3. Double-click to unpack the file. You should get a directory named `x13ashtmlsrc_V1.1_B19`.
 
-4. In the April 2, 2015 version, there are misspellings of filenames. Make sure the all file names are lower case. I had to change `Acf.f` into `acf.f` and `ADJREG.f` into `adjreg.f`.
+4. In the April 2, 2015 version, there are misspellings of filenames. Make sure all filenames are lower case. I had to change `Acf.f` to `acf.f` and `ADJREG.f` to `adjreg.f`.
 
 5. Go to the `x13ashtmlsrc_V1.1_B19` directory, open `makefile.g77` in the text editor and remove the `-static` option in line 291, which otherwise causes an error. Change the line:
    ```
