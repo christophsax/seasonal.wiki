@@ -1,55 +1,58 @@
+**Updated May 3, 2015: works with the latest build of X-13 (1.1 B19)**
 
-**This does not work with the latest build of X-13 (1.1 B19), but it still works with the older build (1.1 B9) (tested on April 27, 2015)**
+This is a step-by-step guide on how to compile the HTML version of X-13 for
+OS-X, using gfortran. It has been tested on *Yosemite*, but may also work with
+older versions of OS-X. Parts of this post have been borrowed from
+[askubuntu](http://askubuntu.com/questions/444354/how-do-i-install-x13-arima-
+seats-for-rstudio-from-source).
 
-This is a step-by-step guide on how to compile the HTML version of
-X-13 for OS-X, using gfortran. It has been tested on *Mavericks* and *Yosemite*, but
-may also work with older versions of OS-X. Parts of this post have been
-borrowed from [askubuntu](http://askubuntu.com/questions/444354/how-do-i-install-x13-arima-seats-for-rstudio-from-source).
-
-1. Install the latest version of gfortran from [here](http://coudert.name). **(links updated on April 27, 2015)**
+1. Install the latest version of gfortran (5.1) from [here](http://coudert.name).
 
    (If you see the `gfortran.pkg can't be opened because it is from an unidentified developer` error, go to `System Preferences` and lower your security settings: `Security & Privacy > General > Allow apps downloaded from: Anywhere`)
 
-2. Download the source code package `x13assrc_V1.1_B9.tar.gz` from the [Census website](http://www.census.gov/srd/www/x13as/x13down_unix.html#x13past).
+2. Download the source code package `x13assrc_V1.1_B19.tar.gz` from the [Census website](http://www.census.gov/srd/www/x13as/x13down_unix.html#x13prog).
 
-3. Double-click to unpack the file. You should get a directory named `x13ashtmlsrc`.
+3. Double-click to unpack the file. You should get a directory named `x13ashtmlsrc_V1.1_B19`.
 
-4. Go to the `x13ashtmlsrc` directory, open `makefile.g77` in the text editor and adjust the following two lines:
+4. In the April 2, 2015 version, there are misspellings of filenames. Make sure the all file names are lower case. I had to change `Acf.f` into `acf.f` and `ADJREG.f` into `adjreg.f`.
+
+5. Go to the `x13ashtmlsrc_V1.1_B19` directory, open `makefile.g77` in the text editor and remove the `-static` option in line 291, which otherwise causes an error. Change the line:
    ```
-   FC        = /usr/local/bin/gfortran  
-   LINKER    = /usr/local/bin/gfortran
+  $(LINKER) -static -o $@ $(OBJS) $(LDMAP) $(LIBS) $(LDFLAGS)
+   ```
+to:
+   ```
+  $(LINKER) -o $@ $(OBJS) $(LDMAP) $(LIBS) $(LDFLAGS)
    ```
    
-   (you may use `which gfortran` in the terminal to make sure the path is correct)
+6. Save the file under the new name: `makefile.gfortran`
 
-5. Save the file under the new name: `makefile.gfortran`
-
-6. Open the terminal, and go to the downloaded directory:
+7. Open the terminal, and go to the downloaded directory:
 
    ```
-   cd ~/Downloads/x13ashtmlsrc
+   cd ~/Downloads/x13ashtmlsrc_V1.1_B19
    ```
 
-7. Compile the code:
+8. Compile the code:
 
    ```
    make -f makefile.gfortran
    ```
 
-8. You may see a few warnings, but that's ok. You can test your compilation in the terminal:
+9. You may see a few warnings, but that's ok. You can test your compilation in the terminal:
    ```
-   ./x13asHTML
+   ./x13ashtml
    ```
    If everything went fine, you should get the following error that proves the working of your binary file:
    ```
-   X-13ARIMA-SEATS Seasonal Adjustment Program
-   Version Number 1.1 Build 9
-   Execution began  Oct  4, 2014  12.46.18 
+ X-13ARIMA-SEATS Seasonal Adjustment Program
+ Version Number 1.1 Build 19
+ Execution began  May  3, 2015  11.34.37 
 
-   ERROR: Must specify either an input specification file name
-          (-i infile or infile) or an input metafile name (-m metafile).
-   
-          See Section 2 of the X-13ARIMA-SEATS Reference Manual for more
-          information on how to run X-13ARIMA-SEATS.
+ ERROR: Must specify either an input specification file name
+        (-i infile or infile) or an input metafile name (-m metafile).
+
+        See Section 2 of the X-13ARIMA-SEATS Reference Manual for more
+        information on how to run X-13ARIMA-SEATS.
    ```
-9. You can move the newly created `x13asHTML` binary file to anywhere you want and configure it for the use in seasonal as described in the [vignette](http://cran.r-project.org/web/packages/seasonal/vignettes/seas.pdf).
+10. You can move the newly created `x13ashtml` binary file to anywhere you want and configure it for the use in seasonal as described in the [vignette](http://cran.r-project.org/web/packages/seasonal/vignettes/seas.pdf).
