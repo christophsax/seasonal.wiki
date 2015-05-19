@@ -6,7 +6,7 @@ older versions of OS-X. Parts of this post have been borrowed from
 [askubuntu](http://askubuntu.com/questions/444354/how-do-i-install-x13-arima-
 seats-for-rstudio-from-source).
 
-1. Install the latest version of gfortran (5.1) from [here](http://coudert.name).
+1. Install the latest version of gfortran (5.1) from [here](http://coudert.name/software.html).
 
    (If you see the `gfortran.pkg can't be opened because it is from an unidentified developer` error, go to `System Preferences` and lower your security settings: `Security & Privacy > General > Allow apps downloaded from: Anywhere`)
 
