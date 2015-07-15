@@ -1,4 +1,4 @@
-**Updated May 3, 2015: works with the latest build of X-13 (1.1 B19)**
+**Updated July 15, 2015: works with the latest build of X-13 (1.1 B19)**
 
 This is a step-by-step guide on how to compile the HTML version of X-13 for
 OS-X, using gfortran. It has been tested on *Yosemite*, but may also work with
@@ -10,7 +10,9 @@ seats-for-rstudio-from-source).
 
    (If you see the `gfortran.pkg can't be opened because it is from an unidentified developer` error, go to `System Preferences` and lower your security settings: `Security & Privacy > General > Allow apps downloaded from: Anywhere`)
 
-2. Download the source code package `x13assrc_V1.1_B19.tar.gz` from the [Census website](http://www.census.gov/srd/www/x13as/x13down_unix.html#x13prog).
+2. Download the source code package `x13ashtmlsrc_V1.1_B19.tar.gz` from the [Census website](http://www.census.gov/srd/www/x13as/x13down_unix.html#x13prog). 
+
+   (If you want to install the non-html version, e.g., for the use in Python's *statsmodels*, use the `x13assrc_V1.1_B19` file and drop the `html` from the filenames below.)
 
 3. Double-click to unpack the file. You should get a directory named `x13ashtmlsrc_V1.1_B19`.
 
