@@ -358,7 +358,7 @@ Try out a [new online tool][seasweb] that demonstrates the use of *seasonal* and
 [Run Online](http://www.seasonal.website/index.html?call=seas%28AirPassengers%2c%20%0ax11%20%3d%20%22%22%2c%0aoutlier%20%3d%20NULL%2c%20%0atransform.function%20%3d%20%22log%22%2c%0aregression.variables%20%3d%20c%28%22td%22%2c%20%22ao1959.01%22%29%2c%0aarima.model%20%3d%20%22%281%201%200%29%280%201%201%29%22%2c%0aregression.aictest%20%3d%20NULL%2c%0aestimate.tol%20%3d%201e-4%2c%0aestimate.maxiter%20%3d%20100%2c%0aestimate.exact%20%3d%20%22ma%22%0a%29)
 
 ##### Remark(s):
-- `regression.aictest` has to be turned of for fully manual variable specification.
+- `regression.aictest` has to be turned off for fully manual variable specification.
 
 #### Example 3
 
@@ -1037,7 +1037,7 @@ This can be done with the help of the `static` function.
 
 
 ##### Remark(s):
-- `regression.aictest` has to be turned of for fully manual variable specification.
+- `regression.aictest` has to be turned off for fully manual variable specification.
 
 #### Example 2
 
@@ -1065,7 +1065,7 @@ This can be done with the help of the `static` function.
  
 ##### Remark(s):
 - With the HTML version, the `log` output can be analyzed in the browser with the `out()` function. Click on `Log Entry` in the sidebar.
-- `regression.aictest` has to be turned of for fully manual variable specification.
+- `regression.aictest` has to be turned off for fully manual variable specification.
 
 #### Example 3
 
@@ -1089,7 +1089,7 @@ This can be done with the help of the `static` function.
 
 
 ##### Remark(s):
-- `regression.aictest` has to be turned of for fully manual variable specification.
+- `regression.aictest` has to be turned off for fully manual variable specification.
 
 #### Example 4
 
@@ -1115,7 +1115,7 @@ This can be done with the help of the `static` function.
 
 
 ##### Remark(s):
-- `regression.aictest` has to be turned of for fully manual variable specification.
+- `regression.aictest` has to be turned off for fully manual variable specification.
 
 #### Example 5
 
@@ -1161,7 +1161,7 @@ This can be done with the help of the `static` function.
 
 
 ##### Remark(s):
-- `regression.aictest` has to be turned of for fully manual variable specification.
+- `regression.aictest` has to be turned off for fully manual variable specification.
 
 
 #### Example 7
@@ -1185,7 +1185,7 @@ This can be done with the help of the `static` function.
 [Run Online](http://www.seasonal.website/index.html?call=seas%28AirPassengers%2c%20transform.function%20%3d%20%22log%22%2c%20regression.aictest%20%3d%20NULL%2c%20regression.variables%20%3d%20c%28%22ao1950.1%22%2c%20%22qi1950.2-1950.4%22%2c%20%22ao1951.1%22%2c%20%22td%22%29%2c%20arima.model%20%3d%20%22%280%201%201%29%280%201%201%29%22%29)
 
 ##### Remark(s):
-- `regression.aictest` has to be turned of for fully manual variable specification.
+- `regression.aictest` has to be turned off for fully manual variable specification.
 
 
 
@@ -1234,7 +1234,7 @@ This can be done with the help of the `static` function.
 
 
 ##### Remark(s):
-- `outlier` has to be turned of for manual outlier specification.
+- `outlier` has to be turned off for manual outlier specification.
 
 #### Example 10
 
@@ -1262,7 +1262,7 @@ This can be done with the help of the `static` function.
 
 ##### Remark(s):
 - use R time series as external variables.
-- `regression.aictest` has to be turned of for fully manual variable specification.
+- `regression.aictest` has to be turned off for fully manual variable specification.
 
 #### Example 11
 
@@ -1508,7 +1508,7 @@ This can be done with the help of the `static` function.
 
 ##### Remark(s):
 - use `static(m, coef = TRUE)` to extract a call with fixed coefficients.
-- `regression.aictest` has to be turned of for fully manual variable specification.
+- `regression.aictest` has to be turned off for fully manual variable specification.
 
 
 #### Example 21
@@ -1544,7 +1544,7 @@ This can be done with the help of the `static` function.
 [Run Online](http://www.seasonal.website/index.html?call=seas%28AirPassengers%2c%20transform.function%20%3d%20%22log%22%2c%20regression.variables%20%3d%20c%28%22td%22%2c%20%22easter%5b8%5d%22%29%2c%20regression.aictest%20%3d%20NULL%2c%20arima.model%20%3d%20%22%280%201%201%29%280%201%201%29%22%2c%20x11.mode%20%3d%20%22mult%22%2c%20x11.seasonalma%20%3d%20%22S3X3%22%29)
 
 ##### Remark(s):
-- `regression.aictest` has to be turned of for fully manual variable specification.
+- `regression.aictest` has to be turned off for fully manual variable specification.
 
 #### Example 22
 
@@ -1579,7 +1579,7 @@ This can be done with the help of the `static` function.
     
 ##### Remark(s):
 - use R time series as external variables.
-- `regression.aictest` has to be turned of for fully manual variable specification.
+- `regression.aictest` has to be turned off for fully manual variable specification.
 
 #### Example 23
 
@@ -1724,7 +1724,7 @@ This can be done with the help of the `static` function.
 
 ##### Remark(s):
 - X-13ARIMA-SEATS needs monthly or quarterly data for trading day.
-- `regression.aictest` has to be turned of for fully manual variable specification.
+- `regression.aictest` has to be turned off for fully manual variable specification.
 
 
 
