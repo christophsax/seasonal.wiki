@@ -1,4 +1,4 @@
-**Updated July 15, 2015: works with the latest build of X-13 (1.1 B19)**
+**Updated December 23, 2015: tested with gfortran 5.2**
 
 This is a step-by-step guide on how to compile the HTML version of X-13 for
 OS-X, using gfortran. It has been tested on *Yosemite*, but may also work with
@@ -6,9 +6,11 @@ older versions of OS-X. Parts of this post have been borrowed from
 [askubuntu](http://askubuntu.com/questions/444354/how-do-i-install-x13-arima-
 seats-for-rstudio-from-source).
 
-1. Install the latest version of gfortran (5.1) from [here](http://coudert.name/software.html).
+1. Install the latest version of gfortran (5.2) from [here](http://coudert.name/software.html).
 
-   (If you see the `gfortran.pkg can't be opened because it is from an unidentified developer` error, go to `System Preferences` and lower your security settings: `Security & Privacy > General > Allow apps downloaded from: Anywhere`)
+   (If you see the `gfortran.pkg can't be opened because it is from an unidentified developer` error, go to `System Preferences` and lower your security settings: `Security & Privacy > General > Allow apps downloaded from: Anywhere`.)
+
+   (Version 4 from CRAN will not work, you can check your version with `gfortran --version`.)
 
 2. Download the source code package `x13ashtmlsrc_V1.1_B19.tar.gz` from the [Census website](http://www.census.gov/srd/www/x13as/x13down_unix.html#x13prog). 
 
@@ -49,7 +51,7 @@ to:
    ```
  X-13ARIMA-SEATS Seasonal Adjustment Program
  Version Number 1.1 Build 19
- Execution began  May  3, 2015  11.34.37 
+ Execution began  Dec 23, 2015  17.53.30 
 
  ERROR: Must specify either an input specification file name
         (-i infile or infile) or an input metafile name (-m metafile).
