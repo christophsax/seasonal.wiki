@@ -24,19 +24,20 @@ seats-for-rstudio-from-source).
 
         mv Acf.f acf.f
         mv ADJREG.f adjreg.f
+
+In the newer source file `x13ashtmlsrc_V1.1_B19.tar.gz`, these already existed as lowercase-named files so
+
+       rm Acf.f ADJREG.f
+
+also worked.
        
+4. Compile the code:
 
-4. Rename `makefile.g77` to `makefile.gfortran`:
+        make -f makefile.g77
 
-        mv makefile.g77 makefile.gfortran
+While the filename ends in `g77`, it does invoke the `gfortran` compiler.
 
-
-5. Compile the code:
-
-        make -f makefile.gfortran
-
-
-6. You can test your compilation:
+5. You can test your compilation:
 
         ./x13ashtml
 
@@ -53,4 +54,4 @@ seats-for-rstudio-from-source).
                information on how to run X-13ARIMA-SEATS.
 
 
-7. You can move the newly created `x13ashtml` binary file to anywhere you want and configure it for the use in seasonal as described in the [vignette](http://cran.r-project.org/web/packages/seasonal/vignettes/seas.pdf).
+6. You can move the newly created `x13ashtml` binary file to anywhere you want and configure it for the use in seasonal as described in the [vignette](http://cran.r-project.org/web/packages/seasonal/vignettes/seas.pdf).
