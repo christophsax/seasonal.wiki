@@ -1,4 +1,4 @@
-**Updated December 23, 2015: tested with gfortran 5.2**
+**Since version 1.2, seasonal relies on the [x13binary](https://cran.r-project.org/package=x13binary) package to access prebuilt binaries of X-13ARIMA-SEATS. No manual compilation needed anymore!**
 
 This is a step-by-step guide on how to compile the HTML version of X-13 for
 OS-X, using gfortran. It has been tested on *Yosemite*, but may also work with
