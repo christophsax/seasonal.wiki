@@ -1,4 +1,4 @@
-**Updated July 17, 2015: works with the latest build of X-13 (1.1 B19)**
+**Since version 1.2, seasonal relies on the [x13binary](https://cran.r-project.org/package=x13binary) package to access prebuilt binaries of X-13ARIMA-SEATS. No manual compilation needed anymore!**
 
 This is a step-by-step guide on how to compile the HTML version of X-13 for
 Ubuntu, using gfortran, which is part of the Ubuntu installation. It has been
@@ -25,17 +25,17 @@ seats-for-rstudio-from-source).
         mv Acf.f acf.f
         mv ADJREG.f adjreg.f
 
-In the newer source file `x13ashtmlsrc_V1.1_B19.tar.gz`, these already existed as lowercase-named files so
+    In the newer source file `x13ashtmlsrc_V1.1_B19.tar.gz`, these already existed as lowercase-named files so
 
-       rm Acf.f ADJREG.f
+        rm Acf.f ADJREG.f
 
-also worked.
+    also worked.
        
 4. Compile the code:
 
         make -f makefile.g77
 
-While the filename ends in `g77`, it does invoke the `gfortran` compiler.
+    While the filename ends in `g77`, it does invoke the `gfortran` compiler.
 
 5. You can test your compilation:
 
