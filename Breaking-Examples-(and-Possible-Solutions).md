@@ -53,21 +53,23 @@ seas(a2)
 seas(a2, x11 = "")
 ```
 
-another example:
+another ugly error, that can be sometimes resolved in the same way:
+
+```
+Error: X-13 has run but produced no data
+```
 
 ```
 a1 <- structure(c(5479.1, 5536.7, 5641.8, 5663.3, 5557.9, 5493.7, 5695.4, 5817.9, 5606, 5300, 4788.9, 5603.3, 6380, 5630, 5700, 5700, 5550, 5830, 5860, 5900, 5620, 5850, 5680, 5940, 5650, 5720, 5730, 5040, 5070, 5450, 5590, 6000, 5360, 5520, 5630, 5440), .Tsp = c(1984, 1992.75, 4), class = "ts")
 
 # not working
 seas(a1)
-# Error: X-13 has run but produced no data
 
 # working
 seas(a1, x11 = "")
 ```
 
 ## Without Solution
-
 
 
 
