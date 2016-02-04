@@ -7,6 +7,19 @@ The goal is to use these tricks in a function `robust_seas` which can be used li
 
 ### increasing `estimate.maxiter`
 
+A relatively frequent error occurs with the following message:
+
+```
+- Estimation failed to converge for automatically identified
+  model when convergence tolerence reset to 0.100000E-04. Rerun
+  program trying one of the following: Allow more iterations
+  (set a larger value of maxiter).Try a different model or
+  different modeling options.  See Section 5 of the
+  X-13ARIMA-SEATS Reference Manual for more discussion.
+```
+
+This can be usually resolved by increasing `estimate.maxiter`. The default is 1500.
+
 ```
 x <- structure(c(19417.3928571429, 45972.2666666667, 32022.0666666667, 
 28879.9666666667, 54809.3333333333, 30519.1333333333, 35770.3, 
