@@ -42,7 +42,7 @@ x <- structure(c(19417.3928571429, 45972.2666666667, 32022.0666666667,
 
 
 # not working
-seas(s)
+seas(x)
 
 # working
 seas(x, estimate.maxiter = 3000)
