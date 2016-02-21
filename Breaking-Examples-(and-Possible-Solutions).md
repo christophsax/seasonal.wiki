@@ -1,6 +1,6 @@
 This is a collection of non-working calls. Only post reproducible examples including the data (use `dput` to include a time series). Solutions will be posted if present. 
 
-The goal is to use these tricks in a function `robust_seas` which can be used like `seas` but will *always* work.
+The goal is to use these tricks in a function `robust.seas` which can be used like `seas` but will *always* work.
 
 
 ## With Solution
