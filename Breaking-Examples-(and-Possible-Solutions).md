@@ -67,20 +67,23 @@ myseries <- ts(c(98.8, 99.2, 99.3, 99.9, 99.7, 99.1, 99.4, 99.5, 100.1,
             102.7, 102.7, 102.3, 102.3, 103, 102.8, 103.8, 105, 104.4, 104.1, 
             104.3, 104.3, 104.3, 104.7, 105.5, 105.9, 105.8, 106.1, 105.4, 
             103.8, 104.2, 104.6, 103.3), start = c(2002, 3), f = 12)
-seas(x = myseries, regression.aictest = NULL, outlier = NULL)
+seas(x = myseries, outlier = NULL)
 
 ```
 
 But using `x11` solves the problem:
 
 ```r
-seas(x = myseries, regression.aictest = NULL, outlier = NULL, x11 = "")
+seas(x = myseries, outlier = NULL, x11 = "")
 ```
 
+Also, not setting `outlier = NULL`:
 
+```r
+seas(x = myseries)
+```
 
 ## Without Solution
-
 
 
 
