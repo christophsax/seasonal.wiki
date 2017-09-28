@@ -1,4 +1,4 @@
-*This is a stripped-down and slighly modified version of [a
+*This is a stripped-down and slighly altered version of [a
 post](https://robjhyndman.com/hyndsight/minimal-reproducible-examples/) by Rob
 Hyndman.*
 
@@ -30,3 +30,5 @@ simplifies tracking
 and allows other people to benefit from the discussion. If you really need to
 send me an email, e.g., because your data is confidential, please copy and paste
 your single piece of R code into the email text.
+
+A more detailed discussion on reproducibility can be found [here](https://stackoverflow.com/questions/5963269/how-to-make-a-great-r-reproducible-example).
