@@ -1,3 +1,7 @@
+#### Getting Help
+- [https://github.com/christophsax/seasonal/wiki/Creating-a-Reproducible-Example] Creating a Reproducible Example
+
+
 #### Using X-13ARIMA-SEATS with the seasonal package in R
 - [Package Overview (README.md)](https://github.com/christophsax/seasonal/blob/master/README.md)
 - [Examples of X-13ARIMA-SEATS in R](https://github.com/christophsax/seasonal/wiki/Examples-of-X-13ARIMA-SEATS-in-R)
