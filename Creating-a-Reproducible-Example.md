@@ -9,7 +9,7 @@ messy code that is not relevant to the apparent bug.
 It should consist of **a single piece of R code** file that can be run without
 error. It should contain the following two sections:
 
-- Packages to be loaded, including `library(seasonal`.
+- Packages to be loaded, including `library(seasonal)`.
 - The shortest amount of code that reproduces the problem.
 
 Try to use one of the built-in datasets if possible, **`AirPassengers` works
